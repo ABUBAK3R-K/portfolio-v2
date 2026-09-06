@@ -706,6 +706,266 @@
       border-color: var(--ink4);
     }
 
+    /* ── GITHUB ACTIVITY ─────────────────────────────────── */
+    #github {
+      border-top: 1px solid var(--rule);
+      padding: 6rem 3rem;
+    }
+
+    .gh-body {
+      margin-top: 1rem;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .gh-frame {
+      position: relative;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--paper2);
+      padding: 1.75rem;
+    }
+
+    .gh-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .gh-handle {
+      font-size: 12px;
+      color: var(--ink2);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule-h);
+      transition:
+        color 0.2s,
+        border-color 0.2s;
+    }
+
+    .gh-handle:hover {
+      color: var(--red);
+      border-color: rgba(192, 57, 43, 0.35);
+    }
+
+    .gh-total {
+      font-size: 11px;
+      color: var(--ink3);
+      letter-spacing: 0.06em;
+    }
+
+    .gh-total b {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .gh-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 8px;
+    }
+
+    .gh-scroll::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .gh-scroll::-webkit-scrollbar-thumb {
+      background: var(--rule-h);
+      border-radius: 100px;
+    }
+
+    .gh-cal {
+      display: flex;
+      gap: 9px;
+      width: max-content;
+      margin: 0 auto;
+    }
+
+    .gh-daycol {
+      display: grid;
+      grid-template-rows: repeat(7, 14px);
+      gap: 4px;
+      padding-top: 18px;
+    }
+
+    .gh-daylabel {
+      font-size: 9px;
+      line-height: 14px;
+      color: var(--ink4);
+      letter-spacing: 0.08em;
+      text-align: right;
+    }
+
+    .gh-weeks {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gh-months {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 14px;
+      gap: 4px;
+      height: 11px;
+    }
+
+    .gh-mcell {
+      position: relative;
+    }
+
+    .gh-mlabel {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-size: 9px;
+      line-height: 11px;
+      color: var(--ink4);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .gh-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(7, 14px);
+      grid-auto-columns: 14px;
+      gap: 4px;
+    }
+
+    .gh-cell {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      background: rgba(26, 23, 20, 0.045);
+      box-shadow: inset 0 0 0 1px rgba(26, 23, 20, 0.07);
+      transition: transform 0.12s var(--ease);
+    }
+
+    .gh-cell[data-level="1"] {
+      background: rgba(192, 57, 43, 0.2);
+      box-shadow: none;
+    }
+
+    .gh-cell[data-level="2"] {
+      background: rgba(192, 57, 43, 0.42);
+      box-shadow: none;
+    }
+
+    .gh-cell[data-level="3"] {
+      background: rgba(192, 57, 43, 0.68);
+      box-shadow: none;
+    }
+
+    .gh-cell[data-level="4"] {
+      background: var(--red);
+      box-shadow: none;
+    }
+
+    .gh-cell.is-void {
+      background: none;
+      box-shadow: none;
+    }
+
+    .gh-grid .gh-cell:not(.is-void):hover {
+      transform: scale(1.4);
+    }
+
+    .gh-foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .gh-stats {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .gh-stat-key {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .gh-stat-val {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 300;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .gh-stat-val em {
+      font-family: var(--mono);
+      font-style: normal;
+      font-size: 11px;
+      color: var(--ink3);
+      margin-left: 5px;
+    }
+
+    .gh-legend {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink4);
+      padding-bottom: 3px;
+    }
+
+    .gh-legend .gh-cell {
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+    }
+
+    .gh-tip {
+      position: absolute;
+      z-index: 5;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      padding: 5px 9px;
+      border-radius: 3px;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+
+    .gh-tip.show {
+      opacity: 1;
+    }
+
+    .gh-note {
+      font-size: 11px;
+      color: var(--ink3);
+      line-height: 1.6;
+    }
+
+    .gh-note a {
+      color: var(--red);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(192, 57, 43, 0.3);
+    }
+
     /* ── ABOUT ───────────────────────────────────────────── */
     #about {
       border-top: 1px solid var(--rule);
@@ -945,6 +1205,14 @@
         grid-template-columns: 1fr 1fr;
       }
 
+      .gh-frame {
+        padding: 1.25rem;
+      }
+
+      .gh-stats {
+        gap: 1.5rem;
+      }
+
       .about-body {
         grid-template-columns: 1fr;
         gap: 2.5rem;
@@ -975,6 +1243,7 @@
         <li><a href="#home">home</a></li>
         <li><a href="#work">work</a></li>
         <li><a href="#skills">skills</a></li>
+        <li><a href="#github">github</a></li>
         <li><a href="#about">about</a></li>
         <li><a href="#contact">contact</a></li>
       </ul>
@@ -1052,13 +1321,43 @@
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">selected work</h2>
-        <span class="section-count">08 projects</span>
+        <span class="section-count">10 projects</span>
       </div>
       <div class="work-grid">
         <a href="#" class="work-card" onclick="openProjectModal(0); return false;">
-          <div class="work-card-num">01 / 08</div>
+          <div class="work-card-num">01 / 10</div>
           <div class="work-card-title">
-            8-0 CWC Draft XI <em>— interactive cricket simulation</em>
+            RingWatch <em>&mdash; abuse-ring sentinel</em>
+          </div>
+          <div class="work-card-footer">
+            <span class="work-card-stack">python / pytorch geometric / fastapi</span>
+            <div class="work-card-meta">
+              <span class="work-card-year">2026</span>
+              <span class="work-card-badge">research</span>
+            </div>
+          </div>
+          <div class="work-card-arrow">&#8599;</div>
+        </a>
+
+        <a href="#" class="work-card" onclick="openProjectModal(1); return false;">
+          <div class="work-card-num">02 / 10</div>
+          <div class="work-card-title">
+            Samudra Sakshi <em>&mdash; oil-spill attribution engine</em>
+          </div>
+          <div class="work-card-footer">
+            <span class="work-card-stack">python / geospatial / ais</span>
+            <div class="work-card-meta">
+              <span class="work-card-year">2026</span>
+              <span class="work-card-badge wip">wip</span>
+            </div>
+          </div>
+          <div class="work-card-arrow">&#8599;</div>
+        </a>
+
+        <a href="#" class="work-card" onclick="openProjectModal(2); return false;">
+          <div class="work-card-num">03 / 10</div>
+          <div class="work-card-title">
+            8-0 CWC Draft XI <em>&mdash; interactive cricket simulation</em>
           </div>
           <div class="work-card-footer">
             <span class="work-card-stack">next.js / tailwind / sqlite</span>
@@ -1067,43 +1366,13 @@
               <span class="work-card-badge live">live</span>
             </div>
           </div>
-          <div class="work-card-arrow">↗</div>
+          <div class="work-card-arrow">&#8599;</div>
         </a>
 
-        <a href="#" class="work-card" onclick="openProjectModal(1); return false;">
-          <div class="work-card-num">02 / 08</div>
+        <a href="#" class="work-card" onclick="openProjectModal(5); return false;">
+          <div class="work-card-num">04 / 10</div>
           <div class="work-card-title">
-            CityGuide <em>— civic recommendation system</em>
-          </div>
-          <div class="work-card-footer">
-            <span class="work-card-stack">flutter / supabase / fastapi</span>
-            <div class="work-card-meta">
-              <span class="work-card-year">2026</span>
-              <span class="work-card-badge wip">wip</span>
-            </div>
-          </div>
-          <div class="work-card-arrow">↗</div>
-        </a>
-
-        <a href="#" class="work-card" onclick="openProjectModal(2); return false;">
-          <div class="work-card-num">03 / 08</div>
-          <div class="work-card-title">
-            Palk Watch <em>— maritime dark-vessel detection</em>
-          </div>
-          <div class="work-card-footer">
-            <span class="work-card-stack">go / react / maplibre</span>
-            <div class="work-card-meta">
-              <span class="work-card-year">2026</span>
-              <span class="work-card-badge">archived</span>
-            </div>
-          </div>
-          <div class="work-card-arrow">↗</div>
-        </a>
-
-        <a href="#" class="work-card" onclick="openProjectModal(3); return false;">
-          <div class="work-card-num">04 / 08</div>
-          <div class="work-card-title">
-            TrackWise AI <em>— ai-powered finance platform</em>
+            TrackWise AI <em>&mdash; ai-powered finance platform</em>
           </div>
           <div class="work-card-footer">
             <span class="work-card-stack">next.js / prisma / gcp</span>
@@ -1112,13 +1381,43 @@
               <span class="work-card-badge live">live</span>
             </div>
           </div>
-          <div class="work-card-arrow">↗</div>
+          <div class="work-card-arrow">&#8599;</div>
+        </a>
+
+        <a href="#" class="work-card hidden-project" onclick="openProjectModal(3); return false;">
+          <div class="work-card-num">05 / 10</div>
+          <div class="work-card-title">
+            CityGuide <em>&mdash; civic recommendation system</em>
+          </div>
+          <div class="work-card-footer">
+            <span class="work-card-stack">flutter / supabase / fastapi</span>
+            <div class="work-card-meta">
+              <span class="work-card-year">2026</span>
+              <span class="work-card-badge wip">wip</span>
+            </div>
+          </div>
+          <div class="work-card-arrow">&#8599;</div>
         </a>
 
         <a href="#" class="work-card hidden-project" onclick="openProjectModal(4); return false;">
-          <div class="work-card-num">05 / 08</div>
+          <div class="work-card-num">06 / 10</div>
           <div class="work-card-title">
-            AuraFit <em>— ai virtual try-on studio</em>
+            Palk Watch <em>&mdash; maritime dark-vessel detection</em>
+          </div>
+          <div class="work-card-footer">
+            <span class="work-card-stack">go / react / maplibre</span>
+            <div class="work-card-meta">
+              <span class="work-card-year">2026</span>
+              <span class="work-card-badge">archived</span>
+            </div>
+          </div>
+          <div class="work-card-arrow">&#8599;</div>
+        </a>
+
+        <a href="#" class="work-card hidden-project" onclick="openProjectModal(6); return false;">
+          <div class="work-card-num">07 / 10</div>
+          <div class="work-card-title">
+            AuraFit <em>&mdash; ai virtual try-on studio</em>
           </div>
           <div class="work-card-footer">
             <span class="work-card-stack">react / fastapi / opencv</span>
@@ -1127,13 +1426,13 @@
               <span class="work-card-badge">archived</span>
             </div>
           </div>
-          <div class="work-card-arrow">↗</div>
+          <div class="work-card-arrow">&#8599;</div>
         </a>
 
-        <a href="#" class="work-card hidden-project" onclick="openProjectModal(5); return false;">
-          <div class="work-card-num">06 / 08</div>
+        <a href="#" class="work-card hidden-project" onclick="openProjectModal(7); return false;">
+          <div class="work-card-num">08 / 10</div>
           <div class="work-card-title">
-            ArenaX Event Manager <em>— real-time tournament platform</em>
+            ArenaX Event Manager <em>&mdash; real-time tournament platform</em>
           </div>
           <div class="work-card-footer">
             <span class="work-card-stack">react / node.js / socket.io</span>
@@ -1142,13 +1441,13 @@
               <span class="work-card-badge live">live</span>
             </div>
           </div>
-          <div class="work-card-arrow">↗</div>
+          <div class="work-card-arrow">&#8599;</div>
         </a>
 
-        <a href="#" class="work-card hidden-project" onclick="openProjectModal(6); return false;">
-          <div class="work-card-num">07 / 08</div>
+        <a href="#" class="work-card hidden-project" onclick="openProjectModal(8); return false;">
+          <div class="work-card-num">09 / 10</div>
           <div class="work-card-title">
-            PersonaArena <em>— multi-agent llm simulation</em>
+            PersonaArena <em>&mdash; multi-agent llm simulation</em>
           </div>
           <div class="work-card-footer">
             <span class="work-card-stack">react / fastapi / llms</span>
@@ -1157,13 +1456,13 @@
               <span class="work-card-badge wip">wip</span>
             </div>
           </div>
-          <div class="work-card-arrow">↗</div>
+          <div class="work-card-arrow">&#8599;</div>
         </a>
 
-        <a href="#" class="work-card hidden-project" onclick="openProjectModal(7); return false;">
-          <div class="work-card-num">08 / 08</div>
+        <a href="#" class="work-card hidden-project" onclick="openProjectModal(9); return false;">
+          <div class="work-card-num">10 / 10</div>
           <div class="work-card-title">
-            AQI Forecasting System <em>— ml air quality predictions</em>
+            AQI Forecasting System <em>&mdash; ml air quality predictions</em>
           </div>
           <div class="work-card-footer">
             <span class="work-card-stack">python / flask / ml</span>
@@ -1172,7 +1471,7 @@
               <span class="work-card-badge">archived</span>
             </div>
           </div>
-          <div class="work-card-arrow">↗</div>
+          <div class="work-card-arrow">&#8599;</div>
         </a>
       </div>
       <div class="show-more-container">
@@ -1222,6 +1521,54 @@
               <div class="skill-item">vercel</div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GITHUB ACTIVITY ────────────────────────────────────── -->
+  <section id="github">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">github activity</h2>
+        <span class="section-count">last 12 months</span>
+      </div>
+      <div class="gh-body">
+        <div class="gh-frame" id="gh-frame">
+          <div class="gh-head">
+            <a href="https://github.com/ABUBAK3R-K" target="_blank" rel="noopener" class="gh-handle">@ABUBAK3R-K &#8599;</a>
+            <span class="gh-total" id="gh-total">loading contributions&hellip;</span>
+          </div>
+          <div class="gh-scroll">
+            <div class="gh-cal">
+              <div class="gh-daycol">
+                <span class="gh-daylabel"></span>
+                <span class="gh-daylabel">mon</span>
+                <span class="gh-daylabel"></span>
+                <span class="gh-daylabel">wed</span>
+                <span class="gh-daylabel"></span>
+                <span class="gh-daylabel">fri</span>
+                <span class="gh-daylabel"></span>
+              </div>
+              <div class="gh-weeks">
+                <div class="gh-months" id="gh-months"></div>
+                <div class="gh-grid" id="gh-grid"></div>
+              </div>
+            </div>
+          </div>
+          <div class="gh-foot">
+            <div class="gh-stats" id="gh-stats"></div>
+            <div class="gh-legend">
+              <span>less</span>
+              <span class="gh-cell is-legend" data-level="0"></span>
+              <span class="gh-cell is-legend" data-level="1"></span>
+              <span class="gh-cell is-legend" data-level="2"></span>
+              <span class="gh-cell is-legend" data-level="3"></span>
+              <span class="gh-cell is-legend" data-level="4"></span>
+              <span>more</span>
+            </div>
+          </div>
+          <div class="gh-tip" id="gh-tip"></div>
         </div>
       </div>
     </div>
@@ -1350,7 +1697,7 @@
     });
 
     /* sections */
-    [".skills-two-col", ".about-body", ".contact-body"].forEach((sel) => {
+    [".skills-two-col", ".gh-body", ".about-body", ".contact-body"].forEach((sel) => {
       const el = document.querySelector(sel);
       if (!el) return;
       gsap.to(el, {
@@ -1423,6 +1770,43 @@
 
   <script>
     const projectsData = [
+      {
+        title: "RingWatch",
+        category: "AI / Graph Neural Networks / Financial Risk / AML",
+        description: "A graph-native anti-money laundering and circular collusion detection engine that identifies coordinated financial crime rings using edge-featured Graph Neural Networks, community detection, and explainable audit trails.",
+        highlights: [
+          "Models financial transaction networks as directed multigraphs with accounts as nodes and transactions as edges.",
+          "Uses an edge-featured Graph Neural Network (GINE) with label-balanced sampling to detect coordinated laundering signals.",
+          "Applies Louvain community detection to high-risk subgraphs to extract candidate abuse rings and classify structural patterns such as Fan-Out, Fan-In, Cycle, and Gather-Scatter.",
+          "Benchmarks the graph approach against an XGBoost tabular baseline using a time-based held-out split, PR-AUC, recall, and operational false-positive costs.",
+          "Achieved 0.9804 recall with the Edge-GNN and recovered 76.9% of ground-truth ring patterns (40 / 52).",
+          "Includes a FastAPI advisory layer with scoring, ring discovery, explanations, and persistent audit logging.",
+          "Designed as strictly defense-only and advisory: it flags and explains suspicious activity without autonomous account freezes or transaction blocking."
+        ],
+        tech: "Python, PyTorch Geometric, GINE, XGBoost, NetworkX, Louvain Community Detection, FastAPI, PostgreSQL / SQLite / JSONL, vis-network",
+        live: "NOT_AVAILABLE",
+        github: "https://github.com/ABUBAK3R-K/Razorpay-Buildathon"
+      },
+      {
+        title: "Samudra Sakshi",
+        category: "AI / Computer Vision / Geospatial / Maritime Intelligence / SIH 2026",
+        description: "An oil-spill attribution pipeline developed for Smart India Hackathon 2026 Problem Statement 26143 (NTRO), designed to produce evidence-backed attribution packets by detecting and characterising oil spills, modelling backward and forward drift, filtering vessel traffic, and scoring candidate vessels.",
+        highlights: [
+          "Implements an end-to-end pipeline: DETECT → CHARACTERISE → DRIFT → FILTER → SCORE → SERVE.",
+          "Produces an evidence packet rather than an alert and explicitly abstains when no vessel track intersects the hindcast origin window.",
+          "Uses provenance markers (LIVE, PRECOMPUTED, SIMULATED, MOCK) to distinguish runtime results, cached results, synthetic data, and prototype screens.",
+          "Includes oil-spill geometry processing, backward and forward drift modelling, AIS track filtering, candidate scoring, and evidence serving.",
+          "Uses a closed-loop evaluation harness with synthetic trials to measure recovery, false attribution, abstention, and age-interval coverage.",
+          "Includes an evidence gate that can trade recovery for fewer false attributions, with 0.10 used as the default operating point in the prototype.",
+          "Includes bidirectional consistency analysis and held-out learned-weight experiments, while keeping the shipped score on the stated hand-set weights.",
+          "Enforces an attribution guarantee in code: ranked MMSI candidates must come from intersecting tracks, and the system abstains when no track intersects the origin tube.",
+          "Current prototype uses synthetic AIS, analytic forcing, and simulated/precomputed detection components; real Sentinel-1, CMEMS, ERA5, and AccessAIS integration are identified as target capabilities.",
+          "Work in progress for the SIH 2026 internal hackathon."
+        ],
+        tech: "Python, NumPy, geospatial geometry processing, AIS data processing, drift modelling, JSON Schema, analytical simulation, prototype web interface",
+        live: "https://fantastic-6.vercel.app/",
+        github: "https://github.com/AbdulWasih05/Fantastic-6"
+      },
       {
         title: "8-0 CWC Draft XI",
         category: "Full-Stack / Data / Interactive Simulation",
@@ -1634,6 +2018,131 @@
         if(typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
       }
     });
+  </script>
+  <!-- ── GITHUB CONTRIBUTION GRAPH ──────────────────── -->
+  <script>
+    (function () {
+      const GH_USER = "ABUBAK3R-K";
+      const grid = document.getElementById("gh-grid");
+      const monthsRow = document.getElementById("gh-months");
+      const totalEl = document.getElementById("gh-total");
+      const statsEl = document.getElementById("gh-stats");
+      const frame = document.getElementById("gh-frame");
+      const tip = document.getElementById("gh-tip");
+      if (!grid) return;
+
+      const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+      const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+
+      const parse = (iso) => new Date(iso + "T00:00:00");
+
+      function label(day) {
+        const d = parse(day.date);
+        const n = day.count === 1 ? "1 contribution" : day.count + " contributions";
+        return n + " \u00b7 " + WEEKDAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
+      }
+
+      function streaks(days) {
+        let best = 0, run = 0, current = 0;
+        days.forEach((d) => {
+          run = d.count > 0 ? run + 1 : 0;
+          if (run > best) best = run;
+        });
+        for (let i = days.length - 1; i >= 0; i--) {
+          if (days[i].count > 0) current++;
+          else if (i !== days.length - 1) break;
+        }
+        return { best: best, current: current };
+      }
+
+      function stat(key, val, unit) {
+        return (
+          '<div><div class="gh-stat-key">' + key + '</div>' +
+          '<div class="gh-stat-val">' + val + (unit ? '<em>' + unit + '</em>' : '') + '</div></div>'
+        );
+      }
+
+      function render(days, total) {
+        const pad = parse(days[0].date).getDay();
+        const weeks = Math.ceil((pad + days.length) / 7);
+
+        const cells = [];
+        for (let i = 0; i < pad; i++) {
+          cells.push('<span class="gh-cell is-void"></span>');
+        }
+        days.forEach((d, i) => {
+          cells.push(
+            '<span class="gh-cell" data-level="' + d.level + '" data-i="' + i + '"></span>'
+          );
+        });
+        grid.innerHTML = cells.join("");
+
+        let lastMonth = -1;
+        const mcells = [];
+        for (let w = 0; w < weeks; w++) {
+          const idx = w * 7 - pad;
+          const day = days[Math.max(idx, 0)];
+          const m = parse(day.date).getMonth();
+          let inner = "";
+          if (m !== lastMonth && w < weeks - 2) {
+            inner = '<span class="gh-mlabel">' + MONTHS[m] + "</span>";
+            lastMonth = m;
+          }
+          mcells.push('<span class="gh-mcell">' + inner + "</span>");
+        }
+        monthsRow.innerHTML = mcells.join("");
+
+        totalEl.innerHTML = "<b>" + total.toLocaleString() + "</b> contributions in the last year";
+
+        const active = days.filter((d) => d.count > 0).length;
+        const busiest = days.reduce((a, b) => (b.count > a.count ? b : a), days[0]);
+        const st = streaks(days);
+        statsEl.innerHTML =
+          stat("contributions", total.toLocaleString(), "") +
+          stat("active days", active, "/ " + days.length) +
+          stat("longest streak", st.best, st.best === 1 ? "day" : "days") +
+          stat("busiest day", busiest.count, "in a day");
+
+        grid.addEventListener("mouseover", (e) => {
+          const cell = e.target.closest(".gh-cell[data-i]");
+          if (!cell) return;
+          const r = cell.getBoundingClientRect();
+          const f = frame.getBoundingClientRect();
+          tip.textContent = label(days[+cell.dataset.i]);
+          tip.classList.add("show");
+          tip.style.left = r.left - f.left + r.width / 2 - tip.offsetWidth / 2 + "px";
+          tip.style.top = r.top - f.top - tip.offsetHeight - 7 + "px";
+        });
+        grid.addEventListener("mouseleave", () => tip.classList.remove("show"));
+
+        const scroller = grid.closest(".gh-scroll");
+        if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+        if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+      }
+
+      function fail() {
+        totalEl.textContent = "";
+        statsEl.innerHTML =
+          '<p class="gh-note">couldn\'t load the contribution graph right now \u2014 ' +
+          'see it on <a href="https://github.com/' + GH_USER + '" target="_blank" rel="noopener">github.com/' +
+          GH_USER + "</a>.</p>";
+      }
+
+      fetch("https://github-contributions-api.jogruber.de/v4/" + GH_USER + "?y=last")
+        .then((r) => {
+          if (!r.ok) throw new Error(r.status);
+          return r.json();
+        })
+        .then((data) => {
+          const days = (data.contributions || []).filter((d) => d && d.date);
+          if (!days.length) throw new Error("empty");
+          const total =
+            (data.total && (data.total.lastYear || Object.values(data.total)[0])) ||
+            days.reduce((n, d) => n + d.count, 0);
+          render(days, total);
+        })
+        .catch(fail);
+    })();
   </script>
 </body>
 
