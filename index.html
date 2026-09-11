@@ -29,6 +29,21 @@
       scroll-behavior: smooth;
     }
 
+    /* no blue tap flash on mobile, no blue focus ring anywhere */
+    a,
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus {
+      outline: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
+    }
+
     /* ── TOKENS ──────────────────────────────────────────── */
     :root {
       --paper: #f5f0e8;
@@ -140,6 +155,66 @@
 
     .nav-links a:hover::after {
       transform: scaleX(1);
+    }
+
+    /* hamburger — mobile only, hidden on desktop */
+    .nav-toggle {
+      display: none;
+      appearance: none;
+      -webkit-appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      width: 34px;
+      height: 34px;
+      position: relative;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .nav-toggle-bar {
+      position: absolute;
+      left: 8px;
+      width: 18px;
+      height: 1px;
+      background: var(--ink);
+      transition:
+        transform 0.32s var(--ease),
+        width 0.32s var(--ease),
+        opacity 0.16s linear,
+        background 0.2s;
+    }
+
+    .nav-toggle-bar:nth-child(1) {
+      top: 12px;
+    }
+
+    .nav-toggle-bar:nth-child(2) {
+      top: 16.5px;
+      width: 12px;
+    }
+
+    .nav-toggle-bar:nth-child(3) {
+      top: 21px;
+    }
+
+    /* the three rules collapse into a cross */
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+      transform: translateY(4.5px) rotate(45deg);
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+      width: 18px;
+      opacity: 0;
+    }
+
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+      transform: translateY(-4.5px) rotate(-45deg);
+    }
+
+    .nav-toggle:hover .nav-toggle-bar,
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bar {
+      background: var(--red);
     }
 
     /* ── LAYOUT ──────────────────────────────────────────── */
@@ -379,7 +454,7 @@
       letter-spacing: 0.06em;
     }
 
-    /* project grid */
+    /* ── PROJECT GRID ────────────────────────────────────── */
     .work-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -391,21 +466,44 @@
     }
 
     .work-card {
+      /* strip native button chrome */
+      appearance: none;
+      -webkit-appearance: none;
+      font: inherit;
+      text-align: left;
+      border: 0;
+      border-radius: 0;
+      width: 100%;
+      cursor: pointer;
+
       background: var(--paper);
-      padding: 2rem;
-      text-decoration: none;
       color: var(--ink);
+      padding: 2rem;
       display: flex;
       flex-direction: column;
-      gap: 0;
-      min-height: 200px;
-      transition: background 0.2s;
-      opacity: 0;
-      transform: translateY(16px);
+      min-height: 214px;
       position: relative;
       overflow: hidden;
+      transition: background 0.25s var(--ease);
     }
 
+    /* content fades in on scroll; the card itself stays opaque so the
+       hairline grid never shows through as a grey slab */
+    .work-card > *:not(.work-card-arrow) {
+      opacity: 0;
+    }
+
+    .work-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .work-card:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 2px var(--red);
+    }
+
+    /* hairline that draws across the top edge */
     .work-card::before {
       content: "";
       position: absolute;
@@ -416,36 +514,89 @@
       background: var(--red);
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 0.35s var(--ease);
+      transition: transform 0.45s var(--ease);
+      z-index: 2;
     }
 
-    .work-card:hover {
+    /* warm wash rising from the base */
+    .work-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, var(--red-dim) 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease);
+    }
+
+    .work-card:hover,
+    .work-card:focus-visible {
       background: var(--paper2);
     }
 
-    .work-card:hover::before {
+    .work-card:hover::before,
+    .work-card:focus-visible::before {
       transform: scaleX(1);
     }
 
-    .work-card:hover .work-card-arrow {
+    .work-card:hover::after {
+      opacity: 1;
+    }
+
+    .work-card:hover .work-card-num,
+    .work-card:focus-visible .work-card-num {
+      color: var(--red);
+    }
+
+    .work-card:hover .work-card-arrow,
+    .work-card:focus-visible .work-card-arrow {
       opacity: 1;
       transform: translate(0, 0);
     }
 
+    /* the two lead projects run the full width of the grid */
+    .work-card.featured {
+      grid-column: 1 / -1;
+      min-height: 0;
+      padding: 2.5rem 2rem;
+    }
+
+    .work-card.featured .work-card-title {
+      font-size: clamp(1.7rem, 3vw, 2.15rem);
+    }
+
+    .work-card.featured .work-card-blurb {
+      -webkit-line-clamp: 3;
+      max-width: 82ch;
+    }
+
     .work-card-num {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       font-size: 10px;
       color: var(--ink4);
       letter-spacing: 0.1em;
       margin-bottom: 1.25rem;
+      transition: color 0.25s var(--ease);
+    }
+
+    .work-card-flag {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      padding-left: 10px;
+      border-left: 1px solid var(--rule-h);
     }
 
     .work-card-title {
+      display: block;
       font-family: var(--serif);
       font-size: 1.45rem;
       font-weight: 300;
       line-height: 1.2;
       color: var(--ink);
-      flex: 1;
       letter-spacing: -0.01em;
     }
 
@@ -454,11 +605,25 @@
       color: var(--ink3);
     }
 
+    .work-card-blurb {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 0.9rem;
+      max-width: 62ch;
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--ink3);
+    }
+
     .work-card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 1.5rem;
+      gap: 1rem;
+      margin-top: auto;
+      padding-top: 1.75rem;
     }
 
     .work-card-stack {
@@ -471,6 +636,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .work-card-year {
@@ -485,6 +651,7 @@
       border-radius: 100px;
       border: 1px solid var(--rule-h);
       color: var(--ink3);
+      white-space: nowrap;
     }
 
     .work-card-badge.live {
@@ -504,16 +671,22 @@
       top: 1.5rem;
       right: 1.5rem;
       font-size: 18px;
+      line-height: 1;
       color: var(--ink3);
       opacity: 0;
       transform: translate(-4px, 4px);
       transition:
-        opacity 0.2s,
-        transform 0.2s;
+        opacity 0.25s var(--ease),
+        transform 0.25s var(--ease);
+      z-index: 1;
     }
 
     .hidden-project {
-      display: none !important;
+      display: none;
+    }
+
+    .work-grid.show-all .hidden-project {
+      display: flex;
     }
 
     .show-more-container {
@@ -540,38 +713,64 @@
       opacity: 1;
       pointer-events: auto;
     }
+    /* when GSAP drives the open/close morph, CSS must not fight it */
+    .modal-overlay.gsap-driven {
+      transition: none;
+    }
     .modal-content {
       background: var(--paper);
       border: 1px solid var(--rule);
       border-radius: 4px;
       width: 100%;
-      max-width: 700px;
-      max-height: 90vh;
+      max-width: 720px;
+      max-height: 88vh;
       overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 3rem;
       position: relative;
       transform: translateY(20px);
-      transition: transform 0.3s var(--ease);
+      transition: transform 0.35s var(--ease);
+      box-shadow: 0 30px 80px -20px rgba(26, 23, 20, 0.35);
+      will-change: transform, opacity;
     }
     .modal-overlay.active .modal-content {
       transform: translateY(0);
     }
+    .modal-overlay.gsap-driven .modal-content {
+      transition: none;
+    }
     .modal-close {
       position: absolute;
-      top: 1.5rem;
-      right: 1.5rem;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: none;
-      border: none;
-      font-size: 24px;
+      border: 1px solid transparent;
+      border-radius: 50%;
+      font-size: 22px;
+      line-height: 1;
       color: var(--ink3);
       cursor: pointer;
-      transition: color 0.2s;
+      transition:
+        color 0.2s,
+        border-color 0.2s,
+        background 0.2s,
+        transform 0.25s var(--ease);
+      z-index: 3;
     }
     .modal-close:hover {
       color: var(--ink);
+      border-color: var(--rule-h);
+      background: var(--paper2);
+      transform: rotate(90deg);
     }
     .modal-header {
       margin-bottom: 2rem;
+      padding-right: 2.75rem;
     }
     .modal-category {
       font-size: 10px;
@@ -1196,6 +1395,47 @@
         grid-template-columns: 1fr;
       }
 
+      .work-card,
+      .work-card.featured {
+        padding: 1.75rem 1.5rem;
+        min-height: 0;
+      }
+
+      .work-card.featured .work-card-title {
+        font-size: 1.55rem;
+      }
+
+      .work-card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding-top: 1.5rem;
+      }
+
+      .work-card-arrow {
+        top: 1.25rem;
+        right: 1.25rem;
+        opacity: 1;
+        transform: none;
+      }
+
+      .modal-overlay {
+        padding: 1rem;
+      }
+
+      .modal-content {
+        padding: 2rem 1.5rem;
+        max-height: 92vh;
+      }
+
+      .modal-title {
+        font-size: 1.6rem;
+      }
+
+      .modal-links {
+        flex-wrap: wrap;
+      }
+
       .skills-two-col {
         grid-template-columns: 1fr;
         gap: 2rem;
@@ -1223,8 +1463,76 @@
         align-items: flex-start;
       }
 
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav-inner {
+        align-items: center;
+      }
+
+      /* the links become a sheet that drops out of the nav bar */
       .nav-links {
-        display: none;
+        position: fixed;
+        top: 56px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.25rem 1.5rem 1rem;
+        background: rgba(245, 240, 232, 0.98);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--rule);
+        box-shadow: 0 26px 44px -30px rgba(26, 23, 20, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition:
+          opacity 0.28s var(--ease),
+          transform 0.28s var(--ease),
+          visibility 0s linear 0.28s;
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition-delay: 0s;
+      }
+
+      .nav-links li {
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .nav-links li:last-child {
+        border-bottom: 0;
+      }
+
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.95rem 0;
+        font-size: 12px;
+        color: var(--ink);
+      }
+
+      /* the desktop underline is reused as the index numeral */
+      .nav-links a::after {
+        content: attr(data-index);
+        position: static;
+        height: auto;
+        background: none;
+        transform: none;
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        color: var(--ink4);
+      }
+
+      .nav-links a:active {
+        color: var(--red);
       }
 
       footer {
@@ -1239,13 +1547,18 @@
   <nav class="nav">
     <div class="nav-inner">
       <a href="#home" class="nav-logo">Abubaker</a>
-      <ul class="nav-links">
-        <li><a href="#home">home</a></li>
-        <li><a href="#work">work</a></li>
-        <li><a href="#skills">skills</a></li>
-        <li><a href="#github">github</a></li>
-        <li><a href="#about">about</a></li>
-        <li><a href="#contact">contact</a></li>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" data-index="01">home</a></li>
+        <li><a href="#work" data-index="02">work</a></li>
+        <li><a href="#skills" data-index="03">skills</a></li>
+        <li><a href="#github" data-index="04">github</a></li>
+        <li><a href="#about" data-index="05">about</a></li>
+        <li><a href="#contact" data-index="06">contact</a></li>
       </ul>
     </div>
   </nav>
@@ -1323,156 +1636,189 @@
         <h2 class="section-title">selected work</h2>
         <span class="section-count">10 projects</span>
       </div>
-      <div class="work-grid">
-        <a href="#" class="work-card" onclick="openProjectModal(0); return false;">
-          <div class="work-card-num">01 / 10</div>
-          <div class="work-card-title">
+      <div class="work-grid" id="work-grid">
+        <button type="button" class="work-card featured" data-project="0" aria-label="Open details for RingWatch">
+          <span class="work-card-num">
+            01 / 10
+            <span class="work-card-flag">featured</span>
+          </span>
+          <span class="work-card-title">
             RingWatch <em>&mdash; abuse-ring sentinel</em>
-          </div>
-          <div class="work-card-footer">
+          </span>
+          <span class="work-card-blurb">Models transaction networks as directed multigraphs, then uses an edge-featured GNN and Louvain community detection to surface coordinated laundering rings — each one shipped with an explainable audit trail.</span>
+          <span class="work-card-footer">
             <span class="work-card-stack">python / pytorch geometric / fastapi</span>
-            <div class="work-card-meta">
+            <span class="work-card-meta">
               <span class="work-card-year">2026</span>
               <span class="work-card-badge">research</span>
-            </div>
-          </div>
-          <div class="work-card-arrow">&#8599;</div>
-        </a>
+            </span>
+          </span>
+          <span class="work-card-arrow" aria-hidden="true">&#8599;</span>
+        </button>
 
-        <a href="#" class="work-card" onclick="openProjectModal(1); return false;">
-          <div class="work-card-num">02 / 10</div>
-          <div class="work-card-title">
+        <button type="button" class="work-card featured" data-project="1" aria-label="Open details for Samudra Sakshi">
+          <span class="work-card-num">
+            02 / 10
+            <span class="work-card-flag">featured</span>
+          </span>
+          <span class="work-card-title">
             Samudra Sakshi <em>&mdash; oil-spill attribution engine</em>
-          </div>
-          <div class="work-card-footer">
+          </span>
+          <span class="work-card-blurb">Built for SIH 2026 (PS 26143, NTRO): detects and characterises oil spills, models backward and forward drift, filters vessel traffic, and scores candidates into an evidence-backed attribution packet.</span>
+          <span class="work-card-footer">
             <span class="work-card-stack">python / geospatial / ais</span>
-            <div class="work-card-meta">
+            <span class="work-card-meta">
               <span class="work-card-year">2026</span>
               <span class="work-card-badge wip">wip</span>
-            </div>
-          </div>
-          <div class="work-card-arrow">&#8599;</div>
-        </a>
+            </span>
+          </span>
+          <span class="work-card-arrow" aria-hidden="true">&#8599;</span>
+        </button>
 
-        <a href="#" class="work-card" onclick="openProjectModal(2); return false;">
-          <div class="work-card-num">03 / 10</div>
-          <div class="work-card-title">
+        <button type="button" class="work-card" data-project="2" aria-label="Open details for 8-0 CWC Draft XI">
+          <span class="work-card-num">
+            03 / 10
+          </span>
+          <span class="work-card-title">
             8-0 CWC Draft XI <em>&mdash; interactive cricket simulation</em>
-          </div>
-          <div class="work-card-footer">
+          </span>
+          <span class="work-card-blurb">Build an all-time Cricket World Cup XI, set the batting order, and simulate a full tournament against historic World Cup sides.</span>
+          <span class="work-card-footer">
             <span class="work-card-stack">next.js / tailwind / sqlite</span>
-            <div class="work-card-meta">
+            <span class="work-card-meta">
               <span class="work-card-year">2026</span>
               <span class="work-card-badge live">live</span>
-            </div>
-          </div>
-          <div class="work-card-arrow">&#8599;</div>
-        </a>
+            </span>
+          </span>
+          <span class="work-card-arrow" aria-hidden="true">&#8599;</span>
+        </button>
 
-        <a href="#" class="work-card" onclick="openProjectModal(5); return false;">
-          <div class="work-card-num">04 / 10</div>
-          <div class="work-card-title">
+        <button type="button" class="work-card" data-project="5" aria-label="Open details for TrackWise AI">
+          <span class="work-card-num">
+            04 / 10
+          </span>
+          <span class="work-card-title">
             TrackWise AI <em>&mdash; ai-powered finance platform</em>
-          </div>
-          <div class="work-card-footer">
+          </span>
+          <span class="work-card-blurb">Personal finance and expense tracking with account management, budgeting, analytics, and automated receipt scanning.</span>
+          <span class="work-card-footer">
             <span class="work-card-stack">next.js / prisma / gcp</span>
-            <div class="work-card-meta">
+            <span class="work-card-meta">
               <span class="work-card-year">2026</span>
               <span class="work-card-badge live">live</span>
-            </div>
-          </div>
-          <div class="work-card-arrow">&#8599;</div>
-        </a>
+            </span>
+          </span>
+          <span class="work-card-arrow" aria-hidden="true">&#8599;</span>
+        </button>
 
-        <a href="#" class="work-card hidden-project" onclick="openProjectModal(3); return false;">
-          <div class="work-card-num">05 / 10</div>
-          <div class="work-card-title">
+        <button type="button" class="work-card hidden-project" data-project="3" aria-label="Open details for CityGuide">
+          <span class="work-card-num">
+            05 / 10
+          </span>
+          <span class="work-card-title">
             CityGuide <em>&mdash; civic recommendation system</em>
-          </div>
-          <div class="work-card-footer">
+          </span>
+          <span class="work-card-blurb">Community-curated Android city guide mapping local businesses and public places, with similar-place recommendations and photo-based civic problem reporting.</span>
+          <span class="work-card-footer">
             <span class="work-card-stack">flutter / supabase / fastapi</span>
-            <div class="work-card-meta">
+            <span class="work-card-meta">
               <span class="work-card-year">2026</span>
               <span class="work-card-badge wip">wip</span>
-            </div>
-          </div>
-          <div class="work-card-arrow">&#8599;</div>
-        </a>
+            </span>
+          </span>
+          <span class="work-card-arrow" aria-hidden="true">&#8599;</span>
+        </button>
 
-        <a href="#" class="work-card hidden-project" onclick="openProjectModal(4); return false;">
-          <div class="work-card-num">06 / 10</div>
-          <div class="work-card-title">
+        <button type="button" class="work-card hidden-project" data-project="4" aria-label="Open details for Palk Watch">
+          <span class="work-card-num">
+            06 / 10
+          </span>
+          <span class="work-card-title">
             Palk Watch <em>&mdash; maritime dark-vessel detection</em>
-          </div>
-          <div class="work-card-footer">
+          </span>
+          <span class="work-card-blurb">Ingests high-volume AIS position messages in real time to flag zone violations, position spoofing, and vessels that stop transmitting — with intercept geometry for patrol response.</span>
+          <span class="work-card-footer">
             <span class="work-card-stack">go / react / maplibre</span>
-            <div class="work-card-meta">
+            <span class="work-card-meta">
               <span class="work-card-year">2026</span>
               <span class="work-card-badge">archived</span>
-            </div>
-          </div>
-          <div class="work-card-arrow">&#8599;</div>
-        </a>
+            </span>
+          </span>
+          <span class="work-card-arrow" aria-hidden="true">&#8599;</span>
+        </button>
 
-        <a href="#" class="work-card hidden-project" onclick="openProjectModal(6); return false;">
-          <div class="work-card-num">07 / 10</div>
-          <div class="work-card-title">
+        <button type="button" class="work-card hidden-project" data-project="6" aria-label="Open details for AuraFit">
+          <span class="work-card-num">
+            07 / 10
+          </span>
+          <span class="work-card-title">
             AuraFit <em>&mdash; ai virtual try-on studio</em>
-          </div>
-          <div class="work-card-footer">
+          </span>
+          <span class="work-card-blurb">Full-stack e-commerce platform for five cultural communities, pairing product recommendations with an AI Virtual Try-On Studio.</span>
+          <span class="work-card-footer">
             <span class="work-card-stack">react / fastapi / opencv</span>
-            <div class="work-card-meta">
+            <span class="work-card-meta">
               <span class="work-card-year">2026</span>
               <span class="work-card-badge">archived</span>
-            </div>
-          </div>
-          <div class="work-card-arrow">&#8599;</div>
-        </a>
+            </span>
+          </span>
+          <span class="work-card-arrow" aria-hidden="true">&#8599;</span>
+        </button>
 
-        <a href="#" class="work-card hidden-project" onclick="openProjectModal(7); return false;">
-          <div class="work-card-num">08 / 10</div>
-          <div class="work-card-title">
+        <button type="button" class="work-card hidden-project" data-project="7" aria-label="Open details for ArenaX Event Manager">
+          <span class="work-card-num">
+            08 / 10
+          </span>
+          <span class="work-card-title">
             ArenaX Event Manager <em>&mdash; real-time tournament platform</em>
-          </div>
-          <div class="work-card-footer">
+          </span>
+          <span class="work-card-blurb">Event management platform running the ArenaX multi-game competition: player registration, game control, admin tooling, and a live leaderboard.</span>
+          <span class="work-card-footer">
             <span class="work-card-stack">react / node.js / socket.io</span>
-            <div class="work-card-meta">
+            <span class="work-card-meta">
               <span class="work-card-year">2025</span>
               <span class="work-card-badge live">live</span>
-            </div>
-          </div>
-          <div class="work-card-arrow">&#8599;</div>
-        </a>
+            </span>
+          </span>
+          <span class="work-card-arrow" aria-hidden="true">&#8599;</span>
+        </button>
 
-        <a href="#" class="work-card hidden-project" onclick="openProjectModal(8); return false;">
-          <div class="work-card-num">09 / 10</div>
-          <div class="work-card-title">
+        <button type="button" class="work-card hidden-project" data-project="8" aria-label="Open details for PersonaArena">
+          <span class="work-card-num">
+            09 / 10
+          </span>
+          <span class="work-card-title">
             PersonaArena <em>&mdash; multi-agent llm simulation</em>
-          </div>
-          <div class="work-card-footer">
+          </span>
+          <span class="work-card-blurb">Create structured AI personas from descriptions of real people, run controlled multi-round debates on one model config, and score the result with an independent AI judge.</span>
+          <span class="work-card-footer">
             <span class="work-card-stack">react / fastapi / llms</span>
-            <div class="work-card-meta">
+            <span class="work-card-meta">
               <span class="work-card-year">2026</span>
               <span class="work-card-badge wip">wip</span>
-            </div>
-          </div>
-          <div class="work-card-arrow">&#8599;</div>
-        </a>
+            </span>
+          </span>
+          <span class="work-card-arrow" aria-hidden="true">&#8599;</span>
+        </button>
 
-        <a href="#" class="work-card hidden-project" onclick="openProjectModal(9); return false;">
-          <div class="work-card-num">10 / 10</div>
-          <div class="work-card-title">
+        <button type="button" class="work-card hidden-project" data-project="9" aria-label="Open details for AQI Forecasting System">
+          <span class="work-card-num">
+            10 / 10
+          </span>
+          <span class="work-card-title">
             AQI Forecasting System <em>&mdash; ml air quality predictions</em>
-          </div>
-          <div class="work-card-footer">
+          </span>
+          <span class="work-card-blurb">Forecasts air quality 24–48 hours ahead and delivers personalised health recommendations and alerts based on user profiles and AQI levels.</span>
+          <span class="work-card-footer">
             <span class="work-card-stack">python / flask / ml</span>
-            <div class="work-card-meta">
+            <span class="work-card-meta">
               <span class="work-card-year">2025</span>
               <span class="work-card-badge">archived</span>
-            </div>
-          </div>
-          <div class="work-card-arrow">&#8599;</div>
-        </a>
+            </span>
+          </span>
+          <span class="work-card-arrow" aria-hidden="true">&#8599;</span>
+        </button>
+
       </div>
       <div class="show-more-container">
         <button id="show-more-btn" class="btn-outline">show more</button>
@@ -1684,15 +2030,33 @@
       .to(".hero-actions", { opacity: 1, y: 0, duration: 0.6 }, 0.8)
       .to(".home-right", { opacity: 1, y: 0, duration: 0.8 }, 0.55);
 
-    /* work cards staggered */
+    /* work cards: stagger the contents, never the card itself, so the
+       hairline grid behind it is never exposed mid-animation */
+    window.revealWorkCard = function (el, delay) {
+      const parts = el.querySelectorAll(":scope > *:not(.work-card-arrow)");
+      return gsap.fromTo(
+        parts,
+        { opacity: 0, y: 14 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          ease: "power2.out",
+          stagger: 0.05,
+          delay: delay || 0,
+          overwrite: true,
+        },
+      );
+    };
+
     gsap.utils.toArray(".work-card").forEach((el, i) => {
-      gsap.to(el, {
-        opacity: 1,
-        y: 0,
-        duration: 0.55,
-        ease: "power2.out",
-        delay: i * 0.08,
-        scrollTrigger: { trigger: el, start: "top 88%" },
+      ScrollTrigger.create({
+        trigger: el,
+        start: "top 88%",
+        once: true,
+        onEnter: () => {
+          if (el.offsetParent !== null) window.revealWorkCard(el, i * 0.06);
+        },
       });
     });
 
@@ -1707,6 +2071,72 @@
         ease: "power2.out",
         scrollTrigger: { trigger: el, start: "top 86%" },
       });
+    });
+
+    /* ── MOBILE MENU ─────────────────────────────────────
+       The nav links collapse behind a three-rule button under
+       768px; the sheet itself is animated by CSS, the rows are
+       staggered by GSAP when it is available.                */
+    const navToggle = document.getElementById("nav-toggle");
+    const navLinks = document.getElementById("nav-links");
+    const navRows = Array.from(navLinks.children);
+    const menuMotion =
+      typeof gsap !== "undefined" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function setMenu(open) {
+      if (navToggle.getAttribute("aria-expanded") === String(open)) return;
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      navLinks.classList.toggle("open", open);
+
+      if (!menuMotion) return;
+      gsap.killTweensOf(navRows);
+      if (open) {
+        gsap.fromTo(
+          navRows,
+          { opacity: 0, y: -8 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.34,
+            ease: "power2.out",
+            stagger: 0.045,
+            delay: 0.06,
+            overwrite: true,
+          },
+        );
+      } else {
+        gsap.set(navRows, { clearProps: "all" });
+      }
+    }
+
+    navToggle.addEventListener("click", () =>
+      setMenu(navToggle.getAttribute("aria-expanded") !== "true"),
+    );
+
+    /* picking a destination closes the sheet */
+    navLinks.addEventListener("click", (e) => {
+      if (e.target.closest("a")) setMenu(false);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && navLinks.classList.contains("open")) {
+        setMenu(false);
+        navToggle.focus({ preventScroll: true });
+      }
+    });
+
+    /* tapping anywhere off the sheet closes it */
+    document.addEventListener("click", (e) => {
+      if (!navLinks.classList.contains("open")) return;
+      if (e.target.closest(".nav")) return;
+      setMenu(false);
+    });
+
+    /* never leave the sheet open once the desktop row is back */
+    window.matchMedia("(min-width: 769px)").addEventListener("change", (e) => {
+      if (e.matches) setMenu(false);
     });
 
     /* active nav */
@@ -1742,9 +2172,9 @@
     );
   </script>
   <!-- ── PROJECT MODAL ──────────────────────────────────────── -->
-  <div id="project-modal" class="modal-overlay">
+  <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
     <div class="modal-content">
-      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <button class="modal-close" id="modal-close-btn" aria-label="Close project details">&times;</button>
       <div class="modal-header">
         <div class="modal-category" id="modal-category">Category</div>
         <h3 class="modal-title" id="modal-title">Project Title</h3>
@@ -1938,17 +2368,55 @@
       }
     ];
 
-    /* Modal Logic */
+    /* --- PROJECT MODAL ---------------------------------
+       The modal morphs out of the card that was clicked and
+       collapses back into it on close (a FLIP transform).   */
     const modal = document.getElementById('project-modal');
+    const modalContent = modal.querySelector('.modal-content');
     const closeBtn = document.getElementById('modal-close-btn');
+    const workGrid = document.getElementById('work-grid');
 
-    function openProjectModal(index) {
-      const data = projectsData[index];
+    const hasGsap = typeof gsap !== 'undefined';
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (hasGsap) modal.classList.add('gsap-driven');
+
+    const MODAL_PARTS =
+      '.modal-header, .modal-desc, .modal-section-title, .modal-highlights, .modal-tech, .modal-links';
+
+    let originCard = null;
+    let isClosing = false;
+
+    function lockScroll() {
+      const bar = window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.overflow = 'hidden';
+      if (bar > 0) document.body.style.paddingRight = bar + 'px';
+    }
+
+    function unlockScroll() {
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    }
+
+    /* transform that lays the modal panel exactly over a card */
+    function transformOntoCard(cardEl) {
+      const fallback = { x: 0, y: 28, scale: 0.96 };
+      if (!cardEl) return fallback;
+      const c = cardEl.getBoundingClientRect();
+      const m = modalContent.getBoundingClientRect();
+      if (!c.width || !m.width) return fallback;
+      return {
+        x: (c.left + c.width / 2) - (m.left + m.width / 2),
+        y: (c.top + c.height / 2) - (m.top + m.height / 2),
+        scale: Math.min(1, Math.max(0.25, c.width / m.width))
+      };
+    }
+
+    function fillModal(data) {
       document.getElementById('modal-title').textContent = data.title;
       document.getElementById('modal-category').textContent = data.category;
       document.getElementById('modal-desc').textContent = data.description;
       document.getElementById('modal-tech').textContent = data.tech;
-      
+
       const highlightsUl = document.getElementById('modal-highlights');
       highlightsUl.innerHTML = '';
       data.highlights.forEach(hl => {
@@ -1958,64 +2426,172 @@
       });
 
       const liveLink = document.getElementById('modal-live-link');
-      if (data.live !== "NOT_AVAILABLE") {
+      if (data.live !== 'NOT_AVAILABLE') {
         liveLink.href = data.live;
-        liveLink.style.display = "inline-flex";
+        liveLink.style.display = 'inline-flex';
       } else {
-        liveLink.style.display = "none";
+        liveLink.style.display = 'none';
       }
 
       const githubLink = document.getElementById('modal-github-link');
-      if (data.github !== "NOT_AVAILABLE") {
+      if (data.github !== 'NOT_AVAILABLE') {
         githubLink.href = data.github;
-        githubLink.style.display = "inline-flex";
+        githubLink.style.display = 'inline-flex';
       } else {
-        githubLink.style.display = "none";
+        githubLink.style.display = 'none';
       }
-
-      modal.classList.add('active');
     }
 
-    closeBtn.addEventListener('click', () => {
-      modal.classList.remove('active');
+    function openProjectModal(index, cardEl) {
+      const data = projectsData[index];
+      if (!data) return;
+
+      fillModal(data);
+      originCard = cardEl || null;
+      isClosing = false;
+
+      lockScroll();
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      modalContent.scrollTop = 0;
+
+      const parts = modalContent.querySelectorAll(MODAL_PARTS);
+
+      if (!hasGsap || reduceMotion) {
+        closeBtn.focus({ preventScroll: true });
+        return;
+      }
+
+      gsap.killTweensOf([modal, modalContent, closeBtn]);
+      gsap.killTweensOf(parts);
+      /* measure the panel at its resting position first */
+      gsap.set(modalContent, { x: 0, y: 0, scale: 1, opacity: 1 });
+      const from = transformOntoCard(originCard);
+
+      gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        onComplete: () => {
+          gsap.set(modalContent, { clearProps: 'transform' });
+          closeBtn.focus({ preventScroll: true });
+        }
+      })
+        .fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 0)
+        .fromTo(
+          modalContent,
+          { x: from.x, y: from.y, scale: from.scale, opacity: 0, transformOrigin: '50% 50%' },
+          { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.62 },
+          0
+        )
+        .fromTo(parts, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.055 }, 0.16)
+        .fromTo(closeBtn, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
+    }
+
+    function closeProjectModal() {
+      if (!modal.classList.contains('active') || isClosing) return;
+
+      const finish = () => {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        unlockScroll();
+        isClosing = false;
+        if (hasGsap) {
+          gsap.set(modalContent, { clearProps: 'all' });
+          gsap.set(modalContent.querySelectorAll(MODAL_PARTS), { clearProps: 'all' });
+          gsap.set([modal, closeBtn], { clearProps: 'opacity' });
+        }
+        if (originCard && document.body.contains(originCard)) {
+          originCard.focus({ preventScroll: true });
+        }
+        originCard = null;
+      };
+
+      if (!hasGsap || reduceMotion) {
+        finish();
+        return;
+      }
+
+      isClosing = true;
+      gsap.killTweensOf([modal, modalContent, closeBtn]);
+      gsap.set(modalContent, { x: 0, y: 0, scale: 1 });
+      const to = transformOntoCard(originCard);
+
+      gsap.timeline({ onComplete: finish })
+        .to(modalContent, {
+          x: to.x, y: to.y, scale: to.scale, opacity: 0,
+          duration: 0.42, ease: 'power2.in', transformOrigin: '50% 50%'
+        }, 0)
+        .to(modal, { opacity: 0, duration: 0.36, ease: 'power2.in' }, 0.06);
+    }
+
+    /* one delegated listener for every card */
+    workGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.work-card');
+      if (!card) return;
+      openProjectModal(Number(card.dataset.project), card);
     });
 
+    closeBtn.addEventListener('click', closeProjectModal);
+
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.remove('active');
-      }
+      if (e.target === modal) closeProjectModal();
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) {
-        modal.classList.remove('active');
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    /* keep the panel centred if the viewport changes mid-open */
+    window.addEventListener('resize', () => {
+      if (modal.classList.contains('active') && hasGsap && !isClosing) {
+        gsap.set(modalContent, { clearProps: 'transform' });
       }
     });
 
-    /* Show More Logic */
+    /* --- SHOW MORE -------------------------------------- */
     const showMoreBtn = document.getElementById('show-more-btn');
+    const hiddenCards = Array.from(workGrid.querySelectorAll('.hidden-project'));
     let isShowingAll = false;
+
     showMoreBtn.addEventListener('click', () => {
-      const hiddenProjects = document.querySelectorAll('.hidden-project');
       isShowingAll = !isShowingAll;
-      
-      hiddenProjects.forEach(el => {
-        if (isShowingAll) {
-          el.style.setProperty('display', 'flex', 'important');
-          // simple GSAP reveal
-          if(typeof gsap !== 'undefined') {
-            gsap.fromTo(el, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" });
-          }
+      showMoreBtn.textContent = isShowingAll ? 'show less' : 'show more';
+      showMoreBtn.setAttribute('aria-expanded', String(isShowingAll));
+
+      const refresh = () => {
+        if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+      };
+
+      if (isShowingAll) {
+        workGrid.classList.add('show-all');
+        if (hasGsap && !reduceMotion && window.revealWorkCard) {
+          hiddenCards.forEach((el, i) => window.revealWorkCard(el, i * 0.05));
+          gsap.delayedCall(0.6, refresh);
         } else {
-          el.style.setProperty('display', 'none', 'important');
+          hiddenCards.forEach(el => {
+            el.querySelectorAll(':scope > *').forEach(c => {
+              c.style.opacity = '1';
+              c.style.transform = 'none';
+            });
+          });
+          refresh();
         }
-      });
-      
-      showMoreBtn.textContent = isShowingAll ? "show less" : "show more";
-      if (!isShowingAll) {
-        document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
       } else {
-        if(typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+        const collapse = () => {
+          workGrid.classList.remove('show-all');
+          document.getElementById('work').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          refresh();
+        };
+        if (hasGsap && !reduceMotion) {
+          const parts = hiddenCards.flatMap(el =>
+            Array.from(el.querySelectorAll(':scope > *:not(.work-card-arrow)'))
+          );
+          gsap.to(parts, {
+            opacity: 0, y: 10, duration: 0.24, ease: 'power2.in',
+            stagger: { each: 0.015, from: 'end' }, overwrite: true, onComplete: collapse
+          });
+        } else {
+          collapse();
+        }
       }
     });
   </script>

@@ -25,8 +25,8 @@ This file contains structured project information for use in a portfolio website
 Python, PyTorch Geometric, GINE, XGBoost, NetworkX, Louvain Community Detection, FastAPI, PostgreSQL / SQLite / JSONL, vis-network
 
 ### Links
-- **Live Demo:** `LIVE_DEMO_URL`
-- **GitHub:** `GITHUB_REPO_URL`
+- **Live Demo:** `LIVE_DEMO_URL` not deployed
+- **GitHub:** `https://github.com/ABUBAK3R-K/Razorpay-Buildathon`
 
 ---
 
@@ -52,8 +52,8 @@ Python, PyTorch Geometric, GINE, XGBoost, NetworkX, Louvain Community Detection,
 Python, NumPy, geospatial geometry processing, AIS data processing, drift modelling, JSON Schema, analytical simulation, prototype web interface
 
 ### Links
-- **Live Demo:** `LIVE_DEMO_URL`
-- **GitHub:** `GITHUB_REPO_URL`
+- **Live Demo:** `https://fantastic-6.vercel.app/`
+- **GitHub:** `https://github.com/AbdulWasih05/Fantastic-6`
 
 ---
 
