@@ -305,12 +305,6 @@
     /* split-type words: inline-block so they can lift independently */
     .hero-title .word {
       display: inline-block;
-      will-change: transform, opacity;
-    }
-
-    .btn-primary,
-    .btn-outline {
-      will-change: transform;
     }
 
     .hero-title strong {
@@ -433,6 +427,12 @@
       border-radius: 50%;
       background: var(--red);
       animation: avail-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    /* paused while the hero is off-screen (see the status observer in the script) */
+    .status-card.is-offscreen .avail-dot,
+    .status-card.is-offscreen .avail-dot::after {
+      animation-play-state: paused;
     }
 
     @keyframes avail-breathe {
@@ -1458,8 +1458,8 @@
       appearance: none;
       border: 1px solid var(--rule-h);
       border-radius: 50%;
-      background: rgba(245, 240, 232, 0.9);
-      backdrop-filter: blur(8px);
+      /* solid, not blurred: a backdrop-filter here would re-blur on every scroll frame */
+      background: var(--paper);
       color: var(--ink3);
       cursor: pointer;
       opacity: 0;
@@ -2413,38 +2413,65 @@
        Inside a 40px halo the button leans toward the cursor
        (at most ~7px) and springs home when it leaves.          */
     if (motionOK && finePointer) {
-      document.querySelectorAll("[data-magnetic]").forEach((btn) => {
-        const RADIUS = 40;
-        const PULL = 0.28;
-        const MAX = 7;
-        let xTo, yTo;
-        let engaged = false;
+      const RADIUS = 40;
+      const PULL = 0.28;
+      const MAX = 7;
+      const magnets = Array.from(document.querySelectorAll("[data-magnetic]")).map((btn) => ({
+        btn, xTo: null, yTo: null, engaged: false,
+      }));
 
-        window.addEventListener("pointermove", (e) => {
-          const r = btn.getBoundingClientRect();
+      /* at most one measure-and-move per frame, however fast the pointer events arrive */
+      let px = 0, py = 0, queued = false;
+
+      function update() {
+        queued = false;
+        magnets.forEach((m) => {
+          const r = m.btn.getBoundingClientRect();
           /* measure against the resting box, not the shifted one */
-          const cx = r.left + r.width / 2 - gsap.getProperty(btn, "x");
-          const cy = r.top + r.height / 2 - gsap.getProperty(btn, "y");
-          const dx = e.clientX - cx;
-          const dy = e.clientY - cy;
-          const inside =
-            Math.abs(dx) < r.width / 2 + RADIUS && Math.abs(dy) < r.height / 2 + RADIUS;
+          const cx = r.left + r.width / 2 - gsap.getProperty(m.btn, "x");
+          const cy = r.top + r.height / 2 - gsap.getProperty(m.btn, "y");
+          const dx = px - cx;
+          const dy = py - cy;
+          const inside = Math.abs(dx) < r.width / 2 + RADIUS && Math.abs(dy) < r.height / 2 + RADIUS;
 
           if (inside) {
-            if (!engaged) {
+            if (!m.engaged) {
               /* fresh followers each time: the spring-back tween overwrites the old ones */
-              xTo = gsap.quickTo(btn, "x", { duration: 0.4, ease: "power3.out" });
-              yTo = gsap.quickTo(btn, "y", { duration: 0.4, ease: "power3.out" });
-              engaged = true;
+              m.xTo = gsap.quickTo(m.btn, "x", { duration: 0.4, ease: "power3.out" });
+              m.yTo = gsap.quickTo(m.btn, "y", { duration: 0.4, ease: "power3.out" });
+              m.engaged = true;
             }
-            xTo(gsap.utils.clamp(-MAX, MAX, dx * PULL));
-            yTo(gsap.utils.clamp(-MAX, MAX, dy * PULL));
-          } else if (engaged) {
-            engaged = false;
-            gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.45)", overwrite: true });
+            m.xTo(gsap.utils.clamp(-MAX, MAX, dx * PULL));
+            m.yTo(gsap.utils.clamp(-MAX, MAX, dy * PULL));
+          } else if (m.engaged) {
+            release(m);
           }
-        }, { passive: true });
-      });
+        });
+      }
+
+      function release(m) {
+        m.engaged = false;
+        gsap.to(m.btn, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.45)", overwrite: true });
+      }
+
+      function onMove(e) {
+        px = e.clientX;
+        py = e.clientY;
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      }
+
+      /* only listen while the hero buttons are actually on screen */
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          window.addEventListener("pointermove", onMove, { passive: true });
+        } else {
+          window.removeEventListener("pointermove", onMove);
+          magnets.forEach((m) => m.engaged && release(m));
+        }
+      }).observe(document.querySelector(".hero-actions"));
     }
 
     /* ── WORK CARDS ────────────────────────────────────────
@@ -2498,6 +2525,14 @@
         scrollTrigger: { trigger: el, start: "top 86%", once: true },
       });
     });
+
+    /* the live-status pulse only runs while you can see it */
+    const statusCard = document.querySelector(".status-card");
+    if (statusCard) {
+      new IntersectionObserver(([entry]) => {
+        statusCard.classList.toggle("is-offscreen", !entry.isIntersecting);
+      }).observe(statusCard);
+    }
 
     /* ── BACK TO TOP ───────────────────────────────────── */
     const toTop = document.getElementById("to-top");
@@ -3204,6 +3239,778 @@
           render(days, total);
         })
         .catch(fail);
+    })();
+  </script>
+
+  <!-- ══ EASTER EGGS ═══════════════════════════════════════════
+       Opt-in personality touches. Everything for them lives in this
+       block: flip a flag to false to disable one, or delete the
+       whole block to remove them all.                           -->
+  <style>
+    /* ── egg: terminal ───────────────────────────────────── */
+    .egg-term {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(26, 23, 20, 0.35);
+      backdrop-filter: blur(3px);
+    }
+
+    .egg-term[hidden] {
+      display: none;
+    }
+
+    .egg-term-window {
+      width: min(640px, 100%);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #16130f;
+      color: #e9e2d5;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.65;
+      box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .egg-term-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      background: #221e19;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .egg-term-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(233, 226, 213, 0.18);
+    }
+
+    .egg-term-dot:first-child {
+      background: var(--red);
+    }
+
+    .egg-term-name {
+      flex: 1;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: rgba(233, 226, 213, 0.45);
+      /* balances the dots on the left */
+      margin-right: 27px;
+    }
+
+    .egg-term-body {
+      height: min(360px, 60dvh);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 14px 16px 16px;
+      cursor: text;
+    }
+
+    .egg-term-body::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .egg-term-body::-webkit-scrollbar-thumb {
+      background: rgba(233, 226, 213, 0.15);
+      border-radius: 100px;
+    }
+
+    .egg-term-out p {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .egg-term-out .is-dim {
+      color: rgba(233, 226, 213, 0.45);
+    }
+
+    .egg-term-out .is-err {
+      color: #e07a6e;
+    }
+
+    .egg-term-prompt {
+      color: #e07a6e;
+    }
+
+    .egg-term-line {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .egg-term-typed {
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* a real input sits on top, invisible; the mirror + block caret draw it */
+    .egg-term-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: transparent;
+      caret-color: transparent;
+      font: inherit;
+      outline: none;
+    }
+
+    .egg-term-caret {
+      display: inline-block;
+      width: 0.6em;
+      height: 1.2em;
+      margin-left: 1px;
+      align-self: center;
+      background: #e9e2d5;
+      animation: egg-blink 1.05s steps(1) infinite;
+    }
+
+    .egg-term-input:not(:focus) ~ .egg-term-caret {
+      background: transparent;
+      box-shadow: inset 0 0 0 1px rgba(233, 226, 213, 0.5);
+      animation: none;
+    }
+
+    @keyframes egg-blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .egg-term-caret {
+        animation: none;
+      }
+    }
+
+    /* ── egg: pit stop ───────────────────────────────────── */
+    .egg-pit {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .egg-pit-strip {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: flex;
+      height: 320vmax;
+    }
+
+    .egg-pit-strip span {
+      flex: none;
+      height: 100%;
+    }
+
+    .egg-pit-checker {
+      position: absolute;
+      inset: -64px;
+      opacity: 0;
+      background: repeating-conic-gradient(var(--ink) 0 25%, var(--paper) 0 50%) 0 0 / 64px 64px;
+    }
+
+    .egg-pit-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      padding: 10px 18px;
+      border-radius: 3px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: 0;
+      box-shadow: 0 0 0 1px rgba(245, 240, 232, 0.25);
+    }
+
+    .egg-pit-label b {
+      font-weight: 400;
+      color: #e07a6e;
+    }
+
+    .egg-pit-confetti {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 1px;
+    }
+
+    /* ── egg: coffee counter ─────────────────────────────── */
+    .footer-r.has-coffee {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .egg-coffee-msg {
+      display: inline-block;
+    }
+
+    .egg-coffee {
+      position: relative;
+      appearance: none;
+      border: 0;
+      padding: 2px;
+      margin: -2px;
+      background: none;
+      font: inherit;
+      font-size: 13px;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 50%;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .egg-coffee-cup {
+      display: inline-block;
+      transform-origin: 50% 80%;
+    }
+
+    .egg-coffee:hover .egg-coffee-cup {
+      transform: rotate(-8deg);
+      transition: transform 0.25s var(--ease);
+    }
+
+    .egg-coffee-count {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      padding: 2px 7px;
+      border-radius: 100px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(-50%);
+      /* a footer-coloured ring so it reads as floating over any text beneath */
+      box-shadow: 0 0 0 3px var(--paper2);
+    }
+
+    .egg-coffee-count.is-over {
+      background: var(--red);
+    }
+
+    /* the back-to-top button sits over the footer's right edge on mid-width screens */
+    @media (min-width: 769px) and (max-width: 1220px) {
+      .footer-inner {
+        padding-right: 3rem;
+      }
+    }
+
+    /* phones: the cup leads, so a longer message never shifts it under a thumb */
+    @media (max-width: 768px) {
+      .footer-r.has-coffee {
+        flex-direction: row-reverse;
+        justify-content: flex-end;
+        align-items: flex-start;
+        gap: 8px;
+        white-space: normal;
+      }
+
+      .egg-coffee {
+        padding: 8px;
+        margin: -8px;
+      }
+
+      .egg-coffee-count {
+        left: 8px;
+        transform: none;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      const EASTER_EGGS = {
+        terminal: true, /* type "sudo" anywhere */
+        pitStop: true,  /* type "abubaker" anywhere */
+        consoleHello: true, /* open devtools */
+        coffee: true,   /* click the ☕ in the footer */
+      };
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const hasGsap = typeof gsap !== "undefined";
+
+      /* keys typed while the user is writing somewhere never count */
+      function isTypingTarget(el) {
+        return !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+      }
+
+      /* ── egg: terminal ─────────────────────────────────── */
+      function terminalEgg() {
+        const TRIGGER = "sudo";
+        let buffer = "";
+        let root, win, body, out, input, typed;
+        let isOpen = false;
+        let lastFocus = null;
+        const history = [];
+        let historyAt = 0;
+
+        function build() {
+          root = document.createElement("div");
+          root.className = "egg-term";
+          root.hidden = true;
+          root.innerHTML =
+            '<div class="egg-term-window" role="dialog" aria-modal="true" aria-label="Terminal easter egg">' +
+            '<div class="egg-term-bar" aria-hidden="true">' +
+            '<span class="egg-term-dot"></span><span class="egg-term-dot"></span><span class="egg-term-dot"></span>' +
+            '<span class="egg-term-name">guest@abubaker: ~</span>' +
+            "</div>" +
+            '<div class="egg-term-body" data-lenis-prevent>' +
+            '<div class="egg-term-out" aria-live="polite"></div>' +
+            '<label class="egg-term-line">' +
+            '<span class="egg-term-prompt" aria-hidden="true">guest@abubaker:~$&nbsp;</span>' +
+            '<span class="egg-term-typed" aria-hidden="true"></span>' +
+            '<input class="egg-term-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command">' +
+            '<span class="egg-term-caret" aria-hidden="true"></span>' +
+            "</label>" +
+            "</div>" +
+            "</div>";
+          document.body.appendChild(root);
+
+          win = root.querySelector(".egg-term-window");
+          body = root.querySelector(".egg-term-body");
+          out = root.querySelector(".egg-term-out");
+          input = root.querySelector(".egg-term-input");
+          typed = root.querySelector(".egg-term-typed");
+
+          input.addEventListener("input", () => (typed.textContent = input.value));
+          input.addEventListener("keydown", onInputKey);
+          body.addEventListener("click", () => input.focus());
+          root.addEventListener("mousedown", (e) => {
+            if (e.target === root) e.preventDefault();
+          });
+          root.addEventListener("click", (e) => {
+            if (e.target === root) close();
+          });
+        }
+
+        function print(text, cls) {
+          const p = document.createElement("p");
+          p.textContent = text;
+          if (cls) p.className = cls;
+          out.appendChild(p);
+          body.scrollTop = body.scrollHeight;
+        }
+
+        function skillsText() {
+          const groups = document.querySelectorAll(".skills-right > div");
+          if (!groups.length) return ["skills section not found — trust me, there are skills."];
+          return Array.from(groups).map((g) => {
+            const name = g.querySelector(".skill-group-title").textContent.trim();
+            const items = Array.from(g.querySelectorAll(".skill-item")).map((s) => s.textContent.trim());
+            return name.padEnd(10) + items.join(", ");
+          });
+        }
+
+        function projectsText() {
+          const data = typeof projectsData !== "undefined" ? projectsData : [];
+          /* same order and numbering as the work grid */
+          const cards = document.querySelectorAll(".work-card[data-project]");
+          const ordered = Array.from(cards).map((c) => data[+c.dataset.project]).filter(Boolean);
+          const list = ordered.length ? ordered : data;
+          if (!list.length) return ["no projects loaded. suspicious."];
+          const w = String(list.length).length;
+          return list.map((p, i) => String(i + 1).padStart(w, "0") + "  " + p.title);
+        }
+
+        const COMMANDS = {
+          help: () => [
+            "available commands:",
+            "  whoami     who is this guy",
+            "  projects   things I've built",
+            "  skills     what I build them with",
+            "  coffee     fuel status",
+            "  clear      clear the screen",
+            "  exit       close the terminal (or press esc)",
+          ],
+          whoami: () => [
+            "abubaker — cs student building ai/ml things, breaking them, and calling it research.",
+          ],
+          projects: projectsText,
+          skills: skillsText,
+          coffee: () => ["☕ caffeine levels: 94%. the remaining 6% is also coffee, just decaf and disappointed."],
+          sudo: () => ["nice try. you're already in."],
+          clear: () => {
+            out.innerHTML = "";
+            return [];
+          },
+          exit: () => {
+            close();
+            return [];
+          },
+        };
+
+        function run(raw) {
+          const cmd = raw.trim();
+          print("guest@abubaker:~$ " + raw, "is-dim");
+          if (!cmd) return;
+
+          history.push(cmd);
+          historyAt = history.length;
+
+          const fn = COMMANDS[cmd.toLowerCase()];
+          if (!fn) {
+            print("command not found: " + cmd + ", try 'help'", "is-err");
+            return;
+          }
+          fn().forEach((line) => print(line));
+        }
+
+        function setInput(v) {
+          input.value = v;
+          typed.textContent = v;
+        }
+
+        function onInputKey(e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const v = input.value;
+            setInput("");
+            run(v);
+          } else if (e.key === "ArrowUp" && history.length) {
+            e.preventDefault();
+            historyAt = Math.max(0, historyAt - 1);
+            setInput(history[historyAt]);
+          } else if (e.key === "ArrowDown" && history.length) {
+            e.preventDefault();
+            historyAt = Math.min(history.length, historyAt + 1);
+            setInput(history[historyAt] || "");
+          } else if (e.key === "l" && e.ctrlKey) {
+            e.preventDefault();
+            out.innerHTML = "";
+          }
+        }
+
+        function open() {
+          if (isOpen) return;
+          if (!root) build();
+          isOpen = true;
+          lastFocus = document.activeElement;
+
+          if (!out.childElementCount) {
+            print("welcome, root. well — guest. type 'help' to look around.", "is-dim");
+          }
+          root.hidden = false;
+          if (window.site && window.site.lenis) window.site.lenis.stop();
+          input.focus({ preventScroll: true });
+
+          if (hasGsap && !reduceMotion) {
+            gsap.killTweensOf([root, win]);
+            gsap.fromTo(root, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" });
+            gsap.fromTo(win, { y: 28, scale: 0.97, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.38, ease: "power3.out" });
+          }
+        }
+
+        function close() {
+          if (!isOpen) return;
+          isOpen = false;
+
+          const done = () => {
+            root.hidden = true;
+            setInput("");
+            if (window.site && window.site.lenis) window.site.lenis.start();
+            if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+          };
+
+          if (hasGsap && !reduceMotion) {
+            gsap.killTweensOf([root, win]);
+            gsap.to(win, { y: 16, scale: 0.98, opacity: 0, duration: 0.2, ease: "power2.in" });
+            gsap.to(root, { opacity: 0, duration: 0.22, ease: "power2.in", onComplete: done });
+          } else {
+            done();
+          }
+        }
+
+        document.addEventListener("keydown", (e) => {
+          if (isOpen) {
+            if (e.key === "Escape") {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              close();
+            } else if (e.key === "Tab") {
+              /* the input is the only stop inside the dialog */
+              e.preventDefault();
+              input.focus();
+            }
+            return;
+          }
+
+          if (e.ctrlKey || e.metaKey || e.altKey || isTypingTarget(e.target)) {
+            buffer = "";
+            return;
+          }
+          if (e.key.length !== 1) return;
+
+          buffer = (buffer + e.key.toLowerCase()).slice(-TRIGGER.length);
+          if (buffer !== TRIGGER) return;
+          buffer = "";
+
+          /* don't stack on top of an open project modal */
+          const modal = document.getElementById("project-modal");
+          if (modal && modal.classList.contains("active")) return;
+          /* focus moves into the terminal mid-keystroke: keep the "o" out of it */
+          e.preventDefault();
+          open();
+        }, true);
+      }
+
+      /* ── egg: pit stop ─────────────────────────────────
+         Striped wipe sweeps across, the screen flips to a
+         chequered flag, confetti pops, and it all clears in
+         about two seconds. Purely visual: pointer-events none,
+         hidden from assistive tech, removed when finished.   */
+      function pitStopEgg() {
+        const CODE = "abubaker".split("");
+        const COOLDOWN_MS = 10000;
+        const COLORS = ["#c0392b", "#1a1714", "#f5f0e8", "#d9a441", "#e07a6e"];
+        let recent = [];
+        let running = false;
+        let lastRun = -Infinity;
+
+        document.addEventListener("keydown", (e) => {
+          if (isTypingTarget(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+          /* letters only: a lone Shift (typing it in caps) shouldn't break the run */
+          if (e.key.length !== 1) return;
+          recent.push(e.key.toLowerCase());
+          if (recent.length > CODE.length) recent.shift();
+          if (recent.join() !== CODE.join()) return;
+          recent = [];
+
+          if (running || performance.now() - lastRun < COOLDOWN_MS) return;
+          if (typeof gsap === "undefined") return;
+          play();
+        });
+
+        function el(cls, parent) {
+          const d = document.createElement("div");
+          d.className = cls;
+          parent.appendChild(d);
+          return d;
+        }
+
+        function play() {
+          running = true;
+          const root = el("egg-pit", document.body);
+          root.setAttribute("aria-hidden", "true");
+
+          const checker = el("egg-pit-checker", root);
+          const label = el("egg-pit-label", root);
+          label.innerHTML = "box, box &mdash; pit stop <b>1.9s</b>";
+
+          const finish = () => {
+            root.remove();
+            running = false;
+            lastRun = performance.now();
+          };
+
+          /* reduced motion: a quiet flag and label, no sweep, no confetti */
+          if (reduceMotion) {
+            gsap.set(label, { xPercent: -50, yPercent: -50 });
+            gsap.timeline({ onComplete: finish })
+              .to([checker, label], { opacity: (i) => (i ? 1 : 0.18), duration: 0.2 })
+              .to([checker, label], { opacity: 0, duration: 0.3 }, 1.3);
+            return;
+          }
+
+          /* the wipe: kerb stripes, a wide ink band that covers the screen, kerb stripes */
+          const strip = el("egg-pit-strip", root);
+          const bands = [
+            ["#c0392b", 7], [null, 2], ["#f5f0e8", 3], [null, 2],
+            ["#1a1714", 150],
+            ["#d9a441", 3], [null, 2], ["#c0392b", 7],
+          ];
+          bands.forEach(([color, w]) => {
+            const s = document.createElement("span");
+            s.style.width = w + "vmax";
+            if (color) s.style.background = color;
+            strip.appendChild(s);
+          });
+
+          const vmax = Math.max(innerWidth, innerHeight) / 100;
+          const stripW = bands.reduce((n, b) => n + b[1], 0) * vmax;
+          /* just enough to start and end fully off-screen at the tilt */
+          const travel = innerWidth / 2 + stripW / 2 + 28 * vmax;
+
+          gsap.set(strip, { xPercent: -50, yPercent: -50, rotation: -16, x: -travel });
+          gsap.set(label, { xPercent: -50, yPercent: -50, scale: 0.9 });
+
+          const tl = gsap.timeline({ onComplete: finish });
+
+          /* symmetric ease: the strip is centred (ink band over the whole screen) at exactly half-time */
+          const SWEEP = 0.9;
+          tl.to(strip, { x: travel, duration: SWEEP, ease: "power1.inOut" }, 0)
+            .set(checker, { opacity: 1 }, SWEEP / 2)
+            /* drift the layer itself (it overhangs by one tile), so the flag moves on the GPU without repainting */
+            .fromTo(checker, { x: -64, y: -32 }, { x: 0, y: 0, duration: 1.2, ease: "none" }, SWEEP / 2)
+            .to(label, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)" }, 0.56)
+            .add(() => confetti(root), 0.62)
+            .to([checker, label], { opacity: 0, duration: 0.45, ease: "power2.in" }, 1.3)
+            /* leave room for the last confetti to fall */
+            .to({}, { duration: 0.001 }, 2.0);
+        }
+
+        function confetti(root) {
+          const COUNT = window.innerWidth < 600 ? 44 : 80;
+          const spread = Math.min(innerWidth, 900) * 0.55;
+
+          for (let i = 0; i < COUNT; i++) {
+            const p = el("egg-pit-confetti", root);
+            const w = gsap.utils.random(5, 9);
+            p.style.width = w + "px";
+            p.style.height = w * gsap.utils.random(1.3, 2) + "px";
+            p.style.background = COLORS[i % COLORS.length];
+
+            const angle = gsap.utils.random(-Math.PI, 0); /* upper half: a burst, then gravity */
+            const power = gsap.utils.random(0.35, 1);
+            const dx = Math.cos(angle) * spread * power;
+            const rise = Math.sin(angle) * innerHeight * 0.38 * power;
+            const fall = innerHeight * gsap.utils.random(0.45, 0.7);
+
+            gsap.set(p, { xPercent: -50, yPercent: -50, rotation: gsap.utils.random(0, 360) });
+            gsap.to(p, { x: dx, rotation: "+=" + gsap.utils.random(-540, 540), duration: 1.3, ease: "power1.out" });
+            gsap.timeline()
+              .to(p, { y: rise, duration: 0.38, ease: "power2.out" })
+              .to(p, { y: rise + fall, duration: 0.95, ease: "power2.in" })
+              .to(p, { opacity: 0, duration: 0.35, ease: "none" }, 0.95);
+          }
+        }
+      }
+
+      /* ── egg: console hello ────────────────────────────
+         One styled log for people who open devtools. A single
+         console.log call keeps it to one tidy group of lines.  */
+      function consoleEgg() {
+        const title = "font: italic 300 22px Fraunces, Georgia, serif; color: #c0392b; padding: 6px 0 2px;";
+        const body = "font: 12px 'DM Mono', ui-monospace, monospace; color: #7a7469; line-height: 1.8;";
+        const accent = "font: 12px 'DM Mono', ui-monospace, monospace; color: #c0392b; line-height: 1.8;";
+
+        console.log(
+          "%chey, since you're already here 👋\n" +
+          "%cinspecting the source? it's one html file. the bugs are hand-crafted too.\n" +
+          "%cpsst — try typing %csudo%c on the page.\n" +
+          "%c→ https://github.com/ABUBAK3R-K",
+          title, body, body, accent, body, accent
+        );
+      }
+
+      /* ── egg: coffee counter ───────────────────────────
+         Turns the footer's ☕ into a button. The count lives
+         only in memory (resets on refresh); the footer line
+         changes as it climbs.                                  */
+      function coffeeEgg() {
+        const host = document.querySelector("footer .footer-r");
+        if (!host || !host.textContent.includes("☕")) return;
+
+        const original = host.textContent.replace("☕", "").trim();
+        const TIERS = [
+          { from: 0, text: original },
+          { from: 5, text: "okay that's enough coffee" },
+          { from: 10, text: "you've had too much caffeine, please hydrate 💧" },
+          { from: 20, text: "the developer is now vibrating at a frequency only dogs can hear" },
+        ];
+        const tierFor = (n) => TIERS.filter((t) => n >= t.from).pop();
+
+        host.textContent = "";
+        host.classList.add("has-coffee");
+        host.innerHTML =
+          '<span class="egg-coffee-msg" aria-live="polite"></span>' +
+          '<button type="button" class="egg-coffee" aria-label="Pour another coffee">' +
+          '<span class="egg-coffee-cup" aria-hidden="true">☕</span>' +
+          '<span class="egg-coffee-count" aria-hidden="true"></span>' +
+          "</button>";
+
+        const msg = host.querySelector(".egg-coffee-msg");
+        const btn = host.querySelector(".egg-coffee");
+        const cup = host.querySelector(".egg-coffee-cup");
+        const badge = host.querySelector(".egg-coffee-count");
+        msg.textContent = original;
+
+        const motion = hasGsap && !reduceMotion;
+        const phone = window.matchMedia("(max-width: 768px)");
+        let count = 0;
+        let tier = TIERS[0];
+        let hideBadge = null;
+
+        btn.addEventListener("click", () => {
+          count++;
+          badge.textContent = count === 1 ? "1 cup" : count + " cups";
+          badge.classList.toggle("is-over", count >= 10);
+          btn.setAttribute("aria-label", "Pour another coffee (" + badge.textContent + " so far)");
+
+          const next = tierFor(count);
+          if (next !== tier) {
+            tier = next;
+            if (motion) {
+              gsap.timeline()
+                .to(msg, { opacity: 0, y: 3, duration: 0.15, ease: "power2.in" })
+                .add(() => (msg.textContent = next.text))
+                .to(msg, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" });
+            } else {
+              msg.textContent = next.text;
+            }
+          }
+
+          if (!motion) {
+            badge.style.opacity = "1";
+            clearTimeout(hideBadge);
+            hideBadge = setTimeout(() => (badge.style.opacity = "0"), 1600);
+            return;
+          }
+
+          /* the cup: a springy bounce, which turns into a jitter once over-caffeinated */
+          gsap.killTweensOf(cup);
+          if (count >= 10) {
+            gsap.fromTo(cup, { scale: 1.25, x: 0 }, {
+              scale: 1,
+              duration: 0.45,
+              ease: "elastic.out(1.1, 0.35)",
+            });
+            gsap.fromTo(cup, { x: -2 }, { x: 2, duration: 0.045, repeat: 5, yoyo: true, ease: "none", onComplete: () => gsap.set(cup, { x: 0 }) });
+          } else {
+            gsap.timeline()
+              .fromTo(cup, { scale: 1, y: 0 }, { scale: 1.35, y: -4, duration: 0.12, ease: "power2.out" })
+              .to(cup, { scale: 1, y: 0, duration: 0.5, ease: "elastic.out(1.2, 0.4)" });
+          }
+
+          /* the badge pops on each pour and slips away after a pause.
+             GSAP owns its transform, so the centring lives here too. */
+          const centred = !phone.matches;
+          gsap.killTweensOf(badge);
+          gsap.fromTo(badge,
+            { opacity: 1, y: 4, scale: 0.85, xPercent: centred ? -50 : 0, x: 0 },
+            { y: 0, scale: 1, duration: 0.3, ease: "back.out(2.5)" });
+          gsap.to(badge, { opacity: 0, y: -4, duration: 0.3, ease: "power2.in", delay: 1.6 });
+        });
+      }
+
+      if (EASTER_EGGS.consoleHello) consoleEgg();
+      if (EASTER_EGGS.coffee) coffeeEgg();
+      if (EASTER_EGGS.terminal) terminalEgg();
+      if (EASTER_EGGS.pitStop) pitStopEgg();
     })();
   </script>
 </body>
