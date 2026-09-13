@@ -15,6 +15,8 @@
     rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
   <style>
     /* ── RESET ───────────────────────────────────────────── */
     *,
@@ -25,8 +27,23 @@
       padding: 0;
     }
 
-    html {
+    /* native smooth scroll is only the fallback; Lenis takes over when it loads */
+    html:not(.lenis) {
       scroll-behavior: smooth;
+    }
+
+    /* Lenis essentials (from lenis/dist/lenis.css) */
+    html.lenis,
+    html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-stopped {
+      overflow: clip;
+    }
+
+    .lenis [data-lenis-prevent] {
+      overscroll-behavior: contain;
     }
 
     /* no blue tap flash on mobile, no blue focus ring anywhere */
@@ -136,25 +153,34 @@
       position: relative;
     }
 
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: var(--red);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.25s var(--ease);
-    }
-
     .nav-links a:hover {
       color: var(--ink);
     }
 
-    .nav-links a:hover::after {
-      transform: scaleX(1);
+    /* ── DRAWN UNDERLINE ─────────────────────────────────────
+       A 1px background line: grows in from the left on hover and
+       leaves through the right on mouse-out. Only the size is
+       transitioned, so the anchor jump is never visible.      */
+    .u-link {
+      text-decoration: none;
+      background-image: linear-gradient(var(--u-color, currentColor), var(--u-color, currentColor));
+      background-repeat: no-repeat;
+      background-position: 100% 100%;
+      background-size: 0% 1px;
+      padding-bottom: 2px;
+      transition:
+        background-size 0.32s var(--ease),
+        color 0.2s;
+    }
+
+    .u-link:hover,
+    .u-link:focus-visible {
+      background-position: 0% 100%;
+      background-size: 100% 1px;
+    }
+
+    .nav-links a.u-link {
+      --u-color: var(--red);
     }
 
     /* hamburger — mobile only, hidden on desktop */
@@ -276,6 +302,17 @@
       opacity: 0;
     }
 
+    /* split-type words: inline-block so they can lift independently */
+    .hero-title .word {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      will-change: transform;
+    }
+
     .hero-title strong {
       font-weight: 300;
       font-style: italic;
@@ -378,23 +415,50 @@
       gap: 5px;
     }
 
+    /* live indicator: a steady core that breathes, and a faint ring
+       that swells out of it once per beat */
     .avail-dot {
-      width: 5px;
-      height: 5px;
+      position: relative;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--red);
-      animation: pulse-red 2s ease-in-out infinite;
+      animation: avail-breathe 2.4s ease-in-out infinite;
     }
 
-    @keyframes pulse-red {
+    .avail-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--red);
+      animation: avail-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes avail-breathe {
 
       0%,
       100% {
+        transform: scale(1);
         opacity: 1;
       }
 
       50% {
-        opacity: 0.3;
+        transform: scale(0.82);
+        opacity: 0.7;
+      }
+    }
+
+    @keyframes avail-ring {
+      0% {
+        transform: scale(1);
+        opacity: 0.45;
+      }
+
+      70%,
+      100% {
+        transform: scale(2.8);
+        opacity: 0;
       }
     }
 
@@ -905,6 +969,24 @@
       border-color: var(--ink4);
     }
 
+    /* the label tips up a touch on hover — the rule underneath stays put */
+    .skill-item span {
+      display: inline-block;
+      transform-origin: 0% 70%;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @supports (transition-timing-function: linear(0, 1)) {
+      .skill-item span {
+        /* spring: light overshoot, settles in ~450ms */
+        transition-timing-function: linear(0, 0.2 5%, 0.63 13%, 0.97 21%, 1.1 28%, 1.12 33%, 1.08 40%, 1.01 50%, 0.99 58%, 1 72%, 1);
+      }
+    }
+
+    .skill-item:hover span {
+      transform: translateX(3px) scale(1.06) rotate(-2deg);
+    }
+
     /* ── GITHUB ACTIVITY ─────────────────────────────────── */
     #github {
       border-top: 1px solid var(--rule);
@@ -937,16 +1019,10 @@
     .gh-handle {
       font-size: 12px;
       color: var(--ink2);
-      text-decoration: none;
-      border-bottom: 1px solid var(--rule-h);
-      transition:
-        color 0.2s,
-        border-color 0.2s;
     }
 
     .gh-handle:hover {
       color: var(--red);
-      border-color: rgba(192, 57, 43, 0.35);
     }
 
     .gh-total {
@@ -1067,6 +1143,11 @@
     .gh-cell.is-void {
       background: none;
       box-shadow: none;
+    }
+
+    /* GSAP owns the transform while the grid fills in */
+    .gh-grid.is-filling .gh-cell {
+      transition: none;
     }
 
     .gh-grid .gh-cell:not(.is-void):hover {
@@ -1282,17 +1363,11 @@
       font-weight: 300;
       font-style: italic;
       color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--rule-h);
-      padding-bottom: 2px;
-      transition:
-        color 0.2s,
-        border-color 0.2s;
+      padding-bottom: 3px;
     }
 
     .contact-email:hover {
       color: var(--red);
-      border-color: rgba(192, 57, 43, 0.4);
     }
 
     .social-stack {
@@ -1369,8 +1444,84 @@
       color: var(--ink);
     }
 
+    /* ── BACK TO TOP ─────────────────────────────────────── */
+    .to-top {
+      position: fixed;
+      right: 1.75rem;
+      bottom: 1.75rem;
+      z-index: 80;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      appearance: none;
+      border: 1px solid var(--rule-h);
+      border-radius: 50%;
+      background: rgba(245, 240, 232, 0.9);
+      backdrop-filter: blur(8px);
+      color: var(--ink3);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition:
+        opacity 0.3s var(--ease),
+        transform 0.3s var(--ease),
+        visibility 0s linear 0.3s,
+        color 0.2s,
+        border-color 0.2s;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition-delay: 0s;
+    }
+
+    .to-top:hover {
+      color: var(--red);
+      border-color: rgba(192, 57, 43, 0.4);
+    }
+
+    .to-top svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .to-top:hover svg {
+      transform: translateY(-2px);
+    }
+
+    /* ── REDUCED MOTION ──────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+
+      .avail-dot,
+      .avail-dot::after {
+        animation: none;
+      }
+
+      .skill-item span,
+      .u-link,
+      .to-top {
+        transition-duration: 0.01ms;
+      }
+    }
+
     /* ── RESPONSIVE ──────────────────────────────────────── */
     @media (max-width: 768px) {
+
+      .to-top {
+        right: 1rem;
+        bottom: 1rem;
+      }
+
+      /* the sheet rows carry their own index numeral instead */
+      .nav-links a.u-link {
+        background-size: 0% 1px;
+      }
 
       section,
       .nav {
@@ -1426,6 +1577,8 @@
       .modal-content {
         padding: 2rem 1.5rem;
         max-height: 92vh;
+        /* dvh tracks the collapsing browser toolbar on phones */
+        max-height: 92dvh;
       }
 
       .modal-title {
@@ -1480,8 +1633,9 @@
         flex-direction: column;
         gap: 0;
         padding: 0.25rem 1.5rem 1rem;
-        background: rgba(245, 240, 232, 0.98);
-        backdrop-filter: blur(10px);
+        /* opaque: a nested backdrop-filter inside the blurred nav bar
+           renders the page through the sheet in Chromium */
+        background: var(--paper);
         border-bottom: 1px solid var(--rule);
         box-shadow: 0 26px 44px -30px rgba(26, 23, 20, 0.5);
         opacity: 0;
@@ -1538,6 +1692,181 @@
       footer {
         padding: 1rem 1.5rem;
       }
+
+      /* the section ids set their own padding, which outranks the plain
+         `section` rule above — restate it so phones get the 1.5rem gutter */
+      #work,
+      #skills,
+      #github,
+      #about {
+        padding: 4rem 1.5rem;
+      }
+
+      #contact {
+        padding: 4.5rem 1.5rem 5rem;
+      }
+
+      #home {
+        padding-top: calc(56px + 2.5rem);
+        padding-bottom: 3.5rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.6rem, 12.5vw, 3.4rem);
+        margin-bottom: 1.5rem;
+      }
+
+      .hero-desc {
+        margin-bottom: 2rem;
+      }
+
+      .section-header {
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .section-count {
+        white-space: nowrap;
+      }
+
+      /* a comfortable 44px tap target, bars re-centred inside it */
+      .nav-toggle {
+        width: 44px;
+        height: 44px;
+        margin-right: -10px;
+      }
+
+      .nav-toggle-bar {
+        left: 13px;
+      }
+
+      .nav-toggle-bar:nth-child(1) {
+        top: 17px;
+      }
+
+      .nav-toggle-bar:nth-child(2) {
+        top: 21.5px;
+      }
+
+      .nav-toggle-bar:nth-child(3) {
+        top: 26px;
+      }
+
+      .gh-head {
+        margin-bottom: 1.25rem;
+      }
+
+      .gh-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem 1rem;
+        width: 100%;
+      }
+
+      .contact-big {
+        margin-bottom: 2rem;
+      }
+
+      .contact-email {
+        overflow-wrap: anywhere;
+      }
+
+      .social-stack {
+        flex-wrap: wrap;
+        gap: 0.25rem 1.15rem;
+      }
+
+      /* taller hit area without changing how the links look */
+      .social-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        background-position: 100% calc(100% - 9px);
+      }
+
+      .social-link:hover,
+      .social-link:focus-visible {
+        background-position: 0% calc(100% - 9px);
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+        /* keep clear of the back-to-top button */
+        padding-right: 2.5rem;
+      }
+
+      .footer-r {
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 400px) {
+
+      .hero-actions {
+        gap: 10px;
+      }
+
+      .hero-actions button {
+        flex: 1 1 0;
+        padding-left: 12px;
+        padding-right: 12px;
+        white-space: nowrap;
+      }
+
+      .work-card,
+      .work-card.featured {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .work-card-arrow {
+        top: 1.1rem;
+        right: 1.1rem;
+      }
+
+      .modal-overlay {
+        padding: 0.75rem;
+      }
+
+      .modal-content {
+        padding: 1.75rem 1.25rem;
+      }
+
+      .modal-links {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .modal-link {
+        justify-content: center;
+        padding: 11px 16px;
+      }
+    }
+
+    /* phones don't hover: stop a tapped card staying "lit" after the modal closes */
+    @media (hover: none) {
+
+      .work-card:hover {
+        background: var(--paper);
+      }
+
+      .work-card:hover::before {
+        transform: scaleX(0);
+      }
+
+      .work-card:hover::after {
+        opacity: 0;
+      }
+
+      .work-card:hover .work-card-num {
+        color: var(--ink4);
+      }
+
+      .skill-item:hover span {
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -1553,12 +1882,12 @@
         <span class="nav-toggle-bar"></span>
       </button>
       <ul class="nav-links" id="nav-links">
-        <li><a href="#home" data-index="01">home</a></li>
-        <li><a href="#work" data-index="02">work</a></li>
-        <li><a href="#skills" data-index="03">skills</a></li>
-        <li><a href="#github" data-index="04">github</a></li>
-        <li><a href="#about" data-index="05">about</a></li>
-        <li><a href="#contact" data-index="06">contact</a></li>
+        <li><a href="#home" class="u-link" data-index="01">home</a></li>
+        <li><a href="#work" class="u-link" data-index="02">work</a></li>
+        <li><a href="#skills" class="u-link" data-index="03">skills</a></li>
+        <li><a href="#github" class="u-link" data-index="04">github</a></li>
+        <li><a href="#about" class="u-link" data-index="05">about</a></li>
+        <li><a href="#contact" class="u-link" data-index="06">contact</a></li>
       </ul>
     </div>
   </nav>
@@ -1579,18 +1908,10 @@
         the occasional urge to make life unnecessarily complicated with code.
       </p>
       <div class="hero-actions">
-        <button class="btn-primary" onclick="
-              document
-                .getElementById('contact')
-                .scrollIntoView({ behavior: 'smooth' })
-            ">
+        <button type="button" class="btn-primary" data-magnetic data-scroll-to="#contact">
           get in touch
         </button>
-        <button class="btn-outline" onclick="
-              document
-                .getElementById('work')
-                .scrollIntoView({ behavior: 'smooth' })
-            ">
+        <button type="button" class="btn-outline" data-magnetic data-scroll-to="#work">
           see my work
         </button>
       </div>
@@ -1840,31 +2161,31 @@
           <div>
             <div class="skill-group-title">frontend</div>
             <div class="skill-list">
-              <div class="skill-item">javascript</div>
-              <div class="skill-item">typescript</div>
-              <div class="skill-item">react.js</div>
-              <div class="skill-item">next.js</div>
-              <div class="skill-item">tailwind css</div>
+              <div class="skill-item"><span>javascript</span></div>
+              <div class="skill-item"><span>typescript</span></div>
+              <div class="skill-item"><span>react.js</span></div>
+              <div class="skill-item"><span>next.js</span></div>
+              <div class="skill-item"><span>tailwind css</span></div>
             </div>
           </div>
           <div>
             <div class="skill-group-title">backend</div>
             <div class="skill-list">
-              <div class="skill-item">python</div>
-              <div class="skill-item">fastAPI</div>
-              <div class="skill-item">restAPIs</div>
-              <div class="skill-item">postgresql</div>
-              <div class="skill-item">flask</div>
+              <div class="skill-item"><span>python</span></div>
+              <div class="skill-item"><span>fastAPI</span></div>
+              <div class="skill-item"><span>restAPIs</span></div>
+              <div class="skill-item"><span>postgresql</span></div>
+              <div class="skill-item"><span>flask</span></div>
             </div>
           </div>
           <div>
             <div class="skill-group-title">tools</div>
             <div class="skill-list">
-              <div class="skill-item">git / github</div>
-              <div class="skill-item">docker</div>
-              <div class="skill-item">hugging face</div>
-              <div class="skill-item">postman</div>
-              <div class="skill-item">vercel</div>
+              <div class="skill-item"><span>git / github</span></div>
+              <div class="skill-item"><span>docker</span></div>
+              <div class="skill-item"><span>hugging face</span></div>
+              <div class="skill-item"><span>postman</span></div>
+              <div class="skill-item"><span>vercel</span></div>
             </div>
           </div>
         </div>
@@ -1882,7 +2203,7 @@
       <div class="gh-body">
         <div class="gh-frame" id="gh-frame">
           <div class="gh-head">
-            <a href="https://github.com/ABUBAK3R-K" target="_blank" rel="noopener" class="gh-handle">@ABUBAK3R-K &#8599;</a>
+            <a href="https://github.com/ABUBAK3R-K" target="_blank" rel="noopener" class="gh-handle u-link">@ABUBAK3R-K &#8599;</a>
             <span class="gh-total" id="gh-total">loading contributions&hellip;</span>
           </div>
           <div class="gh-scroll">
@@ -1982,13 +2303,13 @@
         <div class="contact-row">
           <div class="contact-email-wrap">
             <div class="contact-label">drop a line</div>
-            <a href="mailto:abubakerkadli82@gmail.com" class="contact-email">abubakerkadli82@gmail.com</a>
+            <a href="mailto:abubakerkadli82@gmail.com" class="contact-email u-link">abubakerkadli82@gmail.com</a>
           </div>
           <div class="social-stack">
-            <a href="https://github.com/ABUBAK3R-K" class="social-link">github</a>
-            <a href="https://www.linkedin.com/in/abubaker-kadli-4939a72b9/" class="social-link">linkedin</a>
+            <a href="https://github.com/ABUBAK3R-K" class="social-link u-link">github</a>
+            <a href="https://www.linkedin.com/in/abubaker-kadli-4939a72b9/" class="social-link u-link">linkedin</a>
             <a href="https://x.com/abubak3r_k" target="_blank" class="social-link" style="display:inline-flex;align-items:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-            <a href="Abubaker's-resume.pdf" target="_blank" class="social-link">resume</a>
+            <a href="Abubaker_Kadli_Full_Stack_Resume.pdf" target="_blank" class="social-link u-link">resume</a>
           </div>
         </div>
       </div>
@@ -2007,70 +2328,192 @@
     </div>
   </footer>
 
+  <!-- ── BACK TO TOP ───────────────────────── -->
+
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top" tabindex="-1">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" /></svg>
+  </button>
+
   <!-- ── GSAP ───────────────────────────────────────────────── -->
   <script>
     gsap.registerPlugin(ScrollTrigger);
 
-    /* hero */
-    gsap.set(
-      [
-        ".home-eyebrow",
-        ".hero-title",
-        ".hero-desc",
-        ".hero-actions",
-        ".home-right",
-      ],
-      { y: 24 },
-    );
+    const motionOK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-    tl.to(".home-eyebrow", { opacity: 1, y: 0, duration: 0.7 }, 0.25)
-      .to(".hero-title", { opacity: 1, y: 0, duration: 0.9 }, 0.4)
-      .to(".hero-desc", { opacity: 1, y: 0, duration: 0.7 }, 0.65)
-      .to(".hero-actions", { opacity: 1, y: 0, duration: 0.6 }, 0.8)
-      .to(".home-right", { opacity: 1, y: 0, duration: 0.8 }, 0.55);
+    /* ── SMOOTH SCROLL ─────────────────────────────────────
+       Lenis drives the page on GSAP's ticker, so ScrollTrigger
+       reads the exact same scroll position every frame. Touch
+       keeps native scrolling; reduced-motion skips Lenis.     */
+    const site = (window.site = { lenis: null });
 
-    /* work cards: stagger the contents, never the card itself, so the
-       hairline grid behind it is never exposed mid-animation */
+    if (motionOK && typeof Lenis !== "undefined") {
+      const lenis = new Lenis({ lerp: 0.1 });
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+      site.lenis = lenis;
+    }
+
+    site.scrollTo = function (target, opts) {
+      opts = opts || {};
+      if (site.lenis) {
+        site.lenis.scrollTo(target, { duration: 1.1, ...opts });
+        return;
+      }
+      if (typeof target === "number") {
+        window.scrollTo({ top: target, behavior: motionOK ? "smooth" : "auto" });
+      } else {
+        const el = typeof target === "string" ? document.querySelector(target) : target;
+        if (el) el.scrollIntoView({ behavior: motionOK ? "smooth" : "auto", block: "start" });
+      }
+    };
+
+    /* in-page anchors and the hero buttons go through the same path */
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest('a[href^="#"], [data-scroll-to]');
+      if (!trigger) return;
+      const sel = trigger.dataset.scrollTo || trigger.getAttribute("href");
+      if (!sel || sel === "#") return;
+      const el = document.querySelector(sel);
+      if (!el) return;
+      e.preventDefault();
+      site.scrollTo(sel === "#home" ? 0 : el);
+    });
+
+    /* ── HERO ──────────────────────────────────────────────
+       The heading is split into words and each one lifts in;
+       everything else follows on the same timeline.           */
+    const heroTitle = document.querySelector(".hero-title");
+    const heroRest = [".home-eyebrow", ".hero-desc", ".hero-actions", ".home-right"];
+
+    if (!motionOK) {
+      gsap.set([heroTitle, ...heroRest], { opacity: 1 });
+    } else {
+      gsap.set(heroRest, { y: 20 });
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      if (typeof SplitType !== "undefined") {
+        const split = new SplitType(heroTitle, { types: "words", tagName: "span" });
+        gsap.set(heroTitle, { opacity: 1 });
+        gsap.set(split.words, { opacity: 0, yPercent: 45 });
+        tl.to(split.words, { opacity: 1, yPercent: 0, duration: 0.6, stagger: 0.07 }, 0.35);
+      } else {
+        gsap.set(heroTitle, { y: 20 });
+        tl.to(heroTitle, { opacity: 1, y: 0, duration: 0.6 }, 0.35);
+      }
+
+      tl.to(".home-eyebrow", { opacity: 1, y: 0, duration: 0.5 }, 0.2)
+        .to(".home-right", { opacity: 1, y: 0, duration: 0.6 }, 0.5)
+        .to(".hero-desc", { opacity: 1, y: 0, duration: 0.5 }, 0.62)
+        .to(".hero-actions", { opacity: 1, y: 0, duration: 0.45 }, 0.74);
+    }
+
+    /* ── MAGNETIC BUTTONS ──────────────────────────────────
+       Inside a 40px halo the button leans toward the cursor
+       (at most ~7px) and springs home when it leaves.          */
+    if (motionOK && finePointer) {
+      document.querySelectorAll("[data-magnetic]").forEach((btn) => {
+        const RADIUS = 40;
+        const PULL = 0.28;
+        const MAX = 7;
+        let xTo, yTo;
+        let engaged = false;
+
+        window.addEventListener("pointermove", (e) => {
+          const r = btn.getBoundingClientRect();
+          /* measure against the resting box, not the shifted one */
+          const cx = r.left + r.width / 2 - gsap.getProperty(btn, "x");
+          const cy = r.top + r.height / 2 - gsap.getProperty(btn, "y");
+          const dx = e.clientX - cx;
+          const dy = e.clientY - cy;
+          const inside =
+            Math.abs(dx) < r.width / 2 + RADIUS && Math.abs(dy) < r.height / 2 + RADIUS;
+
+          if (inside) {
+            if (!engaged) {
+              /* fresh followers each time: the spring-back tween overwrites the old ones */
+              xTo = gsap.quickTo(btn, "x", { duration: 0.4, ease: "power3.out" });
+              yTo = gsap.quickTo(btn, "y", { duration: 0.4, ease: "power3.out" });
+              engaged = true;
+            }
+            xTo(gsap.utils.clamp(-MAX, MAX, dx * PULL));
+            yTo(gsap.utils.clamp(-MAX, MAX, dy * PULL));
+          } else if (engaged) {
+            engaged = false;
+            gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.45)", overwrite: true });
+          }
+        }, { passive: true });
+      });
+    }
+
+    /* ── WORK CARDS ────────────────────────────────────────
+       Stagger the contents, never the card itself, so the
+       hairline grid behind it is never exposed mid-animation.
+       Cards that enter together are staggered ~70ms apart,
+       and each reveals exactly once.                          */
+    const CARD_PARTS = ":scope > *:not(.work-card-arrow)";
+
     window.revealWorkCard = function (el, delay) {
-      const parts = el.querySelectorAll(":scope > *:not(.work-card-arrow)");
       return gsap.fromTo(
-        parts,
-        { opacity: 0, y: 14 },
+        el.querySelectorAll(CARD_PARTS),
+        { opacity: 0, y: 16 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.55,
+          duration: 0.5,
           ease: "power2.out",
-          stagger: 0.05,
+          stagger: 0.04,
           delay: delay || 0,
           overwrite: true,
         },
       );
     };
 
-    gsap.utils.toArray(".work-card").forEach((el, i) => {
-      ScrollTrigger.create({
-        trigger: el,
-        start: "top 88%",
+    window.batchRevealWorkCards = function (cards) {
+      if (!motionOK) {
+        cards.forEach((el) => gsap.set(el.querySelectorAll(CARD_PARTS), { opacity: 1, y: 0 }));
+        return [];
+      }
+      cards.forEach((el) => gsap.set(el.querySelectorAll(CARD_PARTS), { opacity: 0, y: 16 }));
+      return ScrollTrigger.batch(cards, {
+        start: "top 90%",
         once: true,
-        onEnter: () => {
-          if (el.offsetParent !== null) window.revealWorkCard(el, i * 0.06);
-        },
+        onEnter: (batch) => batch.forEach((el, i) => window.revealWorkCard(el, i * 0.07)),
       });
-    });
+    };
 
-    /* sections */
+    window.batchRevealWorkCards(gsap.utils.toArray(".work-card:not(.hidden-project)"));
+
+    /* ── SECTIONS ──────────────────────────────────────── */
     [".skills-two-col", ".gh-body", ".about-body", ".contact-body"].forEach((sel) => {
       const el = document.querySelector(sel);
       if (!el) return;
+      if (!motionOK) return gsap.set(el, { opacity: 1, y: 0 });
       gsap.to(el, {
         opacity: 1,
         y: 0,
-        duration: 0.65,
+        duration: 0.5,
         ease: "power2.out",
-        scrollTrigger: { trigger: el, start: "top 86%" },
+        scrollTrigger: { trigger: el, start: "top 86%", once: true },
       });
+    });
+
+    /* ── BACK TO TOP ───────────────────────────────────── */
+    const toTop = document.getElementById("to-top");
+    const setToTop = (on) => {
+      toTop.classList.toggle("show", on);
+      toTop.tabIndex = on ? 0 : -1;
+    };
+    ScrollTrigger.create({
+      trigger: "#home",
+      start: "bottom 40%",
+      onEnter: () => setToTop(true),
+      onLeaveBack: () => setToTop(false),
+    });
+    toTop.addEventListener("click", () => {
+      site.scrollTo(0);
+      document.querySelector(".nav-logo").focus({ preventScroll: true });
     });
 
     /* ── MOBILE MENU ─────────────────────────────────────
@@ -2173,7 +2616,7 @@
   </script>
   <!-- ── PROJECT MODAL ──────────────────────────────────────── -->
   <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-    <div class="modal-content">
+    <div class="modal-content" data-lenis-prevent>
       <button class="modal-close" id="modal-close-btn" aria-label="Close project details">&times;</button>
       <div class="modal-header">
         <div class="modal-category" id="modal-category">Category</div>
@@ -2386,8 +2829,11 @@
     let originCard = null;
     let isClosing = false;
 
+    const lenis = () => window.site && window.site.lenis;
+
     function lockScroll() {
       const bar = window.innerWidth - document.documentElement.clientWidth;
+      if (lenis()) lenis().stop();
       document.body.style.overflow = 'hidden';
       if (bar > 0) document.body.style.paddingRight = bar + 'px';
     }
@@ -2395,6 +2841,7 @@
     function unlockScroll() {
       document.body.style.overflow = '';
       document.body.style.paddingRight = '';
+      if (lenis()) lenis().start();
     }
 
     /* transform that lays the modal panel exactly over a card */
@@ -2479,11 +2926,11 @@
         .fromTo(
           modalContent,
           { x: from.x, y: from.y, scale: from.scale, opacity: 0, transformOrigin: '50% 50%' },
-          { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.62 },
+          { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.48 },
           0
         )
-        .fromTo(parts, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.055 }, 0.16)
-        .fromTo(closeBtn, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
+        .fromTo(parts, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.38, stagger: 0.045 }, 0.14)
+        .fromTo(closeBtn, { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.25);
     }
 
     function closeProjectModal() {
@@ -2518,9 +2965,9 @@
       gsap.timeline({ onComplete: finish })
         .to(modalContent, {
           x: to.x, y: to.y, scale: to.scale, opacity: 0,
-          duration: 0.42, ease: 'power2.in', transformOrigin: '50% 50%'
+          duration: 0.36, ease: 'power2.in', transformOrigin: '50% 50%'
         }, 0)
-        .to(modal, { opacity: 0, duration: 0.36, ease: 'power2.in' }, 0.06);
+        .to(modal, { opacity: 0, duration: 0.3, ease: 'power2.in' }, 0.06);
     }
 
     /* one delegated listener for every card */
@@ -2551,6 +2998,7 @@
     const showMoreBtn = document.getElementById('show-more-btn');
     const hiddenCards = Array.from(workGrid.querySelectorAll('.hidden-project'));
     let isShowingAll = false;
+    let hiddenTriggers = [];
 
     showMoreBtn.addEventListener('click', () => {
       isShowingAll = !isShowingAll;
@@ -2563,9 +3011,11 @@
 
       if (isShowingAll) {
         workGrid.classList.add('show-all');
-        if (hasGsap && !reduceMotion && window.revealWorkCard) {
-          hiddenCards.forEach((el, i) => window.revealWorkCard(el, i * 0.05));
-          gsap.delayedCall(0.6, refresh);
+        if (hasGsap && window.batchRevealWorkCards) {
+          /* newly shown cards reveal as they scroll in, same as the rest */
+          hiddenTriggers.forEach(t => t.kill());
+          hiddenTriggers = window.batchRevealWorkCards(hiddenCards);
+          refresh();
         } else {
           hiddenCards.forEach(el => {
             el.querySelectorAll(':scope > *').forEach(c => {
@@ -2577,9 +3027,12 @@
         }
       } else {
         const collapse = () => {
+          hiddenTriggers.forEach(t => t.kill());
+          hiddenTriggers = [];
           workGrid.classList.remove('show-all');
-          document.getElementById('work').scrollIntoView({ behavior: 'smooth', block: 'start' });
           refresh();
+          if (window.site) window.site.scrollTo('#work');
+          else document.getElementById('work').scrollIntoView({ behavior: 'smooth', block: 'start' });
         };
         if (hasGsap && !reduceMotion) {
           const parts = hiddenCards.flatMap(el =>
@@ -2693,7 +3146,40 @@
 
         const scroller = grid.closest(".gh-scroll");
         if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+        fillIn();
         if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+      }
+
+      /* cells fill in column by column (the grid flows top-to-bottom,
+         so every 7 DOM cells is one week) once the graph is on screen */
+      function fillIn() {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined" || reduce) return;
+
+        const cells = grid.querySelectorAll(".gh-cell");
+        const COL_DELAY = 0.011;
+        gsap.set(cells, { opacity: 0, scale: 0.4 });
+
+        ScrollTrigger.create({
+          trigger: grid,
+          start: "top 92%",
+          once: true,
+          onEnter: () => {
+            grid.classList.add("is-filling");
+            gsap.to(cells, {
+              opacity: 1,
+              scale: 1,
+              duration: 0.32,
+              ease: "back.out(2)",
+              delay: 0.15,
+              stagger: (i) => Math.floor(i / 7) * COL_DELAY,
+              onComplete: () => {
+                gsap.set(cells, { clearProps: "opacity,transform" });
+                grid.classList.remove("is-filling");
+              },
+            });
+          },
+        });
       }
 
       function fail() {
