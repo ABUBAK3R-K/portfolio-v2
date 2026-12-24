@@ -24,6 +24,8 @@
         if (localStorage.winter === "night") document.documentElement.dataset.theme = "night";
       } catch {}
     </script>
+    <script defer src="assets/vendor/gsap.min.js"></script>
+    <script defer src="assets/vendor/lenis.min.js"></script>
     <script defer src="portfolio.js"></script>
   </head>
   <body>
@@ -172,10 +174,6 @@
           <div class="label">05 / Tools</div>
           <h2>Tech <em>stack</em></h2>
           <div id="stack"></div>
-          <p class="tools">
-            I also work with SQL, DuckDB, XGBoost, scikit-learn, PyTorch Geometric, PostGIS, Tailwind CSS and
-            Supabase.
-          </p>
         </section>
         <section id="about" class="split">
           <div>
@@ -230,11 +228,10 @@
         </div>
       </div>
     </footer>
-    <dialog id="detail" aria-labelledby="project-name">
-      <form method="dialog"><button aria-label="Close">×</button></form>
+    <dialog data-lenis-prevent id="detail" aria-labelledby="project-name">
       <div id="description"></div>
     </dialog>
-    <dialog id="terminal" aria-label="Terminal">
+    <dialog data-lenis-prevent id="terminal" aria-label="Terminal">
       <form method="dialog"><button aria-label="Close">×</button></form>
       <pre>
 abubak3r ~ winter shell

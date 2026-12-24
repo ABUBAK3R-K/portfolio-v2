@@ -130,7 +130,11 @@ const projects = [
     "helmet",
     "Work records for construction workers, through WhatsApp.",
     "AWS Lambda · DynamoDB",
-    "Our team built a way to document 90 days of work with voice notes, selfies and location data in Kannada, Hindi and English. I worked on parallel verification checks and signed QR codes that reviewers can verify offline.",
+    "Workers need evidence of 90 days on site to apply for welfare benefits. Our team built a WhatsApp assistant that records each day in English, Hindi or Kannada.",
+    [
+      "Workers send a voice note, selfie and location. I helped run the voice, face and job-site checks in parallel.",
+      "Uncertain records go to a reviewer. A signed QR code lets someone check the resulting certificate offline.",
+    ],
     "NITK-Build-for-Billions",
   ],
   [
@@ -138,7 +142,11 @@ const projects = [
     "graph",
     "Finding money laundering rings in transaction graphs.",
     "PyTorch Geometric · Louvain",
-    "I used a graph neural network to flag suspicious transfers before grouping accounts with Louvain community detection. On simulated IBM AMLWorld data, the pipeline recovered 40 of 52 eligible rings, counting partial matches.",
+    "One transfer can look routine even when it belongs to a larger cycle. I trained a graph neural network to screen transfers, then grouped connected accounts for investigation.",
+    [
+      "On a chronological test split, GINE raised recall from 90.86% to 98.04% against XGBoost, with lower precision-recall AUC.",
+      "Louvain community detection recovered 40 of 52 eligible rings on simulated IBM AMLWorld data, counting partial matches.",
+    ],
     "Razorpay-Buildathon",
   ],
   [
@@ -146,7 +154,11 @@ const projects = [
     "flag",
     "An F1 simulator for comparing pit strategies.",
     "XGBoost · DuckDB",
-    "My lap-time model reduced mean absolute error from 0.95 to 0.69 seconds on 14 held-out races, compared with a five-lap median baseline. I served the model through FastAPI.",
+    "What happens if a driver stays out one more lap? Overtake replays 153 Grands Prix and six sprints. At each lap it limits predictions to data available at that point in the race.",
+    [
+      "Compare pit calls across simulated finishes, including how a rival might respond to a tyre change.",
+      "On 14 held-out races, my lap-time model cut mean absolute error from 0.95 to 0.69 seconds against a five-lap median.",
+    ],
     "Overtake",
   ],
   [
@@ -154,125 +166,253 @@ const projects = [
     "pin",
     "Local recommendations for visitors with little history.",
     "FastAPI · PostGIS",
-    "I used distance, venue descriptions and visitor activity to recommend places. A GiST index supported radius queries. In the capstone benchmark, nearby searches took 48.6 ms at p95 and cached results took 14.2 ms.",
+    "CityGuide brings nearby places, local services and civic reports onto one map. For new visitors, I combined venue descriptions and distance with collaborative filtering.",
+    [
+      "The Android preview covers 200 candidate places in Bhatkal. Residents can also report issues with a photo and GPS location.",
+      "I indexed radius queries with PostGIS and GiST. Nearby searches took 48.6 ms at p95, falling to 14.2 ms for cached results.",
+    ],
     "Capstone-Project",
   ],
   [
     "J.A.R.V.I.S.",
-    "stack/NextJS",
+    "monitor",
     "Incident reports that link AI summaries to source logs.",
     "Next.js · TypeScript",
-    "I built the evidence panel and redesigned the report so engineers could compare likely causes, affected services and log entries in one view. Our team finished in the top five of the NITS Hacks 9.0 software track.",
+    "A single dependency failure can trigger dozens of alerts. Our system groups connected services that fail within five minutes, then scores likely causes before an AI model writes the explanation.",
+    [
+      "I built the evidence panel so engineers can trace the report back to original log events and compare affected services.",
+      "The system removes unsupported sentences. The built-in Chaos Lab lets reviewers simulate an incident and inspect the reasoning.",
+    ],
     "NITS-Hacks-9.0-Software-track",
+    "https://jarvis-nits.vercel.app/",
   ],
   [
     "Gatekeeper",
-    "stack/TS",
+    "gate",
     "API permissions, quotas and cache control at the edge.",
     "Cloudflare Workers · D1",
-    "I implemented token bucket rate limiting and versioned cache keys. I tested access controls, caching and quotas with 78 passing Vitest tests. The deployment is in progress.",
+    "I built a gateway that routes requests across projects while keeping permissions separate. It selects the longest matching route and checks a key’s scope before forwarding a request.",
+    [
+      "Project-specific database constraints prevent a route from pointing to another project’s upstream service.",
+      "I tested token bucket rate limits and versioned cache keys. The local suite passed 78 Vitest tests across 10 files.",
+    ],
     "Gatekeeper",
   ],
   [
     "Persona Arena",
-    "stack/Python",
+    "debate",
     "Four rounds of AI debate with blind judging.",
     "Gemini · FastAPI",
-    "I varied personas while holding model settings fixed, then scored arguments separately from how closely each agent stayed in character.",
+    "Can a single model sustain two distinct personalities under pressure? Persona Arena turns two written descriptions into editable profiles, then runs a four-round debate with identical model settings.",
+    [
+      "Each agent argues from its assigned perspective. An independent judge sees the transcript without the speakers’ identities.",
+      "I scored the arguments separately from fidelity to the personas, so a convincing argument can still lose points for breaking character.",
+    ],
     "PersonaArena",
   ],
   [
     "Samudra Sakshi",
-    "stack/NumPy",
+    "vessel",
     "Matching simulated drift paths to vessel tracks.",
-    "Python · Simulation",
-    "I worked on drift simulation and vessel scoring. We withheld a match when no vessel crossed the search area and evaluated scoring weights on held-out synthetic data.",
+    "Python · Drift simulation",
+    "Our team built a maritime investigation tool to compare a drifting object’s possible origins with recorded vessel movements. I worked on the drift simulation and candidate scoring.",
+    [
+      "The search filters tracks by their overlap with the estimated drift area. If no vessel crosses it, the system leaves the origin unassigned.",
+      "Testing 50 trials per configuration, we improved top-ranked vessel accuracy from 88% to 89.5% on synthetic data.",
+    ],
     "",
     "https://fantastic-6.vercel.app/",
   ],
   [
     "ArenaX",
-    "stack/NodeJS",
+    "controller",
     "Live tournament scores across ten mini-games.",
     "Node.js · Socket.IO",
-    "I built registration, game assignment and scoring APIs for 200+ participants and used Socket.IO to update the leaderboard after each match.",
+    "ArenaX ran registration, game assignments and live scoring for a college tournament with over 200 participants. Organizers could manage matches from one dashboard.",
+    [
+      "I built Express APIs for registration and scoring. Players could check their match history and individual performance.",
+      "Recording a result triggered a Socket.IO update so connected leaderboard screens refreshed after every match.",
+    ],
     "Arena-eXperience",
     "https://arena-x-kappa.vercel.app/",
   ],
   [
     "8-0 CWC Draft XI",
-    "flag",
-    "A browser-based cricket draft.",
-    "Web app",
-    "Draft players by country and year, set a batting order, then simulate a tournament against historic World Cup teams.",
+    "cricket",
+    "Draft a cricket team across World Cup eras.",
+    "Next.js · Prisma",
+    "The draft spins for a country and a tournament year. You choose from that squad, then drag players into batting order before facing historical World Cup teams.",
+    [
+      "A read-only SQLite database supplies the player pool. Each pick comes with a trading card showing the player’s stats.",
+      "Simulate the group and knockout rounds, then share the result and team seed so friends can try the same draft.",
+    ],
     "world-cup",
     "https://8-0-cwc.vercel.app/",
   ],
   [
     "TrackWise AI",
-    "stack/NextJS",
+    "wallet",
     "Personal finance and automatic receipt scanning.",
-    "NextAuth.js · Web app",
-    "I built multi-account expense tracking with budget analytics, receipt scanning and automatic balance updates.",
+    "NextAuth.js · Computer vision",
+    "TrackWise brings bank accounts, wallets and credit cards into one expense tracker. I built the account and transaction flows to keep spending and available balances in sync.",
+    [
+      "Receipt scanning helps move purchases into the ledger. Users can review expenses and assign categories and payment methods.",
+      "Adding, editing or deleting a transaction recalculates the corresponding balance, and budget views show where the money went.",
+    ],
     "",
     "https://trackwise-eight-sage.vercel.app/",
   ],
   [
     "Palk Watch",
-    "pin",
+    "radar",
     "Maritime alerts from real-time vessel positions.",
     "Go · Geospatial",
-    "The system processes AIS messages and flags vessels that cross a zone boundary, report implausible positions or stop transmitting.",
+    "Our hackathon team built an offline vessel monitor that reads AIS position messages. The repository calls the system Reef Watchers. A single Go process keeps vessel state in memory.",
+    [
+      "Zone crossings, implausible positions and unexpected gaps in transmissions trigger separate alerts.",
+      "When a track goes silent, a projected position and patrol intercept geometry help reviewers decide where to look next.",
+    ],
     "https://github.com/AbdulWasih05/SOSC-Hackathon",
   ],
   [
     "AuraFit",
-    "stack/Python",
+    "shirt",
     "Clothing recommendations and virtual try-on.",
     "MediaPipe · CLIP",
-    "I combined garment classification, background removal and pose estimation to position clothing on a person using 33 body landmarks.",
-    "",
+    "AuraFit helps shoppers discover clothing across five storefronts and preview an item on their own photo. I worked on garment classification, background removal and pose estimation.",
+    [
+      "A recommender compares interests with 56 products using TF-IDF and cosine similarity, accounting for budget and ratings.",
+      "The try-on pipeline uses 33 pose landmarks to estimate proportions and align the garment before blending it into the photo.",
+    ],
+    "Virtual-Try-On",
   ],
   [
     "AQI Forecasting System",
-    "stack/Python",
-    "Forecasting air quality.",
-    "Machine learning",
-    "I combined air quality and weather data to forecast AQI 24–48 hours ahead in a Flask app.",
+    "air",
+    "Local air quality forecasts and personalized alerts.",
+    "Flask · OpenAQ",
+    "I built a Flask application that uses historical air quality and weather data to forecast AQI 24 to 48 hours ahead. Subscribers can check their forecast or receive WhatsApp notifications.",
+    [
+      "OpenAQ and OpenWeatherMap provide current readings. The dashboard uses fallback data when a feed is unavailable.",
+      "Subscribers choose their preferred language and update their profiles. Administrators can manage subscriptions and trigger alerts.",
+    ],
     "AQI-Forecasting-",
   ],
 ];
 const detail = $("#detail");
-function projectRow([name, icon, summary, tech, body, repo, live]) {
+const allowsMotion = () => !paused && !reduced.matches;
+let scrollEngine;
+function configureScroll() {
+  if (!allowsMotion()) {
+    scrollEngine?.destroy();
+    scrollEngine = null;
+  } else if (window.Lenis && !scrollEngine) {
+    scrollEngine = new Lenis({ autoRaf: true, lerp: 0.13, smoothWheel: true, syncTouch: false });
+  }
+}
+configureScroll();
+motion.addEventListener("click", configureScroll);
+reduced.addEventListener("change", configureScroll);
+document.querySelectorAll('a[href^="#"]').forEach((link) =>
+  link.addEventListener("click", (event) => {
+    if (!scrollEngine || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const target = document.querySelector(link.hash);
+    if (!target) return;
+    event.preventDefault();
+    const top = target.getBoundingClientRect().top + window.scrollY - header.offsetHeight;
+    history.pushState(null, "", link.hash);
+    scrollEngine.scrollTo(Math.max(0, top), {
+      immediate: event.detail === 0,
+      onComplete: () => {
+        target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      },
+    });
+  }),
+);
+const panel = $("#description");
+let anchor,
+  closing = false,
+  trigger;
+const ease = "power3.out";
+function closeDetail(instant = false) {
+  if (!detail.open || closing) return;
+  closing = true;
+  const finish = () => {
+    window.gsap?.killTweensOf([detail, panel]);
+    detail.close();
+    scrollEngine?.start();
+    trigger.focus({ preventScroll: true });
+    closing = false;
+  };
+  if (instant || !allowsMotion() || !window.gsap) {
+    finish();
+    return;
+  }
+  gsap.killTweensOf(panel);
+  gsap.to(detail, { opacity: 0, duration: 0.2, overwrite: true, ease, onComplete: finish });
+  gsap.to(panel, { ...anchor, scale: 0.92, duration: 0.2, ease });
+}
+function openProject(row, project, event) {
+  if (detail.open) return;
+  const [name, icon, summary, tech, body, highlights, repo, live] = project;
+  const url = repo.startsWith("https:") ? repo : user + repo;
+  const button = (href, label, solid) =>
+    '<a class="button ' +
+    (solid ? "solid" : "") +
+    '" target="_blank" rel="noopener noreferrer" href="' +
+    href +
+    '">' +
+    label +
+    ' <span aria-hidden="true">↗</span></a>';
+  trigger = row;
+  scrollEngine?.stop();
+  panel.innerHTML = `
+ <div class="project-top"><img alt="" src="assets/${icon}.png"><div><small>${tech}</small><h2 id="project-name">${name}</h2></div>
+ <button class="dismiss" aria-label="Close" autofocus>×</button></div>
+ <div class="reading" tabindex="0"><p>${body}</p><h3>Project highlights</h3><ul>${highlights.map((line) => "<li>" + line + "</li>").join("")}</ul></div>
+ <div class="project-actions">${repo ? button(url, "Repository", true) : ""}${live ? button(live, "Live demo", !repo) : ""}${name === "CityGuide" ? button(url + "/blob/main/website/CityGuide-Research-Paper.pdf", "Paper", false) : ""}</div>`;
+  $(".dismiss").onclick = (e) => closeDetail(!e.detail);
+  detail.showModal();
+  const r = row.getBoundingClientRect();
+
+  anchor = {
+    x: (r.left + r.width / 2 - innerWidth / 2) * 0.25,
+    y: (r.top + r.height / 2 - innerHeight / 2) * 0.45,
+  };
+  if (window.gsap) {
+    gsap.set(panel, { clearProps: "transform,transformOrigin,opacity" });
+    gsap.set(detail, { clearProps: "opacity" });
+    if (allowsMotion() && event.detail) {
+      const b = panel.getBoundingClientRect();
+      const origin =
+        Math.max(0, Math.min(b.width, event.clientX - b.left)) +
+        "px " +
+        Math.max(0, Math.min(b.height, event.clientY - b.top)) +
+        "px";
+      gsap.fromTo(detail, { opacity: 0 }, { opacity: 1, duration: 0.2, ease });
+      gsap.fromTo(
+        panel,
+        { ...anchor, scale: 0.91, transformOrigin: origin },
+        { scale: 1, x: 0, y: 0, duration: 0.28, ease },
+      );
+    }
+  }
+}
+detail.oncancel = (e) => {
+  e.preventDefault();
+  closeDetail(true);
+};
+detail.onclick = (e) => {
+  if (e.target === detail) closeDetail();
+};
+function projectRow(project) {
+  const [name, icon, summary, tech] = project;
   const row = document.createElement("button");
   row.className = "project";
   row.setAttribute("aria-haspopup", "dialog");
-  row.innerHTML =
-    '<img alt="" src="assets/' +
-    icon +
-    '.png"><span><b>' +
-    name +
-    '</b><span class="desc">' +
-    summary +
-    '</span></span><span class="tag">' +
-    tech +
-    '</span><span class="arrow" aria-hidden="true">↗</span>';
-  row.onclick = () => {
-    const url = repo.startsWith("https:") ? repo : user + repo;
-    const code = repo ? '<a class="button solid" href="' + url + '">View code ↗</a>' : "";
-    $("#description").innerHTML =
-      "<small>" +
-      tech +
-      '</small><h2 id="project-name">' +
-      name +
-      "</h2><p>" +
-      body +
-      '</p><div class="buttons">' +
-      code +
-      (live ? '<a class="button" href="' + live + '">Live site ↗</a>' : "") +
-      "</div>";
-    detail.showModal();
-  };
+  row.innerHTML = `<img alt="" src="assets/${icon}.png"><span><b>${name}</b><span class="desc">${summary}</span></span><span class="tag">${tech}</span><span class="arrow" aria-hidden="true">↗</span>`;
+  row.onclick = (e) => openProject(row, project, e);
   return row;
 }
 const extra = document.createElement("div");
@@ -280,45 +420,73 @@ extra.hidden = true;
 extra.id = "extra";
 projects.forEach((p, i) => (i < 4 ? $("#projects") : extra).append(projectRow(p)));
 $("#projects").append(extra);
-$("#more").onclick = () => {
+$("#more").onclick = (e) => {
   extra.hidden = !extra.hidden;
   $("#more").textContent = extra.hidden ? "More projects +" : "Fewer projects −";
   $("#more").setAttribute("aria-expanded", !extra.hidden);
-  if (!extra.hidden) extra.firstChild.focus({ preventScroll: true });
+  scrollEngine?.resize();
+  if (!extra.hidden) {
+    extra.firstChild.focus({ preventScroll: true });
+    if (window.gsap && allowsMotion() && e.detail)
+      gsap.fromTo(
+        extra.children,
+        { opacity: 0, y: 10 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.22,
+          stagger: 0.035,
+          ease,
+          overwrite: true,
+          clearProps: "transform,opacity",
+        },
+      );
+  }
 };
-document.querySelectorAll("dialog").forEach(
-  (el) =>
-    (el.onclick = (e) => {
-      const b = el.getBoundingClientRect();
-      if (
-        e.target === el &&
-        (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
-      )
-        el.close();
-    }),
-);
-for (const name of "Python PyTorch NumPy FastAPI Postgres Docker TS React NextJS NodeJS AWS Git".split(" ")) {
+$("#terminal").onclick = (e) => {
+  const b = e.currentTarget.getBoundingClientRect();
+  if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
+    e.currentTarget.close();
+};
+const labels = {
+  TS: "TypeScript",
+  JS: "JavaScript",
+  Postgres: "PostgreSQL",
+  NodeJS: "Node.js",
+  NextJS: "Next.js",
+  PyG: "PyTorch Geometric",
+  sklearn: "scikit-learn",
+  Tailwind: "Tailwind CSS",
+};
+for (const name of "Python PyTorch NumPy Pandas sklearn PyG XGBoost DuckDB FastAPI Flask SQL Postgres TS JS React NextJS NodeJS Tailwind MongoDB PostGIS Supabase Docker AWS Git".split(
+  " ",
+)) {
   const img = new Image();
   img.src = "assets/stack/" + name + ".png";
-  img.alt = img.title =
-    { TS: "TypeScript", Postgres: "PostgreSQL", NodeJS: "Node.js", NextJS: "Next.js" }[name] || name;
+  img.alt = img.title = labels[name] || name;
   $("#stack").append(img);
 }
-const reveal = new IntersectionObserver((entries) =>
-  entries.forEach(({ target, isIntersecting }) => {
-    if (!isIntersecting) return;
-    reveal.unobserve(target);
-    if (!paused && !reduced.matches)
-      target.animate(
-        [
-          { opacity: 0.25, transform: "translateY(12px)" },
-          { opacity: 1, transform: "none" },
-        ],
-        { duration: 275, easing: "cubic-bezier(.2,.74,.24,1)" },
-      );
-  }),
-);
-document.querySelectorAll(".content section").forEach((el) => reveal.observe(el));
+if (window.gsap) {
+  const enter = (items, stagger = 0.045) =>
+    gsap.fromTo(
+      items,
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.28, stagger, ease, clearProps: "transform,opacity" },
+    );
+  if (allowsMotion() && window.scrollY === 0) enter(".intro > *");
+  const reveal = new IntersectionObserver((entries) =>
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      reveal.unobserve(target);
+      if (!allowsMotion()) return;
+      if (target.id === "stack") enter(target.children, 0.018);
+      else enter(target);
+    }),
+  );
+  document
+    .querySelectorAll(".content h2,.awards a,#stack,.timeline article")
+    .forEach((el) => reveal.observe(el));
+}
 
 let count = 0,
   sequence = "";
