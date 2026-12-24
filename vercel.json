@@ -1,5 +1,13 @@
 {
   "rewrites": [
     { "source": "/Abubaker_Kadli_Full_Stack_Resume.pdf", "destination": "/Abubaker_Kadli_Primary_Resume.pdf" }
+  ],
+  "headers": [
+    {
+      "source": "/Abubaker_Kadli_Primary_Resume.pdf",
+      "headers": [
+        { "key": "Content-Disposition", "value": "inline; filename=\"Abubaker_Kadli_Primary_Resume.pdf\"" }
+      ]
+    }
   ]
 }

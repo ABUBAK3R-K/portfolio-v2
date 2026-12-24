@@ -3,19 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Abubaker Kadli — Applied AI & Software Engineering</title>
+    <title>Abubaker Kadli — Applied AI, ML &amp; Software Engineering</title>
     <meta
       name="description"
-      content="Software and machine learning projects, research and engineering experience by Abubaker Kadli, based in Bengaluru, India."
+      content="Abubaker Kadli’s applied AI, machine learning and software engineering work. Explore graph models, recommendations and APIs. Available in Bengaluru or remotely."
     />
     <link rel="canonical" href="https://abubak3r.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://abubak3r.vercel.app/" />
     <meta property="og:site_name" content="Abubaker Kadli" />
-    <meta property="og:title" content="Abubaker Kadli · Applied AI &amp; Software Engineering" />
+    <meta property="og:title" content="Abubaker Kadli · Applied AI, ML &amp; Software Engineering" />
     <meta
       property="og:description"
-      content="Explore my machine learning projects, research and browser games from Bengaluru, India."
+      content="Explore my applied AI and software projects, CityGuide research and browser games. Open to Bengaluru and remote roles."
     />
     <meta property="og:image" content="https://abubak3r.vercel.app/assets/abubaker-winter-card.png" />
     <meta property="og:image:width" content="1200" />
@@ -26,10 +26,10 @@
       content="Abubaker Kadli, applied AI and software engineering in Bengaluru. A red train crosses a snowy mountain valley."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Abubaker Kadli · Applied AI &amp; Software Engineering" />
+    <meta name="twitter:title" content="Abubaker Kadli · Applied AI, ML &amp; Software Engineering" />
     <meta
       name="twitter:description"
-      content="Explore my machine learning projects, research and browser games from Bengaluru, India."
+      content="Explore my applied AI and software projects, CityGuide research and browser games. Open to Bengaluru and remote roles."
     />
     <meta name="twitter:image" content="https://abubak3r.vercel.app/assets/abubaker-winter-card.png" />
     <meta name="twitter:image:alt" content="Abubaker Kadli’s portfolio with a winter railway in pixel art." />
@@ -45,7 +45,9 @@
     <script>
       try {
         if (localStorage.winter === "night") document.documentElement.dataset.theme = "night";
-      } catch {}
+      } catch {
+        /* Storage is optional in privacy mode. */
+      }
     </script>
     <script defer src="assets/vendor/gsap.min.js"></script>
     <script defer src="assets/vendor/lenis.min.js"></script>
@@ -59,8 +61,9 @@
           ><img src="assets/portrait.png" alt="" width="40" height="40" />abubak3r</a
         >
         <nav id="navigation" aria-label="Main">
-          <a href="#work">Projects</a><a href="#fun-zone">Fun Zone</a><a href="#experience">Experience</a
-          ><a href="#research">Research</a><a href="#about">About</a><a href="#contact">Contact</a>
+          <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#research">Research</a
+          ><a href="#achievements">Achievements</a><a href="#skills">Tools</a><a href="#fun-zone">Fun Zone</a
+          ><a href="#about">About</a><a href="#contact">Contact</a>
         </nav>
         <div class="actions">
           <button
@@ -73,10 +76,10 @@
               <path d="M20.9 13.3A9 9 0 1 1 10.7 3.1a7.2 7.2 0 0 0 10.2 10.2Z" />
             </svg>
           </button>
-          <a class="resume" href="Abubaker_Kadli_Primary_Resume.pdf" download
+          <a class="resume" href="Abubaker_Kadli_Primary_Resume.pdf" target="_blank" rel="noopener noreferrer"
             >Résumé
             <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
-              <path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5" /></svg
+              <path d="M14 3h7v7M21 3 10 14M10 5H4v15h15v-6" /></svg
           ></a>
           <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation">
             ☰
@@ -96,11 +99,11 @@
         </div>
         <canvas aria-hidden="true" id="snow"></canvas>
         <div class="wrap intro">
-          <div class="label status"><i></i> Open to work · Jan 2027</div>
+          <div class="label status"><i></i> Bengaluru / Remote · 15 Jan 2027</div>
           <h1>Abubaker <em>Kadli.</em></h1>
           <p>
-            I’m an AI/ML engineer in Bengaluru. I build graph models, recommendation systems and the APIs that
-            serve them.
+            I build graph models, recommendation systems and the APIs that serve them. I’m open to internships
+            and entry-level roles.
           </p>
           <div class="buttons">
             <a class="button solid" href="#work">Explore projects <span>↓</span></a
@@ -117,14 +120,324 @@
         <section id="work">
           <div class="label">01 / Projects</div>
           <h2>Selected <em>work</em></h2>
-          <div id="projects"></div>
+          <div id="projects">
+            <a class="project" href="https://github.com/ABUBAK3R-K/NITK-Build-for-Billions" data-icon="helmet"
+              ><img src="assets/helmet.png" alt="" /><span
+                ><b>Nirman Mitra</b
+                ><span class="desc">Work records for construction workers, through WhatsApp.</span></span
+              ><span class="tag">AWS Lambda · DynamoDB</span
+              ><span class="arrow" aria-hidden="true">↗</span></a
+            ><a class="project" href="https://github.com/ABUBAK3R-K/Razorpay-Buildathon" data-icon="graph"
+              ><img src="assets/graph.png" alt="" /><span
+                ><b>RingWatch</b
+                ><span class="desc">Finding money laundering rings in transaction graphs.</span></span
+              ><span class="tag">PyTorch Geometric · Louvain</span
+              ><span class="arrow" aria-hidden="true">↗</span></a
+            ><a class="project" href="https://github.com/ABUBAK3R-K/Overtake" data-icon="flag"
+              ><img src="assets/flag.png" alt="" /><span
+                ><b>Overtake</b><span class="desc">An F1 simulator for comparing pit strategies.</span></span
+              ><span class="tag">XGBoost · DuckDB</span><span class="arrow" aria-hidden="true">↗</span></a
+            ><a class="project" href="https://github.com/ABUBAK3R-K/Capstone-Project" data-icon="pin"
+              ><img src="assets/pin.png" alt="" /><span
+                ><b>CityGuide</b
+                ><span class="desc">Local recommendations for visitors with little history.</span></span
+              ><span class="tag">FastAPI · PostGIS</span><span class="arrow" aria-hidden="true">↗</span></a
+            ><a class="project" href="https://github.com/ABUBAK3R-K/SHIPPD" data-icon="shippd"
+              ><img src="assets/shippd.png" alt="" /><span
+                ><b>SHIPPD</b><span class="desc">A pixel-art hackathon with a 6 PM deadline.</span></span
+              ><span class="tag">Browser game · Node.js</span
+              ><span class="arrow" aria-hidden="true">↗</span></a
+            >
+            <div id="extra">
+              <a class="project" href="https://github.com/ABUBAK3R-K/Dhoop" data-icon="dhoop"
+                ><img src="assets/dhoop.png" alt="" /><span
+                  ><b>Dhoop</b><span class="desc">How much direct sun will reach an apartment?</span></span
+                ><span class="tag">Blender · FastAPI · n8n</span
+                ><span class="arrow" aria-hidden="true">↗</span></a
+              ><a class="project" href="https://github.com/ABUBAK3R-K/Six-Degrees-of-Chaos" data-icon="duck"
+                ><img src="assets/duck.png" alt="" /><span
+                  ><b>Six Degrees of Chaos</b
+                  ><span class="desc">Predicting unlikely connections between Wikipedia articles.</span></span
+                ><span class="tag">GraphSAGE · Link prediction</span
+                ><span class="arrow" aria-hidden="true">↗</span></a
+              ><a class="project" href="https://github.com/ABUBAK3R-K/Blackout" data-icon="blackout"
+                ><img src="assets/blackout.png" alt="" /><span
+                  ><b>Blackout</b
+                  ><span class="desc"
+                    >Eight players, one impostor and a failing research facility.</span
+                  ></span
+                ><span class="tag">Godot · Multiplayer</span
+                ><span class="arrow" aria-hidden="true">↗</span></a
+              ><a
+                class="project"
+                href="https://github.com/ABUBAK3R-K/NITS-Hacks-9.0-Software-track"
+                data-icon="monitor"
+                ><img src="assets/monitor.png" alt="" /><span
+                  ><b>J.A.R.V.I.S.</b
+                  ><span class="desc">Incident reports that link AI summaries to source logs.</span></span
+                ><span class="tag">Next.js · TypeScript</span
+                ><span class="arrow" aria-hidden="true">↗</span></a
+              ><a class="project" href="https://github.com/ABUBAK3R-K/Gatekeeper" data-icon="gate"
+                ><img src="assets/gate.png" alt="" /><span
+                  ><b>Gatekeeper</b
+                  ><span class="desc">API permissions, quotas and cache control at the edge.</span></span
+                ><span class="tag">Cloudflare Workers · D1</span
+                ><span class="arrow" aria-hidden="true">↗</span></a
+              ><a class="project" href="https://github.com/ABUBAK3R-K/PersonaArena" data-icon="debate"
+                ><img src="assets/debate.png" alt="" /><span
+                  ><b>Persona Arena</b
+                  ><span class="desc">Four rounds of AI debate with blind judging.</span></span
+                ><span class="tag">Gemini · FastAPI</span><span class="arrow" aria-hidden="true">↗</span></a
+              ><a class="project" href="https://fantastic-6.vercel.app/" data-icon="vessel"
+                ><img src="assets/vessel.png" alt="" /><span
+                  ><b>Samudra Sakshi</b
+                  ><span class="desc">Matching simulated drift paths to vessel tracks.</span></span
+                ><span class="tag">Python · Drift simulation</span
+                ><span class="arrow" aria-hidden="true">↗</span></a
+              ><a class="project" href="https://github.com/ABUBAK3R-K/Arena-eXperience" data-icon="controller"
+                ><img src="assets/controller.png" alt="" /><span
+                  ><b>ArenaX</b><span class="desc">Live tournament scores across ten mini-games.</span></span
+                ><span class="tag">Node.js · Socket.IO</span
+                ><span class="arrow" aria-hidden="true">↗</span></a
+              ><a class="project" href="https://github.com/ABUBAK3R-K/world-cup" data-icon="cricket"
+                ><img src="assets/cricket.png" alt="" /><span
+                  ><b>World Cup Draft XI</b
+                  ><span class="desc">Draft a cricket team across World Cup eras.</span></span
+                ><span class="tag">Next.js · Prisma</span><span class="arrow" aria-hidden="true">↗</span></a
+              ><a class="project" href="https://trackwise-eight-sage.vercel.app/" data-icon="wallet"
+                ><img src="assets/wallet.png" alt="" /><span
+                  ><b>TrackWise AI</b
+                  ><span class="desc">Personal finance and automatic receipt scanning.</span></span
+                ><span class="tag">NextAuth.js · Computer vision</span
+                ><span class="arrow" aria-hidden="true">↗</span></a
+              ><a class="project" href="https://github.com/AbdulWasih05/SOSC-Hackathon" data-icon="radar"
+                ><img src="assets/radar.png" alt="" /><span
+                  ><b>Palk Watch</b
+                  ><span class="desc">Maritime alerts from real-time vessel positions.</span></span
+                ><span class="tag">Go · Geospatial</span><span class="arrow" aria-hidden="true">↗</span></a
+              ><a class="project" href="https://github.com/ABUBAK3R-K/Virtual-Try-On" data-icon="shirt"
+                ><img src="assets/shirt.png" alt="" /><span
+                  ><b>AuraFit</b><span class="desc">Clothing recommendations and virtual try-on.</span></span
+                ><span class="tag">MediaPipe · CLIP</span><span class="arrow" aria-hidden="true">↗</span></a
+              ><a class="project" href="https://github.com/ABUBAK3R-K/AQI-Forecasting-" data-icon="air"
+                ><img src="assets/air.png" alt="" /><span
+                  ><b>AQI Forecasting System</b
+                  ><span class="desc">Local air quality forecasts and personalized alerts.</span></span
+                ><span class="tag">Flask · OpenAQ</span><span class="arrow" aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
           <div class="spread">
-            <button class="text" id="more" aria-expanded="false" aria-controls="extra">More projects +</button
+            <button hidden class="text" id="more" aria-expanded="false" aria-controls="extra">
+              More projects +</button
             ><a href="https://github.com/ABUBAK3R-K?tab=repositories">All repositories ↗</a>
           </div>
         </section>
+        <section id="experience" class="split">
+          <div>
+            <div class="label">02 / Experience</div>
+            <h2>Experience</h2>
+          </div>
+          <div class="timeline">
+            <article>
+              <small>Aug – Nov 2026</small>
+              <h3>Technical Lead · AITM Coding Club</h3>
+              <p>
+                I led a team of four building the
+                <a href="https://hackverse.aitm.edu.in">Hackverse registration site ↗</a>. I built the
+                registration form and admin dashboard in Next.js and TypeScript, coordinated frontend work and
+                reviewed pull requests.
+              </p>
+            </article>
+            <article>
+              <small>May – Aug 2026 · Remote</small>
+              <h3>AI/ML Intern · MR Tech Solutions</h3>
+              <p>
+                I worked on a recommendation engine for an e-commerce website to help shoppers discover
+                relevant products.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section id="research" class="split">
+          <div>
+            <div class="label">03 / Research</div>
+            <h2>Research <em>paper</em></h2>
+          </div>
+          <article>
+            <small>First author · IJESTM · Accepted, awaiting publication</small>
+            <h3>CityGuide — recommending places for new visitors</h3>
+            <p>
+              For my CityGuide capstone, I combined venue descriptions and distance with collaborative
+              filtering. In simulations with 80 users and 300 places, the hybrid model raised Precision@10
+              from 0.0297 to 0.0516, a <strong>74% relative improvement</strong> over the content-and-distance
+              baseline.
+            </p>
+            <a
+              class="button"
+              href="https://github.com/ABUBAK3R-K/Capstone-Project/blob/main/website/CityGuide-Research-Paper.pdf"
+              >Read the paper <span>↗</span></a
+            >
+          </article>
+        </section>
+        <section id="achievements">
+          <div class="label">04 / Achievements</div>
+          <h2>Hackathon <em>highlights</em></h2>
+          <div class="awards">
+            <a href="https://github.com/ABUBAK3R-K/NITK-Build-for-Billions"
+              ><img src="assets/award1.png" alt="" /><small>Sep 2026 · NITK Surathkal</small>
+              <h3>1st place ↗</h3>
+              Build for Billions · Main Track
+              <p>
+                <strong>Nirman Mitra</strong> verified workdays over WhatsApp with voice notes, location
+                checks and face matching.
+              </p>
+              <p>About 50 finalist teams</p></a
+            >
+            <a href="https://github.com/LowkeyShehz/Hackyard-Strawhats"
+              ><img src="assets/award2.png" alt="" /><small>Oct 2026 · IIT Guwahati</small>
+              <h3>3rd place ↗</h3>
+              Hackyard BUILD · Agent37 Challenge
+              <p>
+                <strong>Nirman Mitra</strong> used ElevenLabs to reply by voice and Agent37 to summarize cases
+                for welfare officers.
+              </p></a
+            >
+            <a href="https://github.com/ABUBAK3R-K/NITS-Hacks-9.0-Software-track"
+              ><img src="assets/award3.png" alt="" /><small>Nov 2026 · NIT Silchar</small>
+              <h3>Top 5 ↗</h3>
+              NITS Hacks 9.0 · Software Track
+              <p>
+                <strong>J.A.R.V.I.S.</strong> ranked likely causes of microservice failures and linked
+                AI-generated incident reports to raw logs.
+              </p></a
+            >
+          </div>
+        </section>
+        <section id="skills">
+          <div class="label">05 / Tools</div>
+          <h2>Tech <em>stack</em></h2>
+          <div id="stack">
+            <img
+              src="assets/stack/Python.png"
+              title="Python"
+              alt="Python"
+              data-category="Machine learning and data"
+            /><img
+              src="assets/stack/PyTorch.png"
+              title="PyTorch"
+              alt="PyTorch"
+              data-category="Machine learning and data"
+            /><img
+              src="assets/stack/NumPy.png"
+              title="NumPy"
+              alt="NumPy"
+              data-category="Machine learning and data"
+            /><img
+              src="assets/stack/Pandas.png"
+              title="Pandas"
+              alt="Pandas"
+              data-category="Machine learning and data"
+            /><img
+              src="assets/stack/sklearn.png"
+              title="scikit-learn"
+              alt="scikit-learn"
+              data-category="Machine learning and data"
+            /><img
+              src="assets/stack/PyG.png"
+              title="PyTorch Geometric"
+              alt="PyTorch Geometric"
+              data-category="Machine learning and data"
+            /><img
+              src="assets/stack/XGBoost.png"
+              title="XGBoost"
+              alt="XGBoost"
+              data-category="Data and APIs"
+            /><img
+              src="assets/stack/DuckDB.png"
+              title="DuckDB"
+              alt="DuckDB"
+              data-category="Data and APIs"
+            /><img
+              src="assets/stack/FastAPI.png"
+              title="FastAPI"
+              alt="FastAPI"
+              data-category="Data and APIs"
+            /><img src="assets/stack/Flask.png" title="Flask" alt="Flask" data-category="Data and APIs" /><img
+              src="assets/stack/SQL.png"
+              title="SQL"
+              alt="SQL"
+              data-category="Data and APIs"
+            /><img
+              src="assets/stack/Postgres.png"
+              title="PostgreSQL"
+              alt="PostgreSQL"
+              data-category="Data and APIs"
+            /><img
+              src="assets/stack/TS.png"
+              title="TypeScript"
+              alt="TypeScript"
+              data-category="Web development"
+            /><img
+              src="assets/stack/JS.png"
+              title="JavaScript"
+              alt="JavaScript"
+              data-category="Web development"
+            /><img
+              src="assets/stack/React.png"
+              title="React"
+              alt="React"
+              data-category="Web development"
+            /><img
+              src="assets/stack/NextJS.png"
+              title="Next.js"
+              alt="Next.js"
+              data-category="Web development"
+            /><img
+              src="assets/stack/NodeJS.png"
+              title="Node.js"
+              alt="Node.js"
+              data-category="Web development"
+            /><img
+              src="assets/stack/Tailwind.png"
+              title="Tailwind CSS"
+              alt="Tailwind CSS"
+              data-category="Web development"
+            /><img
+              src="assets/stack/MongoDB.png"
+              title="MongoDB"
+              alt="MongoDB"
+              data-category="Databases, cloud and tools"
+            /><img
+              src="assets/stack/PostGIS.png"
+              title="PostGIS"
+              alt="PostGIS"
+              data-category="Databases, cloud and tools"
+            /><img
+              src="assets/stack/Supabase.png"
+              title="Supabase"
+              alt="Supabase"
+              data-category="Databases, cloud and tools"
+            /><img
+              src="assets/stack/Docker.png"
+              title="Docker"
+              alt="Docker"
+              data-category="Databases, cloud and tools"
+            /><img
+              src="assets/stack/AWS.png"
+              title="AWS"
+              alt="AWS"
+              data-category="Databases, cloud and tools"
+            /><img
+              src="assets/stack/Git.png"
+              title="Git"
+              alt="Git"
+              data-category="Databases, cloud and tools"
+            />
+          </div>
+        </section>
         <section id="fun-zone">
-          <div class="label">02 / Browser games</div>
+          <div class="label">06 / Browser games</div>
           <h2>Fun <em>Zone</em></h2>
           <div class="games">
             <a
@@ -181,81 +494,6 @@
             >
           </div>
         </section>
-        <section id="experience" class="split">
-          <div>
-            <div class="label">03 / Background</div>
-            <h2>Experience</h2>
-          </div>
-          <div class="timeline">
-            <article>
-              <small>Aug – Nov 2026</small>
-              <h3>Technical Lead · AITM Coding Club</h3>
-              <p>
-                I led a team of four building the
-                <a href="https://hackverse.aitm.edu.in">Hackverse registration site ↗</a>. I built the
-                registration form and admin dashboard in Next.js and TypeScript, coordinated frontend work and
-                reviewed pull requests.
-              </p>
-            </article>
-            <article>
-              <small>May – Aug 2026 · Remote</small>
-              <h3>AI/ML Intern · MR Tech Solutions</h3>
-              <p>
-                I worked on a recommendation engine for an e-commerce website to help shoppers discover
-                relevant products.
-              </p>
-            </article>
-          </div>
-        </section>
-        <section id="achievements">
-          <div class="label">04 / Achievements</div>
-          <h2>Hackathon <em>highlights</em></h2>
-          <div class="awards">
-            <a href="https://github.com/ABUBAK3R-K/NITK-Build-for-Billions"
-              ><img src="assets/award1.png" alt="" /><small>Sep 2026 · NITK Surathkal</small>
-              <h3>1st place ↗</h3>
-              Build for Billions · Main Track
-              <p>Nirman Mitra</p></a
-            >
-            <a href="https://github.com/ABUBAK3R-K/NITK-Build-for-Billions"
-              ><img src="assets/award2.png" alt="" /><small>Oct 2026 · IIT Guwahati</small>
-              <h3>3rd place ↗</h3>
-              Hackyard BUILD · Agent37 Challenge
-              <p>Nirman Mitra</p></a
-            >
-            <a href="https://github.com/ABUBAK3R-K/NITS-Hacks-9.0-Software-track"
-              ><img src="assets/award3.png" alt="" /><small>Nov 2026 · NIT Silchar</small>
-              <h3>Top 5 ↗</h3>
-              NITS Hacks 9.0 · Software Track
-              <p>J.A.R.V.I.S.</p></a
-            >
-          </div>
-        </section>
-        <section id="research" class="split">
-          <div>
-            <div class="label">05 / Research</div>
-            <h2>Research <em>paper</em></h2>
-          </div>
-          <article>
-            <small>First author · Accepted, awaiting publication</small>
-            <h3>CityGuide — recommending places for new visitors</h3>
-            <p>
-              How do you rank places for someone with little browsing history? I combined venue descriptions
-              and distance with collaborative filtering. In simulations with 80 users and 300 places,
-              Precision@10 rose from 0.0297 to 0.0516.
-            </p>
-            <a
-              class="button"
-              href="https://github.com/ABUBAK3R-K/Capstone-Project/blob/main/website/CityGuide-Research-Paper.pdf"
-              >Read the paper <span>↗</span></a
-            >
-          </article>
-        </section>
-        <section id="skills">
-          <div class="label">06 / Tools</div>
-          <h2>Tech <em>stack</em></h2>
-          <div id="stack"></div>
-        </section>
         <section id="about" class="split">
           <div>
             <div class="label">07 / About</div>
@@ -264,9 +502,9 @@
           <div class="timeline">
             <article>
               <p>
-                I’m a final-year computer science student based in Bengaluru. I like problems where I can test
-                an idea against data, whether that’s figuring out when to pit in an F1 race or tracing a
-                suspicious payment through a network.
+                I’m a final-year computer science student. I like problems where I can test an idea against
+                data, whether that’s figuring out when to pit in an F1 race or tracing a suspicious payment
+                through a network.
               </p>
               <p>
                 I’m available for internships and entry-level roles in Bengaluru or remotely from 15 January
@@ -276,7 +514,10 @@
             <article id="education">
               <small>Education · Sep 2023 – Expected Jul 2027</small>
               <h3>Anjuman Institute of Technology and Management</h3>
-              <p>B.E. in Computer Science and Engineering (AI & ML)<br />Bhatkal, Karnataka · CGPA 8.5/10</p>
+              <p>
+                Bachelor of Engineering in Computer Science and Engineering (Artificial Intelligence and
+                Machine Learning)<br />Bhatkal, Karnataka · CGPA 8.5/10
+              </p>
             </article>
           </div>
         </section>
@@ -304,7 +545,7 @@
         <div class="links">
           <a href="https://github.com/ABUBAK3R-K">GitHub ↗</a
           ><a href="https://www.linkedin.com/in/abubaker-kadli-4939a72b9/">LinkedIn ↗</a
-          ><a href="Abubaker_Kadli_Primary_Resume.pdf">Résumé ↗</a
+          ><a href="Abubaker_Kadli_Primary_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a
           ><button id="coffee" aria-label="Coffee counter">☕</button><a href="#home">Back to top ↑</a>
         </div>
       </div>

@@ -146,7 +146,7 @@ nav,
   border: 2px solid var(--paper);
 }
 nav {
-  gap: clamp(16px, 2.4vw, 42px);
+  gap: clamp(12px, 1.35vw, 25px);
 }
 .actions {
   gap: 12px;
@@ -620,7 +620,7 @@ input {
     max-width: 46vw;
   }
 }
-@media (max-width: 1000px) {
+@media (max-width: 1160px) {
   #menu {
     display: grid;
     font-size: 22px;
@@ -629,6 +629,8 @@ input {
     display: none;
   }
   .open nav {
+    max-height: calc(100dvh - 68px);
+    overflow-y: auto;
     display: flex;
     position: absolute;
     inset: 100% 0 auto;
@@ -1083,4 +1085,11 @@ html {
   .game:hover .window {
     transform: none;
   }
+}
+
+.project {
+  line-height: 1.2;
+}
+#more[hidden] {
+  display: none;
 }

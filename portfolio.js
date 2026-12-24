@@ -9,7 +9,9 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const save = (key, value) => {
   try {
     localStorage.setItem(key, value);
-  } catch {}
+  } catch {
+    /* Storage is optional in privacy mode. */
+  }
 };
 
 function paintTheme(night) {
@@ -61,7 +63,9 @@ let paused = reduced.matches,
   t = 0;
 try {
   paused ||= localStorage.snow === "off";
-} catch {}
+} catch {
+  /* Storage is optional in privacy mode. */
+}
 function resize() {
   canvas.width = canvas.clientWidth;
   canvas.height = canvas.clientHeight;
@@ -124,12 +128,8 @@ new IntersectionObserver(([entry]) => {
   syncMotion();
 }).observe($("#home"));
 
-const projects = [
-  [
-    "Nirman Mitra",
-    "helmet",
-    "Work records for construction workers, through WhatsApp.",
-    "AWS Lambda · DynamoDB",
+const projectDetails = {
+  helmet: [
     "Workers need evidence of 90 days on site to apply for welfare benefits. Our team built a WhatsApp assistant that records each day in English, Hindi or Kannada.",
     [
       "Workers send a voice note, selfie and location. I helped run the voice, face and job-site checks in parallel.",
@@ -137,11 +137,7 @@ const projects = [
     ],
     "NITK-Build-for-Billions",
   ],
-  [
-    "RingWatch",
-    "graph",
-    "Finding money laundering rings in transaction graphs.",
-    "PyTorch Geometric · Louvain",
+  graph: [
     "One transfer can look routine even when it belongs to a larger cycle. I trained a graph neural network to screen transfers, then grouped connected accounts for investigation.",
     [
       "On a chronological test split, GINE raised recall from 90.86% to 98.04% against XGBoost, with lower precision-recall AUC.",
@@ -149,11 +145,7 @@ const projects = [
     ],
     "Razorpay-Buildathon",
   ],
-  [
-    "Overtake",
-    "flag",
-    "An F1 simulator for comparing pit strategies.",
-    "XGBoost · DuckDB",
+  flag: [
     "What happens if a driver stays out one more lap? Overtake replays 153 Grands Prix and six sprints. At each lap it limits predictions to data available at that point in the race.",
     [
       "Compare pit calls across simulated finishes, including how a rival might respond to a tyre change.",
@@ -161,11 +153,7 @@ const projects = [
     ],
     "Overtake",
   ],
-  [
-    "CityGuide",
-    "pin",
-    "Local recommendations for visitors with little history.",
-    "FastAPI · PostGIS",
+  pin: [
     "CityGuide brings nearby places, local services and civic reports onto one map. For new visitors, I combined venue descriptions and distance with collaborative filtering.",
     [
       "The Android preview covers 200 candidate places in Bhatkal. Residents can also report issues with a photo and GPS location.",
@@ -173,11 +161,7 @@ const projects = [
     ],
     "Capstone-Project",
   ],
-  [
-    "SHIPPD",
-    "shippd",
-    "A pixel-art hackathon with a 6 PM deadline.",
-    "Browser game · Node.js",
+  shippd: [
     "You arrive at Bitcamp at 9 AM with one day to ship a game. Pick a brief, talk to neighboring teams and decide how much time to spend building, testing and rehearsing your pitch.",
     [
       "Daily gives everyone the same challenge until midnight IST. Free Play lets you explore 51 briefs, and Sprint turns the schedule into a puzzle.",
@@ -186,11 +170,7 @@ const projects = [
     "SHIPPD",
     "https://shippd-pink.vercel.app/",
   ],
-  [
-    "Dhoop",
-    "dhoop",
-    "How much direct sun will reach an apartment?",
-    "Blender · FastAPI · n8n",
+  dhoop: [
     "Send a location pin, floor and facing direction to a Telegram bot. Dhoop estimates when nearby buildings will cast shadows on that spot.",
     [
       "A Blender worker traces rays through 3D building geometry and renders a time-lapse of moving shadows.",
@@ -198,11 +178,7 @@ const projects = [
     ],
     "Dhoop",
   ],
-  [
-    "Six Degrees of Chaos",
-    "duck",
-    "Predicting unlikely connections between Wikipedia articles.",
-    "GraphSAGE · Link prediction",
+  duck: [
     "Starting from the Rubber duck article, I explored a network of 400 Wikipedia articles and roughly 7,800 links to see which missing connections a graph model would predict.",
     [
       "The interactive graph highlights the 20 strongest predictions, with a confidence score and an existing path between the articles.",
@@ -210,11 +186,7 @@ const projects = [
     ],
     "Six-Degrees-of-Chaos",
   ],
-  [
-    "Blackout",
-    "blackout",
-    "Eight players, one impostor and a failing research facility.",
-    "Godot · Multiplayer",
+  blackout: [
     "Seven crew members must keep a facility running while a hidden impostor steals files and sabotages the core. Players have to compare what they saw when the lights went out.",
     [
       "Missing files and damaged relays become evidence when the crew meets to vote.",
@@ -222,11 +194,7 @@ const projects = [
     ],
     "Blackout",
   ],
-  [
-    "J.A.R.V.I.S.",
-    "monitor",
-    "Incident reports that link AI summaries to source logs.",
-    "Next.js · TypeScript",
+  monitor: [
     "A single dependency failure can trigger dozens of alerts. Our system groups connected services that fail within five minutes, then scores likely causes before an AI model writes the explanation.",
     [
       "I built the evidence panel so engineers can trace the report back to original log events and compare affected services.",
@@ -235,11 +203,7 @@ const projects = [
     "NITS-Hacks-9.0-Software-track",
     "https://jarvis-nits.vercel.app/",
   ],
-  [
-    "Gatekeeper",
-    "gate",
-    "API permissions, quotas and cache control at the edge.",
-    "Cloudflare Workers · D1",
+  gate: [
     "I built a gateway that routes requests across projects while keeping permissions separate. It selects the longest matching route and checks a key’s scope before forwarding a request.",
     [
       "Project-specific database constraints prevent a route from pointing to another project’s upstream service.",
@@ -247,11 +211,7 @@ const projects = [
     ],
     "Gatekeeper",
   ],
-  [
-    "Persona Arena",
-    "debate",
-    "Four rounds of AI debate with blind judging.",
-    "Gemini · FastAPI",
+  debate: [
     "Can a single model sustain two distinct personalities under pressure? Persona Arena turns two written descriptions into editable profiles, then runs a four-round debate with identical model settings.",
     [
       "Each agent argues from its assigned perspective. An independent judge sees the transcript without the speakers’ identities.",
@@ -259,11 +219,7 @@ const projects = [
     ],
     "PersonaArena",
   ],
-  [
-    "Samudra Sakshi",
-    "vessel",
-    "Matching simulated drift paths to vessel tracks.",
-    "Python · Drift simulation",
+  vessel: [
     "Our team built a maritime investigation tool to compare a drifting object’s possible origins with recorded vessel movements. I worked on the drift simulation and candidate scoring.",
     [
       "The search filters tracks by their overlap with the estimated drift area. If no vessel crosses it, the system leaves the origin unassigned.",
@@ -272,11 +228,7 @@ const projects = [
     "",
     "https://fantastic-6.vercel.app/",
   ],
-  [
-    "ArenaX",
-    "controller",
-    "Live tournament scores across ten mini-games.",
-    "Node.js · Socket.IO",
+  controller: [
     "ArenaX ran registration, game assignments and live scoring for a college tournament with over 200 participants. Organizers could manage matches from one dashboard.",
     [
       "I built Express APIs for registration and scoring. Players could check their match history and individual performance.",
@@ -285,11 +237,7 @@ const projects = [
     "Arena-eXperience",
     "https://arena-x-kappa.vercel.app/",
   ],
-  [
-    "World Cup Draft XI",
-    "cricket",
-    "Draft a cricket team across World Cup eras.",
-    "Next.js · Prisma",
+  cricket: [
     "The draft spins for a country and a tournament year. You choose from that squad, then drag players into batting order before facing historical World Cup teams.",
     [
       "A read-only SQLite database supplies the player pool. Each pick comes with a trading card showing the player’s stats.",
@@ -298,11 +246,7 @@ const projects = [
     "world-cup",
     "https://8-0-cwc.vercel.app/",
   ],
-  [
-    "TrackWise AI",
-    "wallet",
-    "Personal finance and automatic receipt scanning.",
-    "NextAuth.js · Computer vision",
+  wallet: [
     "TrackWise brings bank accounts, wallets and credit cards into one expense tracker. I built the account and transaction flows to keep spending and available balances in sync.",
     [
       "Receipt scanning helps move purchases into the ledger. Users can review expenses and assign categories and payment methods.",
@@ -311,11 +255,7 @@ const projects = [
     "",
     "https://trackwise-eight-sage.vercel.app/",
   ],
-  [
-    "Palk Watch",
-    "radar",
-    "Maritime alerts from real-time vessel positions.",
-    "Go · Geospatial",
+  radar: [
     "Our hackathon team built an offline vessel monitor that reads AIS position messages. The repository calls the system Reef Watchers. A single Go process keeps vessel state in memory.",
     [
       "Zone crossings, implausible positions and unexpected gaps in transmissions trigger separate alerts.",
@@ -323,11 +263,7 @@ const projects = [
     ],
     "https://github.com/AbdulWasih05/SOSC-Hackathon",
   ],
-  [
-    "AuraFit",
-    "shirt",
-    "Clothing recommendations and virtual try-on.",
-    "MediaPipe · CLIP",
+  shirt: [
     "AuraFit helps shoppers discover clothing across five storefronts and preview an item on their own photo. I worked on garment classification, background removal and pose estimation.",
     [
       "A recommender compares interests with 56 products using TF-IDF and cosine similarity, accounting for budget and ratings.",
@@ -335,11 +271,7 @@ const projects = [
     ],
     "Virtual-Try-On",
   ],
-  [
-    "AQI Forecasting System",
-    "air",
-    "Local air quality forecasts and personalized alerts.",
-    "Flask · OpenAQ",
+  air: [
     "I built a Flask application that uses historical air quality and weather data to forecast AQI 24 to 48 hours ahead. Subscribers can check their forecast or receive WhatsApp notifications.",
     [
       "OpenAQ and OpenWeatherMap provide current readings. The dashboard uses fallback data when a feed is unavailable.",
@@ -347,7 +279,7 @@ const projects = [
     ],
     "AQI-Forecasting-",
   ],
-];
+};
 const detail = $("#detail");
 const allowsMotion = () => !paused && !reduced.matches;
 let scrollEngine;
@@ -404,7 +336,7 @@ function closeDetail(instant = false) {
 }
 function openProject(row, project, event) {
   if (detail.open) return;
-  const [name, icon, summary, tech, body, highlights, repo, live] = project;
+  const [name, icon, , tech, body, highlights, repo, live] = project;
   const url = repo.startsWith("https:") ? repo : user + repo;
   const button = (href, label, solid) =>
     '<a class="button ' +
@@ -455,27 +387,33 @@ detail.oncancel = (e) => {
 detail.onclick = (e) => {
   if (e.target === detail) closeDetail();
 };
-function projectRow(project) {
-  const [name, icon, summary, tech] = project;
-  const row = document.createElement("button");
-  row.className = "project";
+const projects = Array.from(document.querySelectorAll("#projects .project"), (row) => {
+  const icon = row.dataset.icon;
+  const project = [
+    row.querySelector("b").textContent,
+    icon,
+    row.querySelector(".desc").textContent,
+    row.querySelector(".tag").textContent,
+    ...projectDetails[icon],
+  ];
   row.setAttribute("aria-haspopup", "dialog");
-  row.innerHTML = `<img alt="" src="assets/${icon}.png"><span><b>${name}</b><span class="desc">${summary}</span></span><span class="tag">${tech}</span><span class="arrow" aria-hidden="true">↗</span>`;
-  row.onclick = (e) => openProject(row, project, e);
-  return row;
-}
-const extra = document.createElement("div");
+  row.onclick = (event) => {
+    if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    openProject(row, project, event);
+  };
+  return project;
+});
+const extra = $("#extra");
 extra.hidden = true;
-extra.id = "extra";
-projects.forEach((p, i) => (i < 5 ? $("#projects") : extra).append(projectRow(p)));
-$("#projects").append(extra);
+$("#more").hidden = false;
 $("#more").onclick = (e) => {
   extra.hidden = !extra.hidden;
   $("#more").textContent = extra.hidden ? "More projects +" : "Fewer projects −";
   $("#more").setAttribute("aria-expanded", !extra.hidden);
   scrollEngine?.resize();
   if (!extra.hidden) {
-    extra.firstChild.focus({ preventScroll: true });
+    extra.firstElementChild.focus({ preventScroll: true });
     if (window.gsap && allowsMotion() && e.detail)
       gsap.fromTo(
         extra.children,
@@ -497,24 +435,6 @@ $("#terminal").onclick = (e) => {
   if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
     e.currentTarget.close();
 };
-const labels = {
-  TS: "TypeScript",
-  JS: "JavaScript",
-  Postgres: "PostgreSQL",
-  NodeJS: "Node.js",
-  NextJS: "Next.js",
-  PyG: "PyTorch Geometric",
-  sklearn: "scikit-learn",
-  Tailwind: "Tailwind CSS",
-};
-for (const name of "Python PyTorch NumPy Pandas sklearn PyG XGBoost DuckDB FastAPI Flask SQL Postgres TS JS React NextJS NodeJS Tailwind MongoDB PostGIS Supabase Docker AWS Git".split(
-  " ",
-)) {
-  const img = new Image();
-  img.src = "assets/stack/" + name + ".png";
-  img.alt = img.title = labels[name] || name;
-  $("#stack").append(img);
-}
 if (window.gsap) {
   const enter = (items, stagger = 0.045) =>
     gsap.fromTo(
@@ -565,8 +485,12 @@ input.onkeydown = (e) => {
     return;
   }
   const commands = {
-    help: "whoami · projects · contact · coffee · clear · exit",
-    whoami: "Abubaker Kadli · AI/ML engineer · Bengaluru",
+    help: "whoami · sections · projects · contact · coffee · clear · exit",
+    sections: Array.from(
+      document.querySelectorAll("#navigation a"),
+      (a, i) => String(i + 1).padStart(2, "0") + " / " + a.textContent,
+    ).join("\n"),
+    whoami: "Abubaker Kadli · AI/ML engineer · Bengaluru / Remote",
     contact: "abubakerkadli82@gmail.com",
     projects: projects.map((p) => p[0]).join(", "),
     coffee: count + " cups so far.",
