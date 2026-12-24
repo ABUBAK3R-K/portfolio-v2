@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/Abubaker_Kadli_Full_Stack_Resume.pdf", "destination": "/Abubaker_Kadli_Primary_Resume.pdf" }
+  ]
+}
