@@ -620,7 +620,7 @@ input {
     max-width: 46vw;
   }
 }
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   #menu {
     display: grid;
     font-size: 22px;
@@ -979,6 +979,108 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .project:hover img,
   #stack img:hover {
+    transform: none;
+  }
+}
+
+.games {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(22px, 3vw, 42px);
+}
+.game {
+  display: block;
+  min-width: 0;
+}
+.window {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: 0 10px 22px #071d4010;
+  transition: transform 0.22s var(--ease);
+}
+.window img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.browser-bar,
+.game-title {
+  display: flex;
+  align-items: center;
+}
+.browser-bar {
+  justify-content: space-between;
+  font:
+    12px Plex,
+    monospace;
+  color: var(--muted);
+  padding: 10px 16px;
+}
+.browser-bar i {
+  width: 8px;
+  height: 8px;
+  background: #f67c65;
+  border-radius: 50%;
+  box-shadow:
+    13px 0 #ffc44d,
+    26px 0 #48bc96;
+  margin-right: 26px;
+}
+.browser-bar span {
+  font-size: 16px;
+}
+.game-title {
+  margin: 22px 0 12px;
+  gap: 12px;
+}
+.game-title img {
+  image-rendering: pixelated;
+}
+.game-title h3 {
+  margin: 0;
+  font: 450 clamp(22px, 2.05vw, 32px) / 1.15 Fraunces;
+  letter-spacing: -0.04em;
+}
+.game-title span {
+  margin-left: auto;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 16px;
+  border-radius: 8px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 550;
+}
+@media (hover: hover) and (pointer: fine) {
+  .game:hover .window {
+    transform: translateY(-5px);
+  }
+  .game:hover .game-title span {
+    background: var(--accent);
+  }
+}
+@media (max-width: 760px) {
+  .games {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+}
+@media (max-width: 420px) {
+  .game-title {
+    gap: 8px;
+  }
+  .game-title img {
+    width: 32px;
+    height: 32px;
+  }
+  .game-title span {
+    padding: 7px 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game:hover .window {
     transform: none;
   }
 }

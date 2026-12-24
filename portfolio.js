@@ -174,6 +174,55 @@ const projects = [
     "Capstone-Project",
   ],
   [
+    "SHIPPD",
+    "shippd",
+    "A pixel-art hackathon with a 6 PM deadline.",
+    "Browser game · Node.js",
+    "You arrive at Bitcamp at 9 AM with one day to ship a game. Pick a brief, talk to neighboring teams and decide how much time to spend building, testing and rehearsing your pitch.",
+    [
+      "Daily gives everyone the same challenge until midnight IST. Free Play lets you explore 51 briefs, and Sprint turns the schedule into a puzzle.",
+      "Recruit testers for review bonuses or rehearse to reduce inspection risk. Share your sprint route with a friend to race your time.",
+    ],
+    "SHIPPD",
+    "https://shippd-pink.vercel.app/",
+  ],
+  [
+    "Dhoop",
+    "dhoop",
+    "How much direct sun will reach an apartment?",
+    "Blender · FastAPI · n8n",
+    "Send a location pin, floor and facing direction to a Telegram bot. Dhoop estimates when nearby buildings will cast shadows on that spot.",
+    [
+      "A Blender worker traces rays through 3D building geometry and renders a time-lapse of moving shadows.",
+      "The report compares today with the June and December solstices, including estimated sunlight windows and a data confidence rating.",
+    ],
+    "Dhoop",
+  ],
+  [
+    "Six Degrees of Chaos",
+    "duck",
+    "Predicting unlikely connections between Wikipedia articles.",
+    "GraphSAGE · Link prediction",
+    "Starting from the Rubber duck article, I explored a network of 400 Wikipedia articles and roughly 7,800 links to see which missing connections a graph model would predict.",
+    [
+      "The interactive graph highlights the 20 strongest predictions, with a confidence score and an existing path between the articles.",
+      "On held-out links, GraphSAGE scored 0.88 ROC-AUC. A simple shared-neighbor baseline did better at 0.93.",
+    ],
+    "Six-Degrees-of-Chaos",
+  ],
+  [
+    "Blackout",
+    "blackout",
+    "Eight players, one impostor and a failing research facility.",
+    "Godot · Multiplayer",
+    "Seven crew members must keep a facility running while a hidden impostor steals files and sabotages the core. Players have to compare what they saw when the lights went out.",
+    [
+      "Missing files and damaged relays become evidence when the crew meets to vote.",
+      "Even after identifying the impostor, the team has five minutes to repair critical systems and stop a meltdown.",
+    ],
+    "Blackout",
+  ],
+  [
     "J.A.R.V.I.S.",
     "monitor",
     "Incident reports that link AI summaries to source logs.",
@@ -237,7 +286,7 @@ const projects = [
     "https://arena-x-kappa.vercel.app/",
   ],
   [
-    "8-0 CWC Draft XI",
+    "World Cup Draft XI",
     "cricket",
     "Draft a cricket team across World Cup eras.",
     "Next.js · Prisma",
@@ -418,7 +467,7 @@ function projectRow(project) {
 const extra = document.createElement("div");
 extra.hidden = true;
 extra.id = "extra";
-projects.forEach((p, i) => (i < 4 ? $("#projects") : extra).append(projectRow(p)));
+projects.forEach((p, i) => (i < 5 ? $("#projects") : extra).append(projectRow(p)));
 $("#projects").append(extra);
 $("#more").onclick = (e) => {
   extra.hidden = !extra.hidden;
