@@ -6,6 +6,8 @@ import {
   existsSync,
 } from "node:fs";
 import assert from "node:assert/strict";
+import { demos, playground, missing } from "./play.mjs";
+import { snowTown } from "./arcade.mjs";
 const read = (f) => readFileSync(f, "utf8");
 const { projects, tools, featured } = JSON.parse(read("site/projects.json"));
 const layout = read("site/layout.html");
@@ -17,12 +19,36 @@ const paper =
   "https://github.com/ABUBAK3R-K/Capstone-Project/blob/main/website/CityGuide-Research-Paper.pdf";
 const root = "dist";
 mkdirSync("dist/projects", { recursive: true });
+writeFileSync(root + "/arcade.svg", snowTown());
+writeFileSync(root + "/lost.svg", snowTown(true));
+const targets = [
+  ...Array.from(demos, ([slug, label]) => [
+    label,
+    "/playground#" + slug,
+    "Experiment",
+    bySlug.get(slug).name,
+  ]),
+  ...projects.map((p) => [
+    p.name,
+    urlForProject(p),
+    "Project",
+    p.tech.join(" ") + " " + p.tags.join(" "),
+  ]),
+];
+writeFileSync(
+  root + "/palette.js",
+  read("site/palette.js").replace("__COMMAND_TARGETS__", () =>
+    JSON.stringify(targets),
+  ),
+);
 for (const item of [
   "assets",
   "analytics.js",
   "portfolio.js",
   "style.css",
   "pages.css",
+  "winter.css",
+  "demos.js",
   "robots.txt",
   "favicon.ico",
   "favicon.png",
@@ -35,7 +61,10 @@ const esc = (s) =>
     .replaceAll('"', "&quot;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
-const url = (p) => "/projects/" + p.slug;
+function urlForProject(p) {
+  return "/projects/" + p.slug;
+}
+const url = urlForProject;
 const pathTo = (t) => "/projects?tool=" + encodeURIComponent(t);
 const labels = (arr) =>
   arr.map((t) => `<a class="chip" href="${pathTo(t)}">${esc(t)}</a>`).join("");
@@ -210,7 +239,10 @@ for (const p of projects) {
       })
     : "";
   const actions = [
-    p.repo ? ext(p.repo, "Repository", true) : "",
+    demos.has(p.slug)
+      ? `<a class="button solid" href="/playground#${p.slug}">Try the demo →</a>`
+      : "",
+    p.repo ? ext(p.repo, "Repository", !demos.has(p.slug)) : "",
     p.live ? ext(p.live, "Live demo", !p.repo) : "",
     p.icon === "pin" ? '<a class="button" href="/research">Research →</a>' : "",
   ].join("");
@@ -287,14 +319,40 @@ render(
     },
   },
 );
-assert.equal(pages.size, projects.length + 3);
+render("/playground", playground(bySlug), {
+  title: "Playground",
+  desc: "Play SHIPPD and World Cup Draft XI, then try Abubaker Kadli’s interactive race strategy, graph, recommendation and rate limiting demos.",
+  art: "playground",
+  kind: "CollectionPage",
+});
+const errorPage = layout
+  .replace(
+    /<title>[\s\S]*?<link rel="icon"/,
+    '<title>404 · Wrong stop | Abubaker Kadli</title><meta name="robots" content="noindex"><script defer src="/analytics.js"></script><link rel="icon"',
+  )
+  .replace("{{main}}", missing);
+writeFileSync(root + "/404.html", errorPage);
+assert.equal(pages.size, projects.length + 4);
 assert.equal(feature.length, 4);
+for (const slug of demos.keys()) {
+  assert(
+    pages.get("/projects/" + slug)?.includes('href="/playground#' + slug + '"'),
+    slug,
+  );
+  assert(pages.get("/playground").includes('id="panel-' + slug + '"'), slug);
+}
 for (const t of tools)
   assert(
     projects.some((p) => p.tech.includes(t.name)),
     t.name,
   );
-for (const [path, html] of pages) {
+for (const [path, html] of [...pages, ["/404", errorPage]]) {
+  const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), (m) => m[1]);
+  assert.equal(ids.length, new Set(ids).size, path + " has duplicate IDs");
+  for (const [, id] of html.matchAll(
+    /(?:aria-controls|href="#)(?:=")?([^"]+)"/g,
+  ))
+    assert(ids.includes(id), path + " missing " + id);
   for (const [, v] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const u = new URL(v, origin);
     assert(pages.has(u.pathname) || existsSync(root + u.pathname), v);
@@ -305,6 +363,10 @@ for (const [path, html] of pages) {
     /<script type="application\/ld\+json">([\s\S]+?)<\/script>/g,
   ))
     JSON.parse(j);
+  if (path === "/404") {
+    assert(html.includes('name="robots" content="noindex"'));
+    continue;
+  }
   assert(html.includes('rel="canonical" href="' + origin + path + '"'));
   writeFileSync(root + (path === "/" ? "/index" : path) + ".html", html);
 }

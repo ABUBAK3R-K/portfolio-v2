@@ -27,7 +27,7 @@ createServer(async (req, res) => {
     );
     res.end(data);
   } catch {
-    res.writeHead(404);
-    res.end();
+    res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+    res.end(await readFile(resolve(base, "404.html")));
   }
 }).listen(8142, "127.0.0.1", () => console.log("http://127.0.0.1:8142"));
