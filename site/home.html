@@ -1,0 +1,166 @@
+    <main id="main">
+      <section id="home">
+        <div class="landscape" aria-hidden="true">
+          <div class="sky"></div>
+          <div class="sky night"></div>
+          <img src="/assets/train.png" class="train" alt="" />
+          <div class="pines"></div>
+          <div class="pines night"></div>
+          <div class="smoke"><i></i><i></i><i></i></div>
+        </div>
+        <canvas aria-hidden="true" id="snow"></canvas>
+        <div class="wrap intro">
+          <div class="label status"><i></i> Bengaluru / Remote · Open to work</div>
+          <h1>Abubaker <em>Kadli.</em></h1>
+          <strong class="role">Software engineering · AI &amp; machine learning</strong>
+          <p>
+            I build machine learning models and APIs, from an F1 pit stop simulator to a tool that spots money laundering rings.
+          </p>
+          <div class="buttons">
+            <a class="button solid" href="#work">Explore projects <span>↓</span></a
+            ><a class="button" href="#contact">Get in touch <span>↗</span></a>
+          </div>
+        </div>
+        <button id="motion" aria-label="Pause animation" title="Pause animation">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M5 4h3v12H5zm7 0h3v12h-3z" />
+          </svg>
+        </button>
+      </section>
+      <div class="wrap content">
+        {{stats}}
+        <section id="work">
+          <div class="label">01 / Projects</div>
+          <h2>Selected <em>work</em></h2>
+          {{featured}}
+          <a class="button solid archive-link" href="/projects">View all 18 projects <span>→</span></a>
+        </section>
+        <section id="experience" class="split">
+          <div>
+            <div class="label">02 / Career</div>
+            <h2>Experience <em>&amp; education</em></h2>
+          </div>
+          <div class="timeline">
+            <article>
+              <small>Aug – Nov 2026</small>
+              <h3>Technical Lead · AITM Coding Club</h3>
+              <p>
+                I led a team of four building the
+                <a href="https://hackverse.aitm.edu.in">Hackverse registration site ↗</a>. I built the
+                registration form and admin dashboard in Next.js and TypeScript, coordinated frontend work and
+                reviewed pull requests.
+              </p>
+            </article>
+            <article>
+              <small>May – Aug 2026 · Remote</small>
+              <h3>AI/ML Intern · MR Tech Solutions</h3>
+              <p>
+                I worked on a recommendation engine for an e-commerce website to help shoppers discover
+                relevant products.
+              </p>
+            </article>
+            <article id="education">
+              <small>Education · Sep 2023 – Expected Jul 2027</small>
+              <h3>Anjuman Institute of Technology and Management</h3>
+              <p>
+                Bachelor of Engineering in Computer Science and Engineering (Artificial Intelligence and
+                Machine Learning)<br />Bhatkal, Karnataka · CGPA 8.5/10
+              </p>
+            </article>
+          </div>
+        </section>
+        <section id="research" class="split">
+          <div>
+            <div class="label">03 / Research</div>
+            <h2>Research <em>paper</em></h2>
+          </div>
+          <article>
+            <small>First author · IJESTM · Accepted, awaiting publication</small>
+            <h3>CityGuide — recommending places for new visitors</h3>
+            <p>
+              For my CityGuide capstone, I combined venue descriptions and distance with collaborative
+              filtering. In simulations with 80 users and 300 places, the hybrid model raised Precision@10
+              from 0.0297 to 0.0516, a <strong>74% relative improvement</strong> over the content-and-distance
+              baseline.
+            </p>
+            <a class="button" href="/research">Explore the research →</a>
+          </article>
+        </section>
+        <section id="achievements">
+          <div class="label">04 / Achievements</div>
+          <h2>Trophy <em>cabinet</em></h2>
+          <div class="awards">
+            <a href="/projects/nirman-mitra"
+              ><img src="/assets/award1.png" alt="" /><small>Sep 2026 · NITK Surathkal</small>
+              <h3>1st place ↗</h3>
+              Build for Billions · Main Track
+              <p>
+                <strong>Nirman Mitra</strong> verified workdays over WhatsApp with voice notes, location
+                checks and face matching.
+              </p>
+              <p>About 50 finalist teams</p></a
+            >
+            <a href="/projects/nirman-mitra#hackyard"
+              ><img src="/assets/award2.png" alt="" /><small>Oct 2026 · IIT Guwahati</small>
+              <h3>3rd place ↗</h3>
+              Hackyard BUILD · Agent37 Challenge
+              <p>
+                <strong>Nirman Mitra</strong> used ElevenLabs to reply by voice and Agent37 to summarize cases
+                for welfare officers.
+              </p></a
+            >
+            <a href="/projects/jarvis"
+              ><img src="/assets/award3.png" alt="" /><small>Nov 2026 · NIT Silchar</small>
+              <h3>Top 5 ↗</h3>
+              NITS Hacks 9.0 · Software Track
+              <p>
+                <strong>J.A.R.V.I.S.</strong> ranked likely causes of microservice failures and linked
+                AI-generated incident reports to raw logs.
+              </p></a
+            >
+          </div>
+        </section>
+        <section id="skills">
+          <div class="label">05 / Tools</div>
+          <h2>Tech <em>stack</em></h2>
+          <p class="tools-hint">Pick a tool to see where I used it.</p>
+          {{tools}}
+        </section>
+        <section id="fun-zone" class="spread">
+          <div><div class="label">06 / After hours</div><h2>A little <em>playtime</em></h2></div>
+          <a class="button" href="/projects?category=Games">Browse the games →</a>
+        </section>
+        <section id="about" class="split">
+          <div>
+            <div class="label">07 / About</div>
+            <h2>About <em>me</em></h2>
+          </div>
+          <div class="timeline">
+            <article>
+              <p>
+                I’m Abubaker Kadli, a final-year computer science student. My capstone started with a question about Bhatkal. How do you recommend places to someone who just arrived and has no search history?
+              </p>
+              <p>
+                I’m available for internships and entry-level roles in Bengaluru or remotely from 15 January
+                2027.
+              </p>
+            </article>
+
+          </div>
+        </section>
+        <section id="github">
+          <div class="spread">
+            <h2>GitHub <em>activity</em></h2>
+            <a href="https://github.com/ABUBAK3R-K">@ABUBAK3R-K ↗</a>
+          </div>
+          <img
+            class="calendar"
+            src="/assets/calendar.png"
+            loading="lazy"
+            width="982"
+            height="154"
+            alt="Public GitHub contribution calendar for Abubaker Kadli"
+          />
+        </section>
+      </div>
+    </main>

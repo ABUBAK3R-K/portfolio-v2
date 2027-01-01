@@ -1,0 +1,824 @@
+{
+  "tools": [
+    {
+      "file": "Python.png",
+      "name": "Python",
+      "group": "Machine learning and data"
+    },
+    {
+      "file": "PyTorch.png",
+      "name": "PyTorch",
+      "group": "Machine learning and data"
+    },
+    {
+      "file": "NumPy.png",
+      "name": "NumPy",
+      "group": "Machine learning and data"
+    },
+    {
+      "file": "Pandas.png",
+      "name": "Pandas",
+      "group": "Machine learning and data"
+    },
+    {
+      "file": "sklearn.png",
+      "name": "scikit-learn",
+      "group": "Machine learning and data"
+    },
+    {
+      "file": "PyG.png",
+      "name": "PyTorch Geometric",
+      "group": "Machine learning and data"
+    },
+    {
+      "file": "XGBoost.png",
+      "name": "XGBoost",
+      "group": "Data and APIs"
+    },
+    {
+      "file": "DuckDB.png",
+      "name": "DuckDB",
+      "group": "Data and APIs"
+    },
+    {
+      "file": "FastAPI.png",
+      "name": "FastAPI",
+      "group": "Data and APIs"
+    },
+    {
+      "file": "Flask.png",
+      "name": "Flask",
+      "group": "Data and APIs"
+    },
+    {
+      "file": "SQL.png",
+      "name": "SQL",
+      "group": "Data and APIs"
+    },
+    {
+      "file": "Postgres.png",
+      "name": "PostgreSQL",
+      "group": "Data and APIs"
+    },
+    {
+      "file": "TS.png",
+      "name": "TypeScript",
+      "group": "Web development"
+    },
+    {
+      "file": "JS.png",
+      "name": "JavaScript",
+      "group": "Web development"
+    },
+    {
+      "file": "React.png",
+      "name": "React",
+      "group": "Web development"
+    },
+    {
+      "file": "NextJS.png",
+      "name": "Next.js",
+      "group": "Web development"
+    },
+    {
+      "file": "NodeJS.png",
+      "name": "Node.js",
+      "group": "Web development"
+    },
+    {
+      "file": "Tailwind.png",
+      "name": "Tailwind CSS",
+      "group": "Web development"
+    },
+    {
+      "file": "MongoDB.png",
+      "name": "MongoDB",
+      "group": "Databases, cloud and tools"
+    },
+    {
+      "file": "PostGIS.png",
+      "name": "PostGIS",
+      "group": "Databases, cloud and tools"
+    },
+    {
+      "file": "Supabase.png",
+      "name": "Supabase",
+      "group": "Databases, cloud and tools"
+    },
+    {
+      "file": "Docker.png",
+      "name": "Docker",
+      "group": "Databases, cloud and tools"
+    },
+    {
+      "file": "AWS.png",
+      "name": "AWS",
+      "group": "Databases, cloud and tools"
+    },
+    {
+      "file": "Git.png",
+      "name": "Git",
+      "group": "Databases, cloud and tools"
+    }
+  ],
+  "projects": [
+    {
+      "icon": "helmet",
+      "name": "Nirman Mitra",
+      "summary": "Work records for construction workers, through WhatsApp.",
+      "stack": "AWS Lambda · DynamoDB",
+      "intro": "Workers need evidence of 90 days on site to apply for welfare benefits. Our team built a WhatsApp assistant that records each day in English, Hindi or Kannada.",
+      "notes": [
+        "Workers send a voice note, selfie and location. I helped run the voice, face and job-site checks in parallel.",
+        "Uncertain records go to a reviewer. A signed QR code lets someone check the resulting certificate offline."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/NITK-Build-for-Billions",
+      "slug": "nirman-mitra",
+      "date": "2026-09-26",
+      "tags": [
+        "Applied AI",
+        "Full stack",
+        "Hackathons"
+      ],
+      "tech": [
+        "AWS",
+        "JavaScript",
+        "React",
+        "Node.js",
+        "DynamoDB",
+        "Rekognition",
+        "Git"
+      ],
+      "role": "Team StrawHats · Verification pipeline",
+      "metric": "1st at NITK",
+      "flow": [
+        "WhatsApp check-in",
+        "Parallel checks",
+        "Review queue",
+        "QR certificate"
+      ],
+      "question": "What counts as a workday?",
+      "decision": "A worker can have a genuine attendance record even if one photo is hard to match. Sending doubtful entries to a person keeps a low-confidence result from silently erasing a day of work. The demo lowers the certificate threshold to three days so judges can test the full flow. The real target is 90.",
+      "lesson": "Workers and officers need different interfaces. The worker stays in WhatsApp while the officer reviews the evidence behind a certificate.",
+      "secondary": "https://github.com/LowkeyShehz/Hackyard-Strawhats"
+    },
+    {
+      "icon": "graph",
+      "name": "RingWatch",
+      "summary": "Finding money laundering rings in transaction graphs.",
+      "stack": "PyTorch Geometric · Louvain",
+      "intro": "One transfer can look routine even when it belongs to a larger cycle. I trained a graph neural network to screen transfers, then grouped connected accounts for investigation.",
+      "notes": [
+        "On a chronological test split, GINE raised recall from 90.86% to 98.04% against XGBoost, with lower precision-recall AUC.",
+        "Louvain community detection recovered 40 of 52 eligible rings on simulated IBM AMLWorld data, counting partial matches."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/Razorpay-Buildathon",
+      "slug": "ringwatch",
+      "date": "2026-09-01",
+      "tags": [
+        "Machine learning",
+        "Research",
+        "Hackathons"
+      ],
+      "tech": [
+        "Python",
+        "PyTorch",
+        "PyTorch Geometric",
+        "XGBoost",
+        "FastAPI",
+        "SQL",
+        "Louvain",
+        "Git"
+      ],
+      "role": "Model training and evaluation",
+      "metric": "40/52 rings · incl. partial matches",
+      "flow": [
+        "Transfers",
+        "GINE scores",
+        "Candidate graph",
+        "Louvain groups"
+      ],
+      "question": "Why accept a lower precision-recall score?",
+      "decision": "The first pass decides which edges survive. GINE kept more relevant edges, but its PR-AUC was 0.405 versus 0.611 for XGBoost. That leaves more noise for the community stage. Dropping one critical transfer early can break a ring before the second stage sees it.",
+      "lesson": "The count includes partial matches on simulated data. A group of linked accounts gives an investigator a starting point. It cannot establish wrongdoing."
+    },
+    {
+      "icon": "flag",
+      "name": "Overtake",
+      "summary": "An F1 simulator for comparing pit strategies.",
+      "stack": "XGBoost · DuckDB",
+      "intro": "What happens if a driver stays out one more lap? Overtake replays 153 Grands Prix and six sprints. At each lap it limits predictions to data available at that point in the race.",
+      "notes": [
+        "Compare pit calls across simulated finishes, including how a rival might respond to a tyre change.",
+        "On 14 held-out races, my lap-time model cut mean absolute error from 0.95 to 0.69 seconds against a five-lap median."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/Overtake",
+      "slug": "overtake",
+      "date": "2026-09-10",
+      "tags": [
+        "Machine learning",
+        "Backend"
+      ],
+      "tech": [
+        "Python",
+        "DuckDB",
+        "XGBoost",
+        "FastAPI",
+        "Docker",
+        "Git"
+      ],
+      "role": "Lap-time modelling and simulation",
+      "metric": "27% lower lap-time error",
+      "flow": [
+        "Race history",
+        "Lap snapshot",
+        "XGBoost",
+        "Race simulations"
+      ],
+      "question": "Could the model know the future?",
+      "decision": "Replaying a finished race makes it easy to accidentally use the final classification or a later lap. Each prediction gets a snapshot cut off at the current lap. Tests check that boundary before the simulator compares pit windows.",
+      "lesson": "A smaller lap-time error makes the simulation more useful, but it does not prove a different pit call would have won the race."
+    },
+    {
+      "icon": "pin",
+      "name": "CityGuide",
+      "summary": "Local recommendations for visitors with little history.",
+      "stack": "FastAPI · PostGIS",
+      "intro": "CityGuide brings nearby places, local services and civic reports onto one map. For new visitors, I combined venue descriptions and distance with collaborative filtering.",
+      "notes": [
+        "The Android preview covers 200 candidate places in Bhatkal. Residents can also report issues with a photo and GPS location.",
+        "I indexed radius queries with PostGIS and GiST. Nearby searches took 48.6 ms at p95, falling to 14.2 ms for cached results."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/Capstone-Project",
+      "slug": "cityguide",
+      "date": "2026-08-05",
+      "tags": [
+        "Research",
+        "Machine learning",
+        "Backend",
+        "Full stack"
+      ],
+      "tech": [
+        "FastAPI",
+        "PostGIS",
+        "Python",
+        "PostgreSQL",
+        "SQL",
+        "scikit-learn",
+        "Supabase",
+        "TypeScript",
+        "React",
+        "Git"
+      ],
+      "role": "Capstone team · Recommendations and evaluation",
+      "metric": "74% relative lift in Precision@10",
+      "flow": [
+        "Nearby places",
+        "Text similarity",
+        "History blend",
+        "Ranked places"
+      ],
+      "question": "What should a first-time visitor see?",
+      "decision": "The first recommendation has to work with no clicks. TF-IDF compares place descriptions and categories while distance keeps results local. Once enough views, saves and visits accumulate, implicit matrix factorization can contribute to the ranking.",
+      "lesson": "The simulation used 300 places and 80 users. The 200-place Bhatkal preview is a separate demonstration. Neither measures the behavior of real tourists."
+    },
+    {
+      "icon": "shippd",
+      "name": "SHIPPD",
+      "summary": "A pixel-art hackathon with a 6 PM deadline.",
+      "stack": "Browser game · Node.js",
+      "intro": "You arrive at Bitcamp at 9 AM with one day to ship a game. Pick a brief, talk to neighboring teams and decide how much time to spend building, testing and rehearsing your pitch.",
+      "notes": [
+        "Daily gives everyone the same challenge until midnight IST. Free Play lets you explore 51 briefs, and Sprint turns the schedule into a puzzle.",
+        "Recruit testers for review bonuses or rehearse to reduce inspection risk. Share your sprint route with a friend to race your time."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/SHIPPD",
+      "live": "https://shippd-pink.vercel.app/",
+      "slug": "shippd",
+      "date": "2026-12-22",
+      "tags": [
+        "Games",
+        "Full stack"
+      ],
+      "tech": [
+        "JavaScript",
+        "Node.js",
+        "SQLite",
+        "SQL",
+        "Git"
+      ],
+      "role": "Browser game · Time management",
+      "metric": "51 project briefs",
+      "flow": [
+        "Choose a brief",
+        "Plan the day",
+        "Test and pitch",
+        "Judging"
+      ],
+      "question": "How do you make a deadline playable?",
+      "decision": "Time is the shared cost of every choice. Polishing a feature competes with recruiting a tester or rehearsing a pitch. A common daily brief gives friends a way to compare those choices.",
+      "lesson": "Sprint isolates the scheduling puzzle. The same route can be replayed without repeating the full hackathon."
+    },
+    {
+      "icon": "dhoop",
+      "name": "Dhoop",
+      "summary": "How much direct sun will reach an apartment?",
+      "stack": "Blender · FastAPI · n8n",
+      "intro": "Send a location pin, floor and facing direction to a Telegram bot. Dhoop estimates when nearby buildings will cast shadows on that spot.",
+      "notes": [
+        "A Blender worker traces rays through 3D building geometry and renders a time-lapse of moving shadows.",
+        "The report compares today with the June and December solstices, including estimated sunlight windows and a data confidence rating."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/Dhoop",
+      "slug": "dhoop",
+      "date": "2026-11-23",
+      "tags": [
+        "Backend",
+        "Full stack"
+      ],
+      "tech": [
+        "Python",
+        "Blender",
+        "FastAPI",
+        "n8n",
+        "Docker",
+        "Git"
+      ],
+      "role": "Sunlight simulation · Telegram bot",
+      "metric": "Three seasonal views",
+      "flow": [
+        "Telegram pin",
+        "n8n workflow",
+        "Blender rays",
+        "Sunlight report"
+      ],
+      "question": "Why model the neighboring buildings?",
+      "decision": "A balcony can face the sun and still sit in shadow. The worker checks the line from the observation point toward the sun at different times, then uses the same geometry for the shadow animation.",
+      "lesson": "An incomplete building map can overestimate sunlight. The confidence indicator matters as much as the estimated number of sunny hours."
+    },
+    {
+      "icon": "duck",
+      "name": "Six Degrees of Chaos",
+      "summary": "Predicting unlikely connections between Wikipedia articles.",
+      "stack": "GraphSAGE · Link prediction",
+      "intro": "Starting from the Rubber duck article, I explored a network of 400 Wikipedia articles and roughly 7,800 links to see which missing connections a graph model would predict.",
+      "notes": [
+        "The interactive graph highlights the 20 strongest predictions, with a confidence score and an existing path between the articles.",
+        "On held-out links, GraphSAGE scored 0.88 ROC-AUC. A simple shared-neighbor baseline did better at 0.93."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/Six-Degrees-of-Chaos",
+      "slug": "six-degrees-of-chaos",
+      "date": "2026-10-04",
+      "tags": [
+        "Machine learning",
+        "Research"
+      ],
+      "tech": [
+        "Python",
+        "PyTorch",
+        "PyTorch Geometric",
+        "FastAPI",
+        "React",
+        "Vite",
+        "Git"
+      ],
+      "role": "Graph learning · Link prediction",
+      "metric": "400 Wikipedia articles",
+      "flow": [
+        "Article links",
+        "Node features",
+        "GraphSAGE",
+        "Predicted links"
+      ],
+      "question": "What did the baseline catch?",
+      "decision": "PageRank, clustering and the distance from the seed give the model structural clues. On this small neighborhood, two articles sharing many neighbors was an even stronger clue. I kept both scores visible.",
+      "lesson": "A high score predicts a plausible connection in this sample. It says nothing about whether Wikipedia editors should actually add that link."
+    },
+    {
+      "icon": "blackout",
+      "name": "Blackout",
+      "summary": "Eight players, one impostor and a failing research facility.",
+      "stack": "Godot · Multiplayer",
+      "intro": "Seven crew members must keep a facility running while a hidden impostor steals files and sabotages the core. Players have to compare what they saw when the lights went out.",
+      "notes": [
+        "Missing files and damaged relays become evidence when the crew meets to vote.",
+        "Even after identifying the impostor, the team has five minutes to repair critical systems and stop a meltdown."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/Blackout",
+      "slug": "blackout",
+      "date": "2026-09-15",
+      "tags": [
+        "Games"
+      ],
+      "tech": [
+        "Godot",
+        "GDScript",
+        "Git"
+      ],
+      "role": "Multiplayer game · Social deduction",
+      "metric": "7 crew, 1 impostor",
+      "flow": [
+        "Crew tasks",
+        "Sabotage",
+        "Meeting",
+        "Meltdown"
+      ],
+      "question": "What happens after the vote?",
+      "decision": "A correct accusation can end a social deduction match just when cooperation starts getting interesting. Here, the remaining crew still has to repair the facility. Earlier sabotage changes the state they inherit.",
+      "lesson": "The final repair phase gives players a reason to remember which systems failed, even when they already know who caused the failure."
+    },
+    {
+      "icon": "monitor",
+      "name": "J.A.R.V.I.S.",
+      "summary": "Incident reports that link AI summaries to source logs.",
+      "stack": "Next.js · TypeScript",
+      "intro": "A single dependency failure can trigger dozens of alerts. Our system groups connected services that fail within five minutes, then scores likely causes before an AI model writes the explanation.",
+      "notes": [
+        "I built the evidence panel so engineers can trace the report back to original log events and compare affected services.",
+        "The system removes unsupported sentences. The built-in Chaos Lab lets reviewers simulate an incident and inspect the reasoning."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/NITS-Hacks-9.0-Software-track",
+      "live": "https://jarvis-nits.vercel.app/",
+      "slug": "jarvis",
+      "date": "2026-11-09",
+      "tags": [
+        "Applied AI",
+        "Full stack",
+        "Hackathons"
+      ],
+      "tech": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "FastAPI",
+        "Python",
+        "Gemini",
+        "Git"
+      ],
+      "role": "Team StrawHats · Evidence panel",
+      "metric": "Top 5 at NIT Silchar",
+      "flow": [
+        "Service logs",
+        "Incident groups",
+        "Cause ranking",
+        "Linked evidence"
+      ],
+      "question": "Can an engineer check the explanation?",
+      "decision": "The ranking step runs before narration. The panel keeps each claim close to the source event, so a reviewer can challenge the suggested cause without rereading the entire incident log.",
+      "lesson": "A plausible explanation can still be wrong. In the Chaos Lab a reviewer can trigger a known failure and compare the report with the event that started it."
+    },
+    {
+      "icon": "gate",
+      "name": "Gatekeeper",
+      "summary": "API permissions, quotas and cache control at the edge.",
+      "stack": "Cloudflare Workers · D1",
+      "intro": "I built a gateway that routes requests across projects while keeping permissions separate. It selects the longest matching route and checks a key’s scope before forwarding a request.",
+      "notes": [
+        "Project-specific database constraints prevent a route from pointing to another project’s upstream service.",
+        "A token bucket limits bursts. A separate daily allowance caps the total number of requests, even if they arrive slowly."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/Gatekeeper",
+      "slug": "gatekeeper",
+      "date": "2026-12-12",
+      "tags": [
+        "Backend",
+        "Full stack"
+      ],
+      "tech": [
+        "TypeScript",
+        "Cloudflare Workers",
+        "D1",
+        "SQL",
+        "React",
+        "Vitest",
+        "Git"
+      ],
+      "role": "API gateway · Routing and policy",
+      "metric": "HTTP 429 with Retry-After",
+      "flow": [
+        "Incoming request",
+        "Route and scope",
+        "Quota and cache",
+        "Origin service"
+      ],
+      "question": "What happens when a route changes?",
+      "decision": "A cached response can outlive the policy that allowed it. Including a version in the cache key lets a configuration change invalidate the old lookup without scanning every stored response.",
+      "lesson": "The integration checks exercise a miss, a hit and a fresh miss after invalidation. A one-request daily quota returns HTTP 429 on the next request. These are test results, not production traffic figures."
+    },
+    {
+      "icon": "debate",
+      "name": "Persona Arena",
+      "summary": "Four rounds of AI debate with blind judging.",
+      "stack": "Gemini · FastAPI",
+      "intro": "Can a single model sustain two distinct personalities under pressure? Persona Arena turns two written descriptions into editable profiles, then runs a four-round debate with identical model settings.",
+      "notes": [
+        "Each agent argues from its assigned perspective. An independent judge sees the transcript without the speakers’ identities.",
+        "I scored the arguments separately from fidelity to the personas, so a convincing argument can still lose points for breaking character."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/PersonaArena",
+      "slug": "persona-arena",
+      "date": "2026-08-07",
+      "tags": [
+        "Applied AI",
+        "Full stack"
+      ],
+      "tech": [
+        "Gemini",
+        "FastAPI",
+        "Python",
+        "React",
+        "Vite",
+        "PostgreSQL",
+        "SQL",
+        "Tailwind CSS",
+        "Git"
+      ],
+      "role": "Agent orchestration and evaluation",
+      "metric": "Four debate rounds",
+      "flow": [
+        "Persona profiles",
+        "Paired agents",
+        "Blind judge",
+        "Score breakdown"
+      ],
+      "question": "How do you compare the speakers fairly?",
+      "decision": "Both agents get the same model settings. The judge sees anonymized speakers, while a separate evaluation checks how closely each response follows its profile. That separates persuasive writing from staying in character.",
+      "lesson": "Streaming gives immediate feedback. Only a completed message becomes part of the transcript, so a failed turn cannot become evidence for the verdict."
+    },
+    {
+      "icon": "vessel",
+      "name": "Samudra Sakshi",
+      "summary": "Matching simulated drift paths to vessel tracks.",
+      "stack": "Python · Drift simulation",
+      "intro": "Our team built a maritime investigation tool to compare a drifting object’s possible origins with recorded vessel movements. I worked on the drift simulation and candidate scoring.",
+      "notes": [
+        "The search filters tracks by their overlap with the estimated drift area. If no vessel crosses it, the system leaves the origin unassigned.",
+        "Testing 50 trials per configuration, we improved top-ranked vessel accuracy from 88% to 89.5% on synthetic data."
+      ],
+      "repo": "",
+      "live": "https://fantastic-6.vercel.app/",
+      "slug": "samudra-sakshi",
+      "date": "2026-08",
+      "tags": [
+        "Machine learning",
+        "Research"
+      ],
+      "tech": [
+        "Python",
+        "Drift simulation",
+        "Vessel tracking"
+      ],
+      "role": "Team project · Drift simulation and scoring",
+      "metric": "50 trials per configuration",
+      "flow": [
+        "Recovery point",
+        "Drift envelope",
+        "Track overlap",
+        "Ranked vessels"
+      ],
+      "question": "When should the system stay silent?",
+      "decision": "A ranking always has a first item, even if every candidate is poor. Filtering by overlap before scoring gives the system a way to report that no vessel fits the estimated drift region.",
+      "lesson": "The evaluation used simulated conditions. A high rank is a lead for a reviewer, not proof that an individual vessel was the source."
+    },
+    {
+      "icon": "controller",
+      "name": "ArenaX",
+      "summary": "Live tournament scores across ten mini-games.",
+      "stack": "Node.js · Socket.IO",
+      "intro": "ArenaX ran registration, game assignments and live scoring for a college tournament with over 200 participants. Organizers could manage matches from one dashboard.",
+      "notes": [
+        "I built Express APIs for registration and scoring. Players could check their match history and individual performance.",
+        "Recording a result triggered a Socket.IO update so connected leaderboard screens refreshed after every match."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/Arena-eXperience",
+      "live": "https://arena-x-kappa.vercel.app/",
+      "slug": "arenax",
+      "date": "2025-11-11",
+      "tags": [
+        "Full stack",
+        "Backend"
+      ],
+      "tech": [
+        "Node.js",
+        "Socket.IO",
+        "React",
+        "Express",
+        "MongoDB",
+        "JavaScript",
+        "Tailwind CSS",
+        "Git"
+      ],
+      "role": "Registration and scoring APIs",
+      "metric": "200+ participants",
+      "flow": [
+        "Registration",
+        "Match assignment",
+        "Score entry",
+        "Live standings"
+      ],
+      "question": "How do multiple screens stay in sync?",
+      "decision": "Organizers record a result once. The Express service updates the match record and signals connected screens. The public leaderboard can change while the next game is already underway.",
+      "lesson": "Keeping the history of individual matches gives a player a way to trace a total back to the games that produced it."
+    },
+    {
+      "icon": "cricket",
+      "name": "World Cup Draft XI",
+      "summary": "Draft a cricket team across World Cup eras.",
+      "stack": "Next.js · Prisma",
+      "intro": "The draft spins for a country and a tournament year. You choose from that squad, then drag players into batting order before facing historical World Cup teams.",
+      "notes": [
+        "A read-only SQLite database supplies the player pool. Each pick comes with a trading card showing the player’s stats.",
+        "Simulate the group and knockout rounds, then share the result and team seed so friends can try the same draft."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/world-cup",
+      "live": "https://8-0-cwc.vercel.app/",
+      "slug": "world-cup-draft-xi",
+      "date": "2026-06-12",
+      "tags": [
+        "Games",
+        "Full stack"
+      ],
+      "tech": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Prisma",
+        "SQLite",
+        "SQL",
+        "Tailwind CSS",
+        "Git"
+      ],
+      "role": "Cricket simulator · Squad drafting",
+      "metric": "Eleven draft picks",
+      "flow": [
+        "Country and year",
+        "Squad selection",
+        "Batting order",
+        "Tournament"
+      ],
+      "question": "Why keep the player database read-only?",
+      "decision": "Historical squads are a fixed reference. Separate draft state lets two people use the same data while choosing completely different teams. The seed gives them a shared starting point.",
+      "lesson": "The simulation lets players test batting orders across eras. It is a game, so a win is not a forecast about a real team."
+    },
+    {
+      "icon": "wallet",
+      "name": "TrackWise AI",
+      "summary": "Personal finance and automatic receipt scanning.",
+      "stack": "NextAuth.js · Computer vision",
+      "intro": "TrackWise brings bank accounts, wallets and credit cards into one expense tracker. I built the account and transaction flows to keep spending and available balances in sync.",
+      "notes": [
+        "Receipt scanning helps move purchases into the ledger. Users can review expenses and assign categories and payment methods.",
+        "Adding, editing or deleting a transaction recalculates the corresponding balance, and budget views show where the money went."
+      ],
+      "repo": "",
+      "live": "https://trackwise-eight-sage.vercel.app/",
+      "slug": "trackwise-ai",
+      "date": "",
+      "tags": [
+        "Applied AI",
+        "Full stack"
+      ],
+      "tech": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Tailwind CSS",
+        "Prisma",
+        "SQLite",
+        "SQL",
+        "Cloud Vision"
+      ],
+      "role": "Accounts and transactions",
+      "metric": "Receipt scanning",
+      "flow": [
+        "Receipt photo",
+        "OCR fields",
+        "Review",
+        "Account ledger"
+      ],
+      "question": "What if a purchase changes?",
+      "decision": "An edit can change the amount or move a purchase between accounts. The balance needs to reflect the corrected transaction rather than simply subtracting the new value again.",
+      "lesson": "Receipt text is a starting point. Reviewing the extracted merchant, date and amount before relying on a budget helps catch scanning errors."
+    },
+    {
+      "icon": "radar",
+      "name": "Palk Watch",
+      "summary": "Maritime alerts from real-time vessel positions.",
+      "stack": "Go · Geospatial",
+      "intro": "Our hackathon team built an offline vessel monitor that reads AIS position messages. The repository calls the system Reef Watchers. A single Go process keeps vessel state in memory.",
+      "notes": [
+        "Zone crossings, implausible positions and unexpected gaps in transmissions trigger separate alerts.",
+        "When a track goes silent, a projected position and patrol intercept geometry help reviewers decide where to look next."
+      ],
+      "repo": "https://github.com/AbdulWasih05/SOSC-Hackathon",
+      "slug": "palk-watch",
+      "date": "2026-07-11",
+      "tags": [
+        "Backend",
+        "Hackathons"
+      ],
+      "tech": [
+        "Go",
+        "WebSockets",
+        "React",
+        "GeoJSON",
+        "Git"
+      ],
+      "role": "Team project · Offline monitoring",
+      "metric": "Offline AIS monitoring",
+      "flow": [
+        "AIS messages",
+        "Vessel state",
+        "Zone checks",
+        "Map alerts"
+      ],
+      "question": "Why separate alerts from map updates?",
+      "decision": "The Go process can evaluate incoming positions as they arrive. It sends map snapshots at most twice per second, keeping redraws independent of urgent alerts.",
+      "lesson": "A gap in transmissions is ambiguous. The projected path is an estimate that should be checked against the next real position."
+    },
+    {
+      "icon": "shirt",
+      "name": "AuraFit",
+      "summary": "Clothing recommendations and virtual try-on.",
+      "stack": "MediaPipe · CLIP",
+      "intro": "AuraFit helps shoppers discover clothing across five storefronts and preview an item on their own photo. I worked on garment classification, background removal and pose estimation.",
+      "notes": [
+        "A recommender compares interests with 56 products using TF-IDF and cosine similarity, accounting for budget and ratings.",
+        "The try-on pipeline uses 33 pose landmarks to estimate proportions and align the garment before blending it into the photo."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/Virtual-Try-On",
+      "slug": "aurafit",
+      "date": "2026-05-02",
+      "tags": [
+        "Applied AI",
+        "Machine learning"
+      ],
+      "tech": [
+        "Python",
+        "NumPy",
+        "Pandas",
+        "scikit-learn",
+        "FastAPI",
+        "MediaPipe",
+        "OpenCV",
+        "CLIP",
+        "Git"
+      ],
+      "role": "Garment classification and pose alignment",
+      "metric": "33 pose landmarks",
+      "flow": [
+        "Garment image",
+        "Background removal",
+        "Pose landmarks",
+        "Aligned overlay"
+      ],
+      "question": "Why use landmarks for a virtual fitting?",
+      "decision": "A staged pipeline makes alignment problems easier to locate. If a shirt sits too high, the shoulder points and garment mask can be checked independently of the recommender.",
+      "lesson": "A two-dimensional overlay previews appearance. It cannot tell a shopper how a fabric will drape or whether a particular size will fit."
+    },
+    {
+      "icon": "air",
+      "name": "AQI Forecasting System",
+      "summary": "Local air quality forecasts and personalized alerts.",
+      "stack": "Flask · OpenAQ",
+      "intro": "I built a Flask application that uses historical air quality and weather data to forecast AQI 24 to 48 hours ahead. Subscribers can check their forecast or receive WhatsApp notifications.",
+      "notes": [
+        "OpenAQ and OpenWeatherMap provide current readings. The dashboard uses fallback data when a feed is unavailable.",
+        "Subscribers choose their preferred language and update their profiles. Administrators can manage subscriptions and trigger alerts."
+      ],
+      "repo": "https://github.com/ABUBAK3R-K/AQI-Forecasting-",
+      "slug": "aqi-forecasting",
+      "date": "2025-09-10",
+      "tags": [
+        "Machine learning",
+        "Backend"
+      ],
+      "tech": [
+        "Python",
+        "Flask",
+        "JavaScript",
+        "SQL",
+        "SQLite",
+        "OpenAQ",
+        "Git"
+      ],
+      "role": "Forecasting and notification service",
+      "metric": "24–48 hour forecasts",
+      "flow": [
+        "Station data",
+        "Weather features",
+        "AQI forecast",
+        "WhatsApp alert"
+      ],
+      "question": "What happens when a feed goes offline?",
+      "decision": "External air-quality and weather feeds can be unavailable independently. Synthetic fallback data lets the application flow run during a demo even if a provider is missing.",
+      "lesson": "A fallback run demonstrates the interface only. Its values cannot be treated as current air-quality observations."
+    }
+  ],
+  "featured": [
+    "nirman-mitra",
+    "ringwatch",
+    "cityguide",
+    "gatekeeper"
+  ]
+}

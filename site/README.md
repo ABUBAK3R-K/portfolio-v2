@@ -1,0 +1,7 @@
+# Portfolio build
+
+Run `node site/build.mjs` from the repository root with Node 22. Vercel serves the generated `dist` folder. Run `node site/preview.mjs` for a local preview at http://127.0.0.1:8142. Rebuild after editing.
+
+The shared shell lives in `site/layout.html`. Edit the homepage in `site/home.html` and update case studies, tools and featured slugs in `site/projects.json`. The build emits the archive, research page, case studies and sitemap. Repository dates are creation dates, not completion dates. Leave a missing public repository or demo empty.
+
+The artwork in `assets/covers` is pre-rendered. Only artwork regeneration needs `@resvg/resvg-js@2.6.2` and local Georgia, Arial and Consolas fonts. Run `node site/art.cjs` with that module available. Inspect the generated share images after changing names or stacks.

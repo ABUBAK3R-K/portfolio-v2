@@ -4,7 +4,7 @@ const header = $("header");
 const menu = $("#menu");
 const theme = $("#theme");
 const motion = $("#motion");
-const user = "https://github.com/ABUBAK3R-K/";
+
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const save = (key, value) => {
   try {
@@ -38,7 +38,8 @@ function toggleMenu(open) {
 }
 menu.onclick = () => toggleMenu(!header.classList.contains("open"));
 document.addEventListener("click", (e) => {
-  if (header.classList.contains("open") && !menu.contains(e.target)) toggleMenu(false);
+  if (header.classList.contains("open") && !menu.contains(e.target))
+    toggleMenu(false);
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && header.classList.contains("open")) {
@@ -54,11 +55,16 @@ addEventListener("scroll", scrollState, { passive: true });
 
 // Three sizes of falling pixel snow, suspended when off screen.
 const canvas = $("#snow");
-const ctx = canvas.getContext("2d");
+const ctx = canvas?.getContext("2d");
 const flakes = Array.from({ length: 145 }, () => {
   const r = Math.random();
-  return { x: Math.random(), y: Math.random(), speed: 0.013 + 0.034 * r,
-    size: 1 + Math.floor(3 * r), alpha: 0.35 + r * 0.58 };
+  return {
+    x: Math.random(),
+    y: Math.random(),
+    speed: 0.013 + 0.034 * r,
+    size: 1 + Math.floor(3 * r),
+    alpha: 0.35 + r * 0.58,
+  };
 });
 let manualPause = false;
 let paused = reduced.matches,
@@ -73,7 +79,11 @@ try {
   /* Storage is optional in privacy mode. */
 }
 function resize() {
-  if (canvas.width === canvas.clientWidth && canvas.height === canvas.clientHeight) return;
+  if (
+    canvas.width === canvas.clientWidth &&
+    canvas.height === canvas.clientHeight
+  )
+    return;
   canvas.width = canvas.clientWidth;
   canvas.height = canvas.clientHeight;
   draw();
@@ -106,8 +116,14 @@ function syncMotion() {
   root.classList.toggle("offscreen", !visible);
   motion.title = paused ? "Play animation" : "Pause animation";
   motion.setAttribute("aria-label", motion.title);
-  motion.querySelector("path").setAttribute("d", paused ? "M5 3l12 7-12 7Z" : "M5 4h3v12H5zm7 0h3v12h-3z");
-  if (!paused && visible && !document.hidden) raf = requestAnimationFrame(animate);
+  motion
+    .querySelector("path")
+    .setAttribute(
+      "d",
+      paused ? "M5 3l12 7-12 7Z" : "M5 4h3v12H5zm7 0h3v12h-3z",
+    );
+  if (!paused && visible && !document.hidden)
+    raf = requestAnimationFrame(animate);
   const src =
     "https://raw.githubusercontent.com/ABUBAK3R-K/ABUBAK3R-K/main/assets/" +
     (paused ? "calendar.png" : "snake.gif");
@@ -120,303 +136,37 @@ function syncMotion() {
     $(".calendar").src = src;
   }
 }
-motion.onclick = () => {
-  paused = !paused;
-  manualPause = paused;
-  save("snow", paused ? "off" : "on");
+if (canvas) {
+  motion.onclick = () => {
+    paused = !paused;
+    manualPause = paused;
+    save("snow", paused ? "off" : "on");
+    syncMotion();
+  };
+  reduced.onchange = () => {
+    paused = reduced.matches || manualPause;
+    syncMotion();
+  };
+  resize();
   syncMotion();
-};
-reduced.onchange = () => {
-  paused = reduced.matches || manualPause;
-  syncMotion();
-};
-resize();
-syncMotion();
-addEventListener("resize", resize);
-document.addEventListener("visibilitychange", syncMotion);
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  syncMotion();
-}).observe($("#home"));
+  addEventListener("resize", resize);
+  document.addEventListener("visibilitychange", syncMotion);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncMotion();
+  }).observe($("#home"));
+}
 
-const projectDetails = {
-  helmet: [
-    "Workers need evidence of 90 days on site to apply for welfare benefits. Our team built a WhatsApp assistant that records each day in English, Hindi or Kannada.",
-    [
-      "Workers send a voice note, selfie and location. I helped run the voice, face and job-site checks in parallel.",
-      "Uncertain records go to a reviewer. A signed QR code lets someone check the resulting certificate offline.",
-    ],
-    "NITK-Build-for-Billions",
-  ],
-  graph: [
-    "One transfer can look routine even when it belongs to a larger cycle. I trained a graph neural network to screen transfers, then grouped connected accounts for investigation.",
-    [
-      "On a chronological test split, GINE raised recall from 90.86% to 98.04% against XGBoost, with lower precision-recall AUC.",
-      "Louvain community detection recovered 40 of 52 eligible rings on simulated IBM AMLWorld data, counting partial matches.",
-    ],
-    "Razorpay-Buildathon",
-  ],
-  flag: [
-    "What happens if a driver stays out one more lap? Overtake replays 153 Grands Prix and six sprints. At each lap it limits predictions to data available at that point in the race.",
-    [
-      "Compare pit calls across simulated finishes, including how a rival might respond to a tyre change.",
-      "On 14 held-out races, my lap-time model cut mean absolute error from 0.95 to 0.69 seconds against a five-lap median.",
-    ],
-    "Overtake",
-  ],
-  pin: [
-    "CityGuide brings nearby places, local services and civic reports onto one map. For new visitors, I combined venue descriptions and distance with collaborative filtering.",
-    [
-      "The Android preview covers 200 candidate places in Bhatkal. Residents can also report issues with a photo and GPS location.",
-      "I indexed radius queries with PostGIS and GiST. Nearby searches took 48.6 ms at p95, falling to 14.2 ms for cached results.",
-    ],
-    "Capstone-Project",
-  ],
-  shippd: [
-    "You arrive at Bitcamp at 9 AM with one day to ship a game. Pick a brief, talk to neighboring teams and decide how much time to spend building, testing and rehearsing your pitch.",
-    [
-      "Daily gives everyone the same challenge until midnight IST. Free Play lets you explore 51 briefs, and Sprint turns the schedule into a puzzle.",
-      "Recruit testers for review bonuses or rehearse to reduce inspection risk. Share your sprint route with a friend to race your time.",
-    ],
-    "SHIPPD",
-    "https://shippd-pink.vercel.app/",
-  ],
-  dhoop: [
-    "Send a location pin, floor and facing direction to a Telegram bot. Dhoop estimates when nearby buildings will cast shadows on that spot.",
-    [
-      "A Blender worker traces rays through 3D building geometry and renders a time-lapse of moving shadows.",
-      "The report compares today with the June and December solstices, including estimated sunlight windows and a data confidence rating.",
-    ],
-    "Dhoop",
-  ],
-  duck: [
-    "Starting from the Rubber duck article, I explored a network of 400 Wikipedia articles and roughly 7,800 links to see which missing connections a graph model would predict.",
-    [
-      "The interactive graph highlights the 20 strongest predictions, with a confidence score and an existing path between the articles.",
-      "On held-out links, GraphSAGE scored 0.88 ROC-AUC. A simple shared-neighbor baseline did better at 0.93.",
-    ],
-    "Six-Degrees-of-Chaos",
-  ],
-  blackout: [
-    "Seven crew members must keep a facility running while a hidden impostor steals files and sabotages the core. Players have to compare what they saw when the lights went out.",
-    [
-      "Missing files and damaged relays become evidence when the crew meets to vote.",
-      "Even after identifying the impostor, the team has five minutes to repair critical systems and stop a meltdown.",
-    ],
-    "Blackout",
-  ],
-  monitor: [
-    "A single dependency failure can trigger dozens of alerts. Our system groups connected services that fail within five minutes, then scores likely causes before an AI model writes the explanation.",
-    [
-      "I built the evidence panel so engineers can trace the report back to original log events and compare affected services.",
-      "The system removes unsupported sentences. The built-in Chaos Lab lets reviewers simulate an incident and inspect the reasoning.",
-    ],
-    "NITS-Hacks-9.0-Software-track",
-    "https://jarvis-nits.vercel.app/",
-  ],
-  gate: [
-    "I built a gateway that routes requests across projects while keeping permissions separate. It selects the longest matching route and checks a key’s scope before forwarding a request.",
-    [
-      "Project-specific database constraints prevent a route from pointing to another project’s upstream service.",
-      "I tested token bucket rate limits and versioned cache keys. The local suite passed 78 Vitest tests across 10 files.",
-    ],
-    "Gatekeeper",
-  ],
-  debate: [
-    "Can a single model sustain two distinct personalities under pressure? Persona Arena turns two written descriptions into editable profiles, then runs a four-round debate with identical model settings.",
-    [
-      "Each agent argues from its assigned perspective. An independent judge sees the transcript without the speakers’ identities.",
-      "I scored the arguments separately from fidelity to the personas, so a convincing argument can still lose points for breaking character.",
-    ],
-    "PersonaArena",
-  ],
-  vessel: [
-    "Our team built a maritime investigation tool to compare a drifting object’s possible origins with recorded vessel movements. I worked on the drift simulation and candidate scoring.",
-    [
-      "The search filters tracks by their overlap with the estimated drift area. If no vessel crosses it, the system leaves the origin unassigned.",
-      "Testing 50 trials per configuration, we improved top-ranked vessel accuracy from 88% to 89.5% on synthetic data.",
-    ],
-    "",
-    "https://fantastic-6.vercel.app/",
-  ],
-  controller: [
-    "ArenaX ran registration, game assignments and live scoring for a college tournament with over 200 participants. Organizers could manage matches from one dashboard.",
-    [
-      "I built Express APIs for registration and scoring. Players could check their match history and individual performance.",
-      "Recording a result triggered a Socket.IO update so connected leaderboard screens refreshed after every match.",
-    ],
-    "Arena-eXperience",
-    "https://arena-x-kappa.vercel.app/",
-  ],
-  cricket: [
-    "The draft spins for a country and a tournament year. You choose from that squad, then drag players into batting order before facing historical World Cup teams.",
-    [
-      "A read-only SQLite database supplies the player pool. Each pick comes with a trading card showing the player’s stats.",
-      "Simulate the group and knockout rounds, then share the result and team seed so friends can try the same draft.",
-    ],
-    "world-cup",
-    "https://8-0-cwc.vercel.app/",
-  ],
-  wallet: [
-    "TrackWise brings bank accounts, wallets and credit cards into one expense tracker. I built the account and transaction flows to keep spending and available balances in sync.",
-    [
-      "Receipt scanning helps move purchases into the ledger. Users can review expenses and assign categories and payment methods.",
-      "Adding, editing or deleting a transaction recalculates the corresponding balance, and budget views show where the money went.",
-    ],
-    "",
-    "https://trackwise-eight-sage.vercel.app/",
-  ],
-  radar: [
-    "Our hackathon team built an offline vessel monitor that reads AIS position messages. The repository calls the system Reef Watchers. A single Go process keeps vessel state in memory.",
-    [
-      "Zone crossings, implausible positions and unexpected gaps in transmissions trigger separate alerts.",
-      "When a track goes silent, a projected position and patrol intercept geometry help reviewers decide where to look next.",
-    ],
-    "https://github.com/AbdulWasih05/SOSC-Hackathon",
-  ],
-  shirt: [
-    "AuraFit helps shoppers discover clothing across five storefronts and preview an item on their own photo. I worked on garment classification, background removal and pose estimation.",
-    [
-      "A recommender compares interests with 56 products using TF-IDF and cosine similarity, accounting for budget and ratings.",
-      "The try-on pipeline uses 33 pose landmarks to estimate proportions and align the garment before blending it into the photo.",
-    ],
-    "Virtual-Try-On",
-  ],
-  air: [
-    "I built a Flask application that uses historical air quality and weather data to forecast AQI 24 to 48 hours ahead. Subscribers can check their forecast or receive WhatsApp notifications.",
-    [
-      "OpenAQ and OpenWeatherMap provide current readings. The dashboard uses fallback data when a feed is unavailable.",
-      "Subscribers choose their preferred language and update their profiles. Administrators can manage subscriptions and trigger alerts.",
-    ],
-    "AQI-Forecasting-",
-  ],
-};
-const detail = $("#detail");
 const allowsMotion = () => !paused && !reduced.matches;
-const panel = $("#description");
-let anchor,
-  closing = false,
-  trigger;
 const ease = "power3.out";
-function closeDetail(instant = false) {
-  if (!detail.open || closing) return;
-  closing = true;
-  const finish = () => {
-    window.gsap?.killTweensOf([detail, panel]);
-    detail.close();
-    trigger.focus({ preventScroll: true });
-    closing = false;
-  };
-  if (instant || !allowsMotion() || !window.gsap) {
-    finish();
-    return;
-  }
-  gsap.killTweensOf(panel);
-  gsap.to(detail, { opacity: 0, duration: 0.2, overwrite: true, ease, onComplete: finish });
-  gsap.to(panel, { ...anchor, scale: 0.92, duration: 0.2, ease });
-}
-function openProject(row, project, event) {
-  if (detail.open) return;
-  const [name, icon, , tech, body, highlights, repo, live] = project;
-  const url = repo.startsWith("https:") ? repo : user + repo;
-  const button = (href, label, solid) =>
-    '<a class="button ' +
-    (solid ? "solid" : "") +
-    '" target="_blank" rel="noopener noreferrer" href="' +
-    href +
-    '">' +
-    label +
-    ' <span aria-hidden="true">↗</span></a>';
-  trigger = row;
-  panel.innerHTML = `
- <div class="project-top"><img alt="" src="assets/${icon}.png"><div><small>${tech}</small><h2 id="project-name">${name}</h2></div>
- <button class="dismiss" aria-label="Close" autofocus>×</button></div>
- <div class="reading" tabindex="0"><p>${body}</p><h3>Project highlights</h3><ul>${highlights.map((line) => "<li>" + line + "</li>").join("")}</ul></div>
- <div class="project-actions">${repo ? button(url, "Repository", true) : ""}${live ? button(live, "Live demo", !repo) : ""}${name === "CityGuide" ? button(url + "/blob/main/website/CityGuide-Research-Paper.pdf", "Paper", false) : ""}</div>`;
-  $(".dismiss").onclick = (e) => closeDetail(!e.detail);
-  detail.showModal();
-  const r = row.getBoundingClientRect();
-
-  anchor = {
-    x: (r.left + r.width / 2 - innerWidth / 2) * 0.25,
-    y: (r.top + r.height / 2 - innerHeight / 2) * 0.45,
-  };
-  if (window.gsap) {
-    gsap.set(panel, { clearProps: "transform,transformOrigin,opacity" });
-    gsap.set(detail, { clearProps: "opacity" });
-    if (allowsMotion() && event.detail) {
-      const b = panel.getBoundingClientRect();
-      const origin =
-        Math.max(0, Math.min(b.width, event.clientX - b.left)) +
-        "px " +
-        Math.max(0, Math.min(b.height, event.clientY - b.top)) +
-        "px";
-      gsap.fromTo(detail, { opacity: 0 }, { opacity: 1, duration: 0.2, ease });
-      gsap.fromTo(
-        panel,
-        { ...anchor, scale: 0.91, transformOrigin: origin },
-        { scale: 1, x: 0, y: 0, duration: 0.28, ease },
-      );
-    }
-  }
-}
-detail.oncancel = (e) => {
-  e.preventDefault();
-  closeDetail(true);
-};
-detail.onclick = (e) => {
-  if (e.target === detail) closeDetail();
-};
-const projects = Array.from(document.querySelectorAll("#projects .project"), (row) => {
-  const icon = row.dataset.icon;
-  const project = [
-    row.querySelector("b").textContent,
-    icon,
-    row.querySelector(".desc").textContent,
-    row.querySelector(".tag").textContent,
-    ...projectDetails[icon],
-  ];
-  row.setAttribute("aria-haspopup", "dialog");
-  row.onclick = (event) => {
-    if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
-    event.preventDefault();
-    openProject(row, project, event);
-  };
-  return project;
-});
-const extra = $("#extra");
-extra.hidden = true;
-$("#more").hidden = false;
-$("#more").onclick = (e) => {
-  if (!extra.hidden) {
-    window.gsap?.killTweensOf(extra.children);
-    window.gsap?.set(extra.children, { clearProps: "transform,opacity" });
-  }
-  extra.hidden = !extra.hidden;
-  $("#more").textContent = extra.hidden ? "More projects +" : "Fewer projects −";
-  $("#more").setAttribute("aria-expanded", !extra.hidden);
-  if (extra.hidden) $("#more").scrollIntoView({ block: "nearest", behavior: "instant" });
-  if (!extra.hidden) {
-    extra.firstElementChild.focus({ preventScroll: true });
-    if (window.gsap && allowsMotion() && e.detail)
-      gsap.fromTo(
-        extra.children,
-        { opacity: 0, y: 10 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.22,
-          stagger: 0.035,
-          ease,
-          overwrite: true,
-          clearProps: "transform,opacity",
-        },
-      );
-  }
-};
 $("#terminal").onclick = (e) => {
   const b = e.currentTarget.getBoundingClientRect();
-  if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
+  if (
+    e.clientX < b.left ||
+    e.clientX > b.right ||
+    e.clientY < b.top ||
+    e.clientY > b.bottom
+  )
     e.currentTarget.close();
 };
 if (window.gsap) {
@@ -424,7 +174,14 @@ if (window.gsap) {
     gsap.fromTo(
       items,
       { opacity: 0, y: 14 },
-      { opacity: 1, y: 0, duration: 0.28, stagger, ease, clearProps: "transform,opacity" },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.28,
+        stagger,
+        ease,
+        clearProps: "transform,opacity",
+      },
     );
 
   const reveal = new IntersectionObserver((entries) =>
@@ -432,7 +189,7 @@ if (window.gsap) {
       if (!isIntersecting) return;
       reveal.unobserve(target);
       if (!allowsMotion()) return;
-      if (target.id === "stack") enter(target.children, 0.018);
+      if (target.id === "stack") enter(target.children, 0.035);
       else enter(target);
     }),
   );
@@ -450,7 +207,14 @@ const terminal = $("#terminal"),
   input = $("#terminal input"),
   output = $("#terminal pre");
 document.addEventListener("keydown", (e) => {
-  if (document.querySelector("dialog[open]") || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (
+    e.target.matches("input,select,textarea") ||
+    document.querySelector("dialog[open]") ||
+    e.ctrlKey ||
+    e.metaKey ||
+    e.altKey
+  )
+    return;
   sequence = (sequence + e.key).slice(-4);
   if (sequence === "sudo") {
     e.preventDefault();
@@ -476,10 +240,90 @@ input.onkeydown = (e) => {
     ).join("\n"),
     whoami: "Abubaker Kadli · AI/ML engineer · Bengaluru / Remote",
     contact: "abubakerkadli82@gmail.com",
-    projects: projects.map((p) => p[0]).join(", "),
+    projects: "Browse all projects at /projects",
     coffee: count + " cups so far.",
   };
-  output.textContent += "\n$ " + cmd + "\n" + (Object.hasOwn(commands, cmd) ? commands[cmd] : "Try help.");
+  output.textContent +=
+    "\n$ " +
+    cmd +
+    "\n" +
+    (Object.hasOwn(commands, cmd) ? commands[cmd] : "Try help.");
   output.scrollTop = output.scrollHeight;
 };
 console.info("Welcome to the winter railway. Type sudo to open the terminal.");
+
+const filters = $("#filters");
+if (filters) {
+  const archive = $("#archive");
+  const view = $("#view");
+  const cards = [...archive.children];
+  const fields = ["q", "category", "tool", "sort"];
+  const field = (name) => filters.elements.namedItem(name);
+  let list = false;
+  function renderArchive(remember) {
+    const query = field("q").value.trim().toLowerCase();
+    const category = field("category").value;
+    const tool = field("tool").value;
+    const sort = field("sort").value;
+    const rows = [...cards];
+    if (sort === "new")
+      rows.sort((a, b) => b.dataset.date.localeCompare(a.dataset.date));
+    if (sort === "az")
+      rows.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name));
+    let count = 0;
+    for (const row of rows) {
+      const data = row.dataset;
+      const corpus = [row.textContent, data.tech, data.tags]
+        .join(" ")
+        .toLowerCase();
+      row.hidden =
+        (category && !data.tags.split("|").includes(category)) ||
+        (tool && !data.tech.split("|").includes(tool)) ||
+        (field("live").checked && data.live !== "true") ||
+        !query.split(/\s+/).every((term) => corpus.includes(term));
+      if (!row.hidden) count++;
+    }
+    if (archive.dataset.order !== sort) {
+      archive.replaceChildren(...rows);
+      archive.dataset.order = sort;
+    }
+    archive.classList.toggle("list", list);
+    view.setAttribute("aria-pressed", String(list));
+    view.textContent = list ? "Grid view" : "List view";
+    $("#empty").hidden = count > 0;
+    filters.querySelector("output").textContent =
+      count + " of " + cards.length + " projects";
+    if (remember) {
+      const params = new URLSearchParams(new FormData(filters));
+      for (const name of fields) if (!params.get(name)) params.delete(name);
+      if (list) params.set("view", "list");
+      history.replaceState(
+        null,
+        "",
+        location.pathname + (params.size ? "?" + params : ""),
+      );
+      if (allowsMotion())
+        archive.animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 160 });
+    }
+  }
+  const initial = new URLSearchParams(location.search);
+  for (const name of fields)
+    field(name).value = (initial.get(name) || "").slice(0, 90);
+  field("live").checked = initial.get("live") === "yes";
+  list = initial.get("view") === "list";
+  filters.hidden = false;
+  renderArchive(false);
+  filters.oninput = () => renderArchive(true);
+  filters.onsubmit = (event) => event.preventDefault();
+  filters.onreset = (event) => {
+    event.preventDefault();
+    for (const name of fields) field(name).value = "";
+    field("live").checked = false;
+    list = false;
+    renderArchive(true);
+  };
+  view.onclick = () => {
+    list = !list;
+    renderArchive(true);
+  };
+}

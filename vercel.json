@@ -1,40 +1,78 @@
 {
   "redirects": [
-    { "source": "/template2.html", "destination": "https://abubak3r.dev/", "permanent": true },
-    { "source": "/index.html", "destination": "https://abubak3r.dev/", "permanent": true },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "abubak3r.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "abubak3r.vercel.app"
+        }
+      ],
       "destination": "https://abubak3r.dev/",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "abubak3r.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "abubak3r.vercel.app"
+        }
+      ],
       "destination": "https://abubak3r.dev/:path*",
       "permanent": true
+    },
+    {
+      "source": "/template2",
+      "destination": "https://abubak3r.dev/",
+      "permanent": true
+    },
+    {
+      "source": "/resume",
+      "destination": "/Abubaker_Kadli_Primary_Resume.pdf",
+      "permanent": false
     }
   ],
   "rewrites": [
-    { "source": "/Abubaker_Kadli_Full_Stack_Resume.pdf", "destination": "/Abubaker_Kadli_Primary_Resume.pdf" }
+    {
+      "source": "/Abubaker_Kadli_Full_Stack_Resume.pdf",
+      "destination": "/Abubaker_Kadli_Primary_Resume.pdf"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     },
     {
       "source": "/:file(projects|projects_updated).md",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     },
     {
       "source": "/Abubaker_Kadli_Primary_Resume.pdf",
       "headers": [
-        { "key": "Content-Disposition", "value": "inline; filename=\"Abubaker_Kadli_Primary_Resume.pdf\"" }
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Abubaker_Kadli_Primary_Resume.pdf\""
+        }
       ]
     }
-  ]
+  ],
+  "buildCommand": "node site/build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": true
 }
