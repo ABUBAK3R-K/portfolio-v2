@@ -6,9 +6,35 @@
     <title>Abubaker Kadli — Applied AI, ML &amp; Software Engineering</title>
     <meta
       name="description"
-      content="Abubaker Kadli’s applied AI, machine learning and software engineering work. Explore graph models, recommendations and APIs. Available in Bengaluru or remotely."
+      content="Abubaker Kadli builds machine learning models and software in Bengaluru. Explore his Formula 1 simulator, CityGuide research, GitHub projects and résumé."
     />
     <link rel="canonical" href="https://abubak3r.dev/" />
+    <meta name="author" content="Abubaker Kadli" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite", "@id": "https://abubak3r.dev/#website",
+            "url": "https://abubak3r.dev/", "name": "Abubaker Kadli", "alternateName": "abubak3r"
+          },
+          {
+            "@type": "ProfilePage", "url": "https://abubak3r.dev/",
+            "name": "Abubaker Kadli — Applied AI, ML & Software Engineering",
+            "isPartOf": {"@id": "https://abubak3r.dev/#website"},
+            "mainEntity": {
+              "@type": "Person", "@id": "https://abubak3r.dev/#person",
+              "name": "Abubaker Kadli", "givenName": "Abubaker", "familyName": "Kadli",
+              "alternateName": "abubak3r", "url": "https://abubak3r.dev/",
+              "image": "https://abubak3r.dev/assets/portrait.png",
+              "sameAs": ["https://github.com/ABUBAK3R-K", "https://www.linkedin.com/in/abubaker-kadli-4939a72b9/"],
+              "knowsAbout": ["Machine learning", "Recommendation systems", "Software engineering"]
+            }
+          }
+        ]
+      }
+    </script>
+    <script defer src="analytics.js"></script>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://abubak3r.dev/" />
     <meta property="og:site_name" content="Abubaker Kadli" />
@@ -50,7 +76,6 @@
       }
     </script>
     <script defer src="assets/vendor/gsap.min.js"></script>
-    <script defer src="assets/vendor/lenis.min.js"></script>
     <script defer src="portfolio.js"></script>
   </head>
   <body>
@@ -99,11 +124,10 @@
         </div>
         <canvas aria-hidden="true" id="snow"></canvas>
         <div class="wrap intro">
-          <div class="label status"><i></i> Bengaluru / Remote · 15 Jan 2027</div>
+          <div class="label status"><i></i> Bengaluru / Remote · Open to work</div>
           <h1>Abubaker <em>Kadli.</em></h1>
           <p>
-            I build graph models, recommendation systems and the APIs that serve them. I’m open to internships
-            and entry-level roles.
+            I build machine learning models and APIs, from an F1 pit stop simulator to a tool that spots money laundering rings.
           </p>
           <div class="buttons">
             <a class="button solid" href="#work">Explore projects <span>↓</span></a
@@ -502,9 +526,7 @@
           <div class="timeline">
             <article>
               <p>
-                I’m a final-year computer science student. I like problems where I can test an idea against
-                data, whether that’s figuring out when to pit in an F1 race or tracing a suspicious payment
-                through a network.
+                I’m Abubaker Kadli, a final-year computer science student. My capstone started with a question about Bhatkal. How do you recommend places to someone who just arrived and has no search history?
               </p>
               <p>
                 I’m available for internships and entry-level roles in Bengaluru or remotely from 15 January
@@ -548,12 +570,18 @@
           ><a href="Abubaker_Kadli_Primary_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗</a
           ><button id="coffee" aria-label="Coffee counter">☕</button><a href="#home">Back to top ↑</a>
         </div>
+        <button id="privacy" hidden>Analytics settings</button>
       </div>
     </footer>
-    <dialog data-lenis-prevent id="detail" aria-labelledby="project-name">
+    <aside id="consent" aria-label="Analytics settings" hidden>
+      <p>May I use Google Analytics cookies to see which projects people explore? You can change your choice in the footer. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p>
+      <button id="decline">No thanks</button>
+      <button id="allow">Allow analytics</button>
+    </aside>
+    <dialog id="detail" aria-labelledby="project-name">
       <div id="description"></div>
     </dialog>
-    <dialog data-lenis-prevent id="terminal" aria-label="Terminal">
+    <dialog id="terminal" aria-label="Terminal">
       <form method="dialog"><button aria-label="Close">×</button></form>
       <pre>
 abubak3r ~ winter shell

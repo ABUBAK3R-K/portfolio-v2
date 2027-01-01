@@ -539,7 +539,7 @@ dialog {
 }
 dialog::backdrop {
   background: #091a39a6;
-  backdrop-filter: blur(6px);
+
 }
 body:has(dialog[open]) {
   overflow: hidden;
@@ -793,21 +793,9 @@ input {
   }
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-html.lenis,
-html.paused {
-  scroll-behavior: auto;
-}
-html.lenis-stopped {
-  overflow: clip;
-}
-html {
-  scrollbar-gutter: stable;
-}
-[data-lenis-prevent] {
+html { scrollbar-gutter: stable; }
+html.paused { scroll-behavior: auto; }
+dialog {
   overscroll-behavior: contain;
 }
 #detail {
@@ -1092,4 +1080,44 @@ html {
 }
 #more[hidden] {
   display: none;
+}
+
+#privacy {
+  color: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  margin-top: 20px;
+  min-height: 44px;
+}
+#consent {
+  position: fixed;
+  z-index: 50;
+  inset: auto auto max(12px, env(safe-area-inset-bottom)) 12px;
+  width: min(372px, 100% - 24px);
+  max-height: 55vh;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px #11274424;
+  padding: 16px;
+  font: 400 14px/1.45 Inter, sans-serif;
+}
+#consent p { margin: 0 0 12px; }
+#consent a { text-decoration: underline; }
+#consent button {
+  border: 1px solid var(--muted);
+  color: inherit;
+  border-radius: 24px;
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 12px;
+}
+@media (hover: hover) and (pointer: fine) {
+  #consent button:hover { background: var(--ink); color: var(--paper); }
+}
+@media (max-width: 480px) {
+  #consent { padding: 12px; font-size: 13px; }
 }

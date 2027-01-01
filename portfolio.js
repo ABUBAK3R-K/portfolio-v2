@@ -38,7 +38,7 @@ function toggleMenu(open) {
 }
 menu.onclick = () => toggleMenu(!header.classList.contains("open"));
 document.addEventListener("click", (e) => {
-  if (!menu.contains(e.target)) toggleMenu(false);
+  if (header.classList.contains("open") && !menu.contains(e.target)) toggleMenu(false);
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && header.classList.contains("open")) {
@@ -55,30 +55,40 @@ addEventListener("scroll", scrollState, { passive: true });
 // Three sizes of falling pixel snow, suspended when off screen.
 const canvas = $("#snow");
 const ctx = canvas.getContext("2d");
-const flakes = Array.from({ length: 145 }, () => [Math.random(), Math.random(), Math.random()]);
+const flakes = Array.from({ length: 145 }, () => {
+  const r = Math.random();
+  return { x: Math.random(), y: Math.random(), speed: 0.013 + 0.034 * r,
+    size: 1 + Math.floor(3 * r), alpha: 0.35 + r * 0.58 };
+});
+let manualPause = false;
 let paused = reduced.matches,
   visible = true,
   raf,
   last = 0,
   t = 0;
 try {
-  paused ||= localStorage.snow === "off";
+  manualPause = localStorage.snow === "off";
+  paused ||= manualPause;
 } catch {
   /* Storage is optional in privacy mode. */
 }
 function resize() {
+  if (canvas.width === canvas.clientWidth && canvas.height === canvas.clientHeight) return;
   canvas.width = canvas.clientWidth;
   canvas.height = canvas.clientHeight;
   draw();
 }
 function draw() {
   const { width: w, height: h } = canvas;
+  if (!ctx || !w || !h) return;
   ctx.clearRect(0, 0, w, h);
-  for (const [x, y, r] of flakes.slice(0, Math.min(145, Math.ceil(w / 8)))) {
+  ctx.fillStyle = "#fff";
+  const count = Math.min(flakes.length, Math.ceil(w / 8));
+  for (let i = 0; i < count; i++) {
+    const { x, y, speed, size, alpha } = flakes[i];
+    ctx.globalAlpha = alpha;
     const a = x * w + Math.sin(t * 0.001 + y * 9) * 13;
-    const b = (y * h + t * (0.013 + 0.034 * r)) % h;
-    const size = 1 + Math.floor(3 * r);
-    ctx.fillStyle = "rgba(255,255,255," + (0.35 + r * 0.58) + ")";
+    const b = (y * h + t * speed) % h;
     ctx.fillRect(Math.floor(a), Math.floor(b), size, size);
   }
 }
@@ -112,11 +122,12 @@ function syncMotion() {
 }
 motion.onclick = () => {
   paused = !paused;
+  manualPause = paused;
   save("snow", paused ? "off" : "on");
   syncMotion();
 };
 reduced.onchange = () => {
-  paused = reduced.matches;
+  paused = reduced.matches || manualPause;
   syncMotion();
 };
 resize();
@@ -282,35 +293,6 @@ const projectDetails = {
 };
 const detail = $("#detail");
 const allowsMotion = () => !paused && !reduced.matches;
-let scrollEngine;
-function configureScroll() {
-  if (!allowsMotion()) {
-    scrollEngine?.destroy();
-    scrollEngine = null;
-  } else if (window.Lenis && !scrollEngine) {
-    scrollEngine = new Lenis({ autoRaf: true, lerp: 0.13, smoothWheel: true, syncTouch: false });
-  }
-}
-configureScroll();
-motion.addEventListener("click", configureScroll);
-reduced.addEventListener("change", configureScroll);
-document.querySelectorAll('a[href^="#"]').forEach((link) =>
-  link.addEventListener("click", (event) => {
-    if (!scrollEngine || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const target = document.querySelector(link.hash);
-    if (!target) return;
-    event.preventDefault();
-    const top = target.getBoundingClientRect().top + window.scrollY - header.offsetHeight;
-    history.pushState(null, "", link.hash);
-    scrollEngine.scrollTo(Math.max(0, top), {
-      immediate: event.detail === 0,
-      onComplete: () => {
-        target.setAttribute("tabindex", "-1");
-        target.focus({ preventScroll: true });
-      },
-    });
-  }),
-);
 const panel = $("#description");
 let anchor,
   closing = false,
@@ -322,7 +304,6 @@ function closeDetail(instant = false) {
   const finish = () => {
     window.gsap?.killTweensOf([detail, panel]);
     detail.close();
-    scrollEngine?.start();
     trigger.focus({ preventScroll: true });
     closing = false;
   };
@@ -347,7 +328,6 @@ function openProject(row, project, event) {
     label +
     ' <span aria-hidden="true">↗</span></a>';
   trigger = row;
-  scrollEngine?.stop();
   panel.innerHTML = `
  <div class="project-top"><img alt="" src="assets/${icon}.png"><div><small>${tech}</small><h2 id="project-name">${name}</h2></div>
  <button class="dismiss" aria-label="Close" autofocus>×</button></div>
@@ -408,10 +388,14 @@ const extra = $("#extra");
 extra.hidden = true;
 $("#more").hidden = false;
 $("#more").onclick = (e) => {
+  if (!extra.hidden) {
+    window.gsap?.killTweensOf(extra.children);
+    window.gsap?.set(extra.children, { clearProps: "transform,opacity" });
+  }
   extra.hidden = !extra.hidden;
   $("#more").textContent = extra.hidden ? "More projects +" : "Fewer projects −";
   $("#more").setAttribute("aria-expanded", !extra.hidden);
-  scrollEngine?.resize();
+  if (extra.hidden) $("#more").scrollIntoView({ block: "nearest", behavior: "instant" });
   if (!extra.hidden) {
     extra.firstElementChild.focus({ preventScroll: true });
     if (window.gsap && allowsMotion() && e.detail)
@@ -442,7 +426,7 @@ if (window.gsap) {
       { opacity: 0, y: 14 },
       { opacity: 1, y: 0, duration: 0.28, stagger, ease, clearProps: "transform,opacity" },
     );
-  if (allowsMotion() && window.scrollY === 0) enter(".intro > *");
+
   const reveal = new IntersectionObserver((entries) =>
     entries.forEach(({ target, isIntersecting }) => {
       if (!isIntersecting) return;
