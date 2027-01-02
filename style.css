@@ -74,10 +74,8 @@ button {
 }
 button,
 a {
-  transition:
-    transform 0.2s var(--ease),
-    background-color 0.2s,
-    color 0.2s;
+  /* Offscreen links must adopt theme colors together with their background. */
+  transition: transform 0.2s var(--ease);
 }
 button:active,
 .button:active {
@@ -106,7 +104,6 @@ header {
   top: 0;
   width: 100%;
   z-index: 10;
-  transition: background-color 0.22s;
 }
 header.scrolled,
 header.open {

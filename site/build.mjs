@@ -52,7 +52,8 @@ for (const item of [
   "Abubaker_Kadli_Primary_Resume.pdf",
 ])
   cpSync(item, root + "/" + item, { recursive: true });
-writeFileSync(root + "/style.css", ["style.css", "pages.css", "winter.css"].map(read).join("\n"));
+const styles = ["style.css", "pages.css", "winter.css"].map(read).join("\n");
+writeFileSync(root + "/style.css", styles.replace(/\s*\r?\n\s*/g, " "));
 const esc = (s) =>
   String(s)
     .replaceAll("&", "&amp;")
@@ -65,7 +66,7 @@ function urlForProject(p) {
 const url = urlForProject;
 const pathTo = (t) => "/projects?tool=" + encodeURIComponent(t);
 const labels = (arr) =>
-  arr.map((t) => `<a class="chip" href="${pathTo(t)}">${esc(t)}</a>`).join("");
+  arr.map((t) => `<a class="chip" href="${pathTo(t)}">${t === "Go" ? "Go (Golang)" : esc(t)}</a>`).join("");
 const ext = (u, label, solid = false) =>
   `<a class="button${solid ? " solid" : ""}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
 const pages = new Map();
@@ -74,13 +75,13 @@ const options = (xs) =>
     .sort()
     .map((x) => `<option>${esc(x)}</option>`)
     .join("");
-function card(p) {
+function card(p, index, group) {
   const screenshot = { shippd: "shippd-pink", "world-cup-draft-xi": "8-0-cwc" }[
     p.slug
   ];
   const file = "/assets/" + (screenshot || "covers/" + p.slug);
   return `<a class="project tile" href="${url(p)}" data-name="${esc(p.name)}" data-tags="${p.tags.join("|")}" data-tech="${p.tech.join("|")}" data-date="${p.date}" data-live="${Boolean(p.live)}">
- <div class="scene"><img loading="lazy" width="800" height="420" alt="" src="${file}.webp" srcset="${file}-sm.webp 400w, ${file}.webp ${screenshot ? 1024 : 800}w" sizes="(max-width: 680px) 94vw, (max-width: 1024px) 48vw, 370px"><span>${p.tags[0]}</span>${p.live ? '<span class="online">Live</span>' : ""}</div>
+ <div class="scene"><img ${group === order && index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} width="800" height="420" alt="" src="${file}.webp" srcset="${file}-sm.webp 400w, ${file}.webp 800w" sizes="(max-width: 680px) 94vw, (max-width: 1024px) 48vw, 370px"><span>${p.tags[0]}</span>${p.live ? '<span class="online">Live</span>' : ""}</div>
  <div class="tile-body"><b>${esc(p.name)}</b><p>${esc(p.summary)}</p>
  <div class="caption">${p.stack}</div><div class="result">${esc(p.metric)} <span aria-hidden="true">↗</span></div></div></a>`;
 }
@@ -270,7 +271,7 @@ for (const p of projects) {
  <div class="case-head">
   <div><small>${esc(p.role)}</small><h1>${esc(p.name)}</h1>
   <p class="lede">${esc(p.intro)}</p><div class="case-actions">${actions}</div></div>
-  <figure><img src="/assets/${cover}.webp" alt="${screen ? esc(p.name) + " game screen" : ""}" width="800" height="420">
+  <figure><img src="/assets/${cover}.webp" fetchpriority="high" srcset="/assets/${cover}-sm.webp 400w, /assets/${cover}.webp 800w" sizes="(max-width: 880px) 90vw, 520px" alt="${screen ? esc(p.name) + " game screen" : ""}" width="800" height="${screen ? 488 : 420}">
   <figcaption>${esc(p.metric)}${date ? `<time datetime="${p.date}">${p.repo ? "Repo · " : ""}${date}</time>` : ""}</figcaption></figure>
  </div>
  <div class="chips">${labels(p.tech)}</div>

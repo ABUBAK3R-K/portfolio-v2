@@ -93,6 +93,20 @@ figcaption {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
+/* Keep offscreen project rows searchable and remember their measured height. */
+#archive:not(.list) .tile:nth-child(n+4) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 440px;
+}
+@media (max-width: 680px) {
+  .content > section {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 680px;
+  }
+  .content > #work { contain-intrinsic-block-size: auto 2150px; }
+  .content > #achievements { contain-intrinsic-block-size: auto 1150px; }
+  .content > #fun-zone, .content > #github { contain-intrinsic-block-size: auto 340px; }
+}
 .tiles.featured {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }

@@ -630,9 +630,7 @@ html:has(.demo-anchor:target) {
     transition: transform 0.15s var(--ease);
   }
   .cabinet {
-    transition:
-      border-color 0.18s var(--ease),
-      background-color 0.18s var(--ease);
+    transition: border-color 0.18s var(--ease);
   }
   #tokens i {
     transition:

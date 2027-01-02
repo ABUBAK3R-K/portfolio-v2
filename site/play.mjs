@@ -46,10 +46,11 @@ export function playground(bySlug) {
   const games = ["shippd", "world-cup-draft-xi"]
     .map((slug, i) => {
       const p = bySlug.get(slug);
+      const screen = i ? "8-0-cwc" : "shippd-pink";
       return `<article class="cabinet">
     <a href="${p.live}" target="_blank" rel="noopener noreferrer" aria-label="${new URL(p.live).hostname} ↗ Play ${p.name} in a new tab">
       <div class="windowbar"><i></i><i></i><i></i>${new URL(p.live).hostname}<span>↗</span></div>
-      <img src="/assets/${i ? "8-0-cwc" : "shippd-pink"}.webp" width="1024" height="624" alt="${p.name} start screen">
+      <img src="/assets/${screen}.webp" srcset="/assets/${screen}-sm.webp 400w, /assets/${screen}.webp 800w" sizes="(max-width: 760px) 90vw, 540px" width="800" height="488" alt="${p.name} start screen">
     </a>
     <div class="game-info"><h3><img src="/assets/${p.icon}.png" width="38" height="38" alt="">${p.name}</h3>
     <p>${i ? "Draft eleven players across World Cup eras. Set your batting order, then take your squad through the tournament." : "It’s 9 AM at Bitcamp. Pick a brief, recruit testers and pitch a working game before the 6 PM deadline."}</p>
