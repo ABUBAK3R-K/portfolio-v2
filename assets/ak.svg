@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="512" height="512" shape-rendering="crispEdges">
+  <title>Abubaker Kadli — winter monogram</title>
+  <rect width="32" height="32" rx="7" fill="#0b1c3b"/>
+  <path fill="#153460" d="M0 20h4v3h4v2h5v2h4v-2h4v-2h6v-4h5v7h-2v3h-3v2H5v-2H2v-3H0z"/>
+  <path fill="#3375a4" d="M4 29h4v-2h4v-2h3v2h4v2h3v-2h4v2h2v2H4z"/>
+  <path fill="#73dcff" d="M15 2h2v2h2v1h-2v2h-2V5h-2V4h2zM6 6h1v1H6zm19-1h1v1h-1z"/>
+  <path fill="#f4fbff" fill-rule="evenodd" d="M4 23V11h2V9h7v2h2v12h-3v-4H7v4zm3-7h5v-4H7z"/>
+  <path fill="#78e4ff" d="M17 9h3v5h2v-2h2V9h4v4h-2v2h-2v2h2v2h2v4h-4v-3h-2v-2h-2v5h-3z"/>
+</svg>

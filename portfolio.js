@@ -31,20 +31,25 @@ theme.onclick = () => {
   paintTheme(root.dataset.theme !== "night");
   save("winter", root.dataset.theme);
 };
-function toggleMenu(open) {
+const compact = matchMedia("(max-width: 1160px)");
+const menuPanel = $("#navigation");
+function toggleMenu(open, animate = false) {
+  header.classList.toggle("menu-motion", animate);
   header.classList.toggle("open", open);
+  menuPanel.inert = compact.matches && !open;
   menu.setAttribute("aria-expanded", open);
-  menu.textContent = open ? "×" : "☰";
   if (open) $("#navigation a").focus({ preventScroll: true });
 }
+toggleMenu(false);
+compact.addEventListener("change", () => toggleMenu(false));
 document.addEventListener("focusin", (e) => {
   if (header.classList.contains("open") && !header.contains(e.target))
-    toggleMenu(false);
+    toggleMenu(false, !e.target.matches(":focus-visible"));
 });
-menu.onclick = () => toggleMenu(!header.classList.contains("open"));
+menu.onclick = (e) => toggleMenu(!header.classList.contains("open"), e.detail > 0);
 document.addEventListener("click", (e) => {
   if (header.classList.contains("open") && !menu.contains(e.target))
-    toggleMenu(false);
+    toggleMenu(false, e.detail > 0);
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && header.classList.contains("open")) {

@@ -614,12 +614,27 @@ input {
 @media (max-width: 1160px) {
   #menu {
     display: grid;
-    font-size: 22px;
   }
-  nav {
-    display: none;
+  .menu-lines {
+    width: 20px;
+    display: grid;
+    gap: 4px;
+    pointer-events: none;
   }
-  .open nav {
+  .menu-lines::before, .menu-lines::after, .menu-lines span {
+    content: "";
+    height: 2px;
+    background: currentColor;
+  }
+  .open .menu-lines::before { transform: translateY(6px) rotate(45deg); }
+  .open .menu-lines::after { transform: translateY(-6px) rotate(-45deg); }
+  .open .menu-lines span { opacity: 0; }
+  #navigation {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: calc(100% - 7vw) top;
+    transform: translateY(-8px) scale(.97);
     max-height: calc(100dvh - 68px);
     overflow-y: auto;
     display: flex;
@@ -631,6 +646,24 @@ input {
     gap: 0;
     background: var(--paper);
     box-shadow: 0 16px 20px #0d245720;
+  }
+  .open #navigation {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-motion #navigation {
+      transition: transform 155ms var(--ease), opacity 135ms ease-out, visibility 0s 155ms;
+    }
+    .menu-motion.open #navigation {
+      transition: transform 230ms var(--ease), opacity 175ms ease-out;
+    }
+    .menu-motion .menu-lines::before, .menu-motion .menu-lines::after {
+      transition: transform 175ms var(--ease);
+    }
+    .menu-motion .menu-lines span { transition: opacity 100ms ease-out; }
   }
   nav a {
     padding: 12px;
