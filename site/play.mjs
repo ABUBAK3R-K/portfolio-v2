@@ -8,7 +8,7 @@ export const demos = new Map([
 const screens = [
   `<div class="instruments">
     <label>Second stint<select id="tyre"><option>Soft</option><option selected>Medium</option><option>Hard</option></select></label>
-    <label>Pit after lap <output id="lap-value">12</output><input type="range" min="4" max="26" value="12" id="pit"></label>
+    <label for="pit">Pit after lap <output id="lap-value">12</output><input type="range" min="4" max="26" value="12" id="pit"></label>
     <p>Start on hard tyres. Find the fastest one-stop plan for 30 laps with a 20-second stop.</p>
   </div>
   <div class="display"><small>Total race time · lower is better</small>
@@ -26,7 +26,7 @@ const screens = [
   </div>`,
   `<div class="instruments">
     <label>Interest<select id="interest"><option>Food</option><option>Beaches</option><option>History</option></select></label>
-    <label>Distance weight <output id="weight-label">30%</output><input id="weight" type="range" min="0" max="100" step="5" value="30"></label>
+    <label for="weight">Distance weight <output id="weight-label">30%</output><input id="weight" type="range" min="0" max="100" step="5" value="30"></label>
     <p>Try a new interest or favor closer places. These fictional spots use a weighted mix of topic match and proximity.</p>
   </div>
   <div class="display"><small>Top three · sample places</small><ol id="picks" aria-live="polite"></ol><p>A higher score means a better match for your settings.</p></div>`,
@@ -47,9 +47,9 @@ export function playground(bySlug) {
     .map((slug, i) => {
       const p = bySlug.get(slug);
       return `<article class="cabinet">
-    <a href="${p.live}" target="_blank" rel="noopener noreferrer" aria-label="Play ${p.name} in a new tab">
+    <a href="${p.live}" target="_blank" rel="noopener noreferrer" aria-label="${new URL(p.live).hostname} ↗ Play ${p.name} in a new tab">
       <div class="windowbar"><i></i><i></i><i></i>${new URL(p.live).hostname}<span>↗</span></div>
-      <img src="/assets/${i ? "8-0-cwc" : "shippd-pink"}.png" width="1024" height="624" alt="${p.name} start screen">
+      <img src="/assets/${i ? "8-0-cwc" : "shippd-pink"}.webp" width="1024" height="624" alt="${p.name} start screen">
     </a>
     <div class="game-info"><h3><img src="/assets/${p.icon}.png" width="38" height="38" alt="">${p.name}</h3>
     <p>${i ? "Draft eleven players across World Cup eras. Set your batting order, then take your squad through the tournament." : "It’s 9 AM at Bitcamp. Pick a brief, recruit testers and pitch a working game before the 6 PM deadline."}</p>
@@ -59,7 +59,7 @@ export function playground(bySlug) {
     .join("");
   return `<section class="station"><div><small>After hours / 01</small><h1>Playground</h1>
  <p>Two browser games. Four small experiments. Take a break or see how the projects work.</p><a href="#experiments">Jump to experiments ↓</a></div>
- <img src="/arcade.svg" alt="A glowing pixel arcade at a snowy railway stop"></section>
+ <img src="/arcade.svg" width="240" height="110" fetchpriority="high" alt="A glowing pixel arcade at a snowy railway stop"></section>
  <h2 class="play-title">Browser <em>games</em></h2><div class="cabinets">${games}</div>
  <section id="experiments"><small>After hours / 02</small><h2>Try the <em>experiments</em></h2>
  <p>These simplified demos use sample data and rules you can change. The full projects use their own models and services.</p>
@@ -81,6 +81,6 @@ export function playground(bySlug) {
 export const missing = `<main id="main" class="wrap inner lost">
   <section class="station"><div><small>404 / Off the map</small><h1>Wrong stop.</h1><p>This page is missing. Catch the train home or take a detour through the arcade.</p>
   <div class="case-actions"><a class="button" href="/">Back home</a><a href="/playground">Playground →</a></div></div>
-  <img src="/lost.svg" alt="A snow-covered station with a glowing 404 sign"></section>
+  <img src="/lost.svg" width="240" height="110" alt="A snow-covered station with a glowing 404 sign"></section>
   <div class="case-actions"><a href="/projects">Browse projects →</a><a href="/research">Read the research →</a></div>
 </main>`;

@@ -45,9 +45,6 @@ for (const item of [
   "assets",
   "analytics.js",
   "portfolio.js",
-  "style.css",
-  "pages.css",
-  "winter.css",
   "demos.js",
   "robots.txt",
   "favicon.ico",
@@ -55,6 +52,7 @@ for (const item of [
   "Abubaker_Kadli_Primary_Resume.pdf",
 ])
   cpSync(item, root + "/" + item, { recursive: true });
+writeFileSync(root + "/style.css", ["style.css", "pages.css", "winter.css"].map(read).join("\n"));
 const esc = (s) =>
   String(s)
     .replaceAll("&", "&amp;")
@@ -80,8 +78,9 @@ function card(p) {
   const screenshot = { shippd: "shippd-pink", "world-cup-draft-xi": "8-0-cwc" }[
     p.slug
   ];
+  const file = "/assets/" + (screenshot || "covers/" + p.slug);
   return `<a class="project tile" href="${url(p)}" data-name="${esc(p.name)}" data-tags="${p.tags.join("|")}" data-tech="${p.tech.join("|")}" data-date="${p.date}" data-live="${Boolean(p.live)}">
- <div class="scene"><img loading="lazy" width="800" height="420" alt="" src="/assets/${screenshot || "covers/" + p.slug}.png"><span>${p.tags[0]}</span>${p.live ? '<span class="online">Live</span>' : ""}</div>
+ <div class="scene"><img loading="lazy" width="800" height="420" alt="" src="${file}.webp" srcset="${file}-sm.webp 400w, ${file}.webp ${screenshot ? 1024 : 800}w" sizes="(max-width: 680px) 94vw, (max-width: 1024px) 48vw, 370px"><span>${p.tags[0]}</span>${p.live ? '<span class="online">Live</span>' : ""}</div>
  <div class="tile-body"><b>${esc(p.name)}</b><p>${esc(p.summary)}</p>
  <div class="caption">${p.stack}</div><div class="result">${esc(p.metric)} <span aria-hidden="true">↗</span></div></div></a>`;
 }
@@ -92,6 +91,18 @@ function render(
 ) {
   const home = path === "/";
   let page = layout;
+  if (home) {
+    page = page.replace('    <script defer src="/portfolio.js">', `    <script>
+      const sky = document.createElement("link");
+      sky.rel = "preload";
+      sky.as = "image";
+      sky.fetchPriority = "high";
+      sky.href = document.documentElement.dataset.theme === "night" ? "/assets/night.webp" : "/assets/day.webp";
+      document.head.append(sky);
+    </script>
+    <script defer src="/assets/vendor/gsap.min.js"></script>
+    <script defer src="/portfolio.js">`);
+  }
   if (!home) {
     const full = title + " | Abubaker Kadli";
     const image = origin + "/assets/covers/" + art + "-share.png";
@@ -198,15 +209,15 @@ render(
 );
 render(
   "/projects",
-  `<div class="archive-head"><div><small>Software · Research · Games</small><h1>Project <em>archive</em></h1><p>${projects.length} builds, from financial graphs to cricket drafts.</p></div><img src="/assets/train.png" alt=""></div>
- <form id="filters" hidden>
+  `<div class="archive-head"><div><small>Software · Research · Games</small><h1>Project <em>archive</em></h1><p>${projects.length} builds, from financial graphs to cricket drafts.</p></div><img src="/assets/train.png" width="240" height="22" alt=""></div>
+ <form id="filters">
  <label>Search<input name="q" type="search" placeholder="Name, topic or tool" maxlength="90"></label>
  <label>Category<select name="category"><option value="">All categories</option>${options(projects.flatMap((p) => p.tags))}</select></label>
  <label>Technology<select name="tool"><option value="">All tools</option>${options(projects.flatMap((p) => p.tech))}</select></label>
  <label>Order<select name="sort"><option value="">Featured first</option><option value="new">Newest first</option><option value="az">Name A–Z</option></select></label>
  <div class="toolbar"><output aria-live="polite"></output><label><input type="checkbox" name="live" value="yes"> Live demos</label><button type="reset">Reset</button><button type="button" id="view" aria-pressed="false">List view</button></div></form>
  <p id="empty" hidden>No matching projects. Try a different tool or reset the filters.</p>
- <div class="tiles" id="archive">${order.map(card).join("")}</div>`,
+ <div class="tiles" id="archive" data-order="">${order.map(card).join("")}</div>`,
   {
     title: "Projects",
     desc: "Explore 18 projects by Abubaker Kadli across machine learning, backend engineering, full-stack apps and games.",
@@ -259,7 +270,7 @@ for (const p of projects) {
  <div class="case-head">
   <div><small>${esc(p.role)}</small><h1>${esc(p.name)}</h1>
   <p class="lede">${esc(p.intro)}</p><div class="case-actions">${actions}</div></div>
-  <figure><img src="/assets/${cover}.png" alt="${screen ? esc(p.name) + " game screen" : ""}" width="800" height="420">
+  <figure><img src="/assets/${cover}.webp" alt="${screen ? esc(p.name) + " game screen" : ""}" width="800" height="420">
   <figcaption>${esc(p.metric)}${date ? `<time datetime="${p.date}">${p.repo ? "Repo · " : ""}${date}</time>` : ""}</figcaption></figure>
  </div>
  <div class="chips">${labels(p.tech)}</div>
@@ -358,6 +369,12 @@ for (const [path, html] of [...pages, ["/404", errorPage]]) {
     assert(pages.has(u.pathname) || existsSync(root + u.pathname), v);
     if (u.hash)
       assert(pages.get(u.pathname).includes('id="' + u.hash.slice(1) + '"'), v);
+  }
+  for (const [, list] of html.matchAll(/srcset="([^"]+)"/g)) {
+    for (const candidate of list.split(",")) {
+      const [file] = candidate.trim().split(/\s+/);
+      assert(existsSync(root + file), path + " missing responsive image " + file);
+    }
   }
   for (const [, j] of html.matchAll(
     /<script type="application\/ld\+json">([\s\S]+?)<\/script>/g,

@@ -69,31 +69,34 @@
     />
     <link rel="stylesheet" href="/style.css" />
     <script>
+      document.documentElement.classList.add("js");
       try {
         if (localStorage.winter === "night") document.documentElement.dataset.theme = "night";
       } catch {
         /* Storage is optional in privacy mode. */
       }
     </script>
-    <script defer src="/assets/vendor/gsap.min.js"></script>
-    <link rel="stylesheet" href="/pages.css" />
     <script defer src="/portfolio.js"></script>
-    <link rel="stylesheet" href="/winter.css" />
     <script defer src="/palette.js"></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
+    <aside id="consent" aria-label="Analytics settings" hidden>
+      <p>May I use Google Analytics cookies to see which projects people explore? You can change your choice in the footer. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p>
+      <button id="decline">No thanks</button>
+      <button id="allow">Allow analytics</button>
+    </aside>
     <header>
       <div class="bar wrap">
         <a href="/" class="brand"
-          ><img src="/assets/portrait.png" alt="" width="40" height="40" />abubak3r</a
+          ><img src="/assets/avatar.webp" alt="" width="40" height="40" />abubak3r</a
         >
         <nav id="navigation" aria-label="Main">
           <a href="/">Home</a><a href="/projects">Projects</a><a href="/research">Research</a>
           <a href="/playground">Playground</a><a href="/#experience">Experience</a><a href="/#achievements">Awards</a>
           <a href="/#about">About</a><a href="#contact">Contact</a></nav>
         <div class="actions">
-          <button id="jump" type="button" aria-label="Open command palette" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="Search the portfolio (Ctrl / ⌘ K)" hidden>
+          <button id="jump" type="button" aria-label="Open command palette" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" title="Search the portfolio (Ctrl / ⌘ K)">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>Ctrl K</kbd>
           </button>
           <button
@@ -132,14 +135,9 @@
         <button id="privacy" hidden>Analytics settings</button>
       </div>
     </footer>
-    <aside id="consent" aria-label="Analytics settings" hidden>
-      <p>May I use Google Analytics cookies to see which projects people explore? You can change your choice in the footer. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p>
-      <button id="decline">No thanks</button>
-      <button id="allow">Allow analytics</button>
-    </aside>
     <dialog id="palette" aria-label="Command palette">
       <div class="lookup">
-        <input type="search" id="find" aria-label="Search pages, projects and actions" placeholder="Search the portfolio…" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="matches" autocomplete="off" spellcheck="false" autofocus>
+        <input type="text" id="find" aria-label="Search pages, projects and actions" placeholder="Search the portfolio…" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="matches" autocomplete="off" spellcheck="false" autofocus>
         <button type="button" aria-label="Close palette">Esc</button>
       </div>
       <div id="matches" role="listbox" aria-label="Commands"></div>

@@ -199,29 +199,22 @@ svg {
 }
 .sky,
 .pines {
-  background: url(assets/day.png) center/100% 100% no-repeat;
+  background: url(assets/day.webp) center/100% 100% no-repeat;
 }
-.sky.night {
-  background-image: url(assets/night.png);
+[data-theme="night"] .sky {
+  background-image: url(assets/night.webp);
 }
 .pines {
-  background-image: url(assets/near.png);
+  background-image: url(assets/near.webp);
 }
-.pines.night {
-  background-image: url(assets/near-night.png);
-}
-.night {
-  opacity: 0;
-  transition: opacity 0.26s;
-}
-[data-theme="night"] .night {
-  opacity: 1;
+[data-theme="night"] .pines {
+  background-image: url(assets/near-night.webp);
 }
 .train {
   position: absolute;
   width: 37.5%;
-  height: 6.11%;
-  top: 70.55%;
+  height: auto;
+  bottom: 23.34%;
   left: 24%;
   animation: ride 26s linear infinite;
 }
@@ -468,6 +461,7 @@ article p + p {
   font-size: 14px;
 }
 .awards img {
+  height: auto;
   display: block;
   width: 64px;
   margin-bottom: 26px;
@@ -504,7 +498,7 @@ article p + p {
   image-rendering: pixelated;
 }
 footer {
-  background: #122246 url(assets/dusk.png) center bottom/100% auto no-repeat;
+  background: #122246 url(assets/dusk.webp) center bottom/100% auto no-repeat;
   color: #e1f2ff;
   padding: 95px 0 calc(60px + 10vw);
   image-rendering: pixelated;
@@ -783,6 +777,7 @@ input {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  html:not(.playing) .landscape * { animation-play-state: paused; }
   html {
     scroll-behavior: auto;
   }
@@ -808,7 +803,12 @@ dialog {
   margin-top: 20px;
   min-height: 44px;
 }
+html:has(#consent:not([hidden])) {
+  scroll-padding-bottom: min(240px, 55vh);
+}
 #consent {
+  max-height: 50vh;
+  overflow: auto;
   position: fixed;
   z-index: 50;
   inset: auto auto max(12px, env(safe-area-inset-bottom)) 12px;

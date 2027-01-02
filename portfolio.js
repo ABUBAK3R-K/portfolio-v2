@@ -35,7 +35,12 @@ function toggleMenu(open) {
   header.classList.toggle("open", open);
   menu.setAttribute("aria-expanded", open);
   menu.textContent = open ? "×" : "☰";
+  if (open) $("#navigation a").focus({ preventScroll: true });
 }
+document.addEventListener("focusin", (e) => {
+  if (header.classList.contains("open") && !header.contains(e.target))
+    toggleMenu(false);
+});
 menu.onclick = () => toggleMenu(!header.classList.contains("open"));
 document.addEventListener("click", (e) => {
   if (header.classList.contains("open") && !menu.contains(e.target))
@@ -56,7 +61,7 @@ addEventListener("scroll", scrollState, { passive: true });
 // Three sizes of falling pixel snow, suspended when off screen.
 const canvas = $("#snow");
 const ctx = canvas?.getContext("2d");
-const flakes = Array.from({ length: 145 }, () => {
+const flakes = Array.from({ length: canvas ? 110 : 0 }, () => {
   const r = Math.random();
   return {
     x: Math.random(),
@@ -68,7 +73,7 @@ const flakes = Array.from({ length: 145 }, () => {
 });
 let manualPause = false;
 let paused = reduced.matches,
-  visible = true,
+  visible = false,
   raf,
   last = 0,
   t = 0;
@@ -113,6 +118,7 @@ function animate(now) {
 function syncMotion() {
   cancelAnimationFrame(raf);
   root.classList.toggle("paused", paused);
+  root.classList.toggle("playing", !paused);
   root.classList.toggle("offscreen", !visible);
   motion.title = paused ? "Play animation" : "Pause animation";
   motion.setAttribute("aria-label", motion.title);
@@ -147,9 +153,8 @@ if (canvas) {
     paused = reduced.matches || manualPause;
     syncMotion();
   };
-  resize();
   syncMotion();
-  addEventListener("resize", resize);
+  new ResizeObserver(resize).observe(canvas);
   document.addEventListener("visibilitychange", syncMotion);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -302,8 +307,6 @@ if (filters) {
         "",
         location.pathname + (params.size ? "?" + params : ""),
       );
-      if (allowsMotion())
-        archive.animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 160 });
     }
   }
   const initial = new URLSearchParams(location.search);

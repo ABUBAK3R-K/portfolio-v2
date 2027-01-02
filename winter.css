@@ -625,8 +625,11 @@ html:has(.demo-anchor:target) {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cabinet,
   .choices button {
+    /* Switch both contrasting colors in the same frame. */
+    transition: transform 0.15s var(--ease);
+  }
+  .cabinet {
     transition:
       border-color 0.18s var(--ease),
       background-color 0.18s var(--ease);
