@@ -174,7 +174,20 @@ $("#terminal").onclick = (e) => {
   )
     e.currentTarget.close();
 };
-if (window.gsap) {
+// The hero runs independently. Fetch the reveal library only as work comes into view.
+if (canvas) {
+  const prepare = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || !allowsMotion()) return;
+    prepare.disconnect();
+    const script = document.createElement("script");
+    script.src = "/assets/vendor/gsap.min.js";
+    script.onload = startReveals;
+    document.head.append(script);
+  });
+  prepare.observe($("#work"));
+}
+
+function startReveals() {
   const enter = (items, stagger = 0.045) =>
     gsap.fromTo(
       items,
@@ -190,10 +203,10 @@ if (window.gsap) {
     );
 
   const reveal = new IntersectionObserver((entries) =>
-    entries.forEach(({ target, isIntersecting }) => {
+    entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
       if (!isIntersecting) return;
       reveal.unobserve(target);
-      if (!allowsMotion()) return;
+      if (!allowsMotion() || boundingClientRect.top < innerHeight * 0.6) return;
       if (target.id === "stack") enter(target.children, 0.035);
       else enter(target);
     }),

@@ -101,7 +101,6 @@ function render(
       sky.href = document.documentElement.dataset.theme === "night" ? "/assets/night.webp" : "/assets/day.webp";
       document.head.append(sky);
     </script>
-    <script defer src="/assets/vendor/gsap.min.js"></script>
     <script defer src="/portfolio.js">`);
   }
   if (!home) {
